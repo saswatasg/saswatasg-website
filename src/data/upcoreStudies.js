@@ -67,13 +67,13 @@ export const upcoreStudies = {
     relatedLabel: "Explore the discovery practice",
   },
   discovery: {
-    title: "From a client problem to a deliverable solution.",
+    title: "Find the right problem. Own the path to release.",
     description:
       "Building discovery at Upcore Technologies and deriving solutions while managing delivery end to end for 23+ clients.",
     kind: "DISCOVERY & DELIVERY",
     stage: "Client work · April 2026–present",
     intro:
-      "Enterprise interest in AI is a starting point. My work is to understand the underlying workflow, derive a useful solution and manage its delivery. At Upcore Technologies, that responsibility spans 23+ clients.",
+      "Enterprise interest in AI is a starting point. I own the journey from client onboarding to discovery, solution definition and delivery. At Upcore Technologies, that responsibility spans 23+ clients.",
     facts: [
       ["23+", "Clients · Solution delivery"],
       ["500+", "Survey responses"],
@@ -104,12 +104,29 @@ export const upcoreStudies = {
         body: "I derive solutions and manage their delivery end to end for 23+ clients. I also coordinate a six-developer team through sprint planning and backlog management. This is delivery leadership across functions; the developers are not my direct reports.",
       },
       {
+        title: "Turn evidence into a product commitment",
+        body: "I work with the CEO on niche definition, pricing and opportunity selection. Five candidate sub-sectors were narrowed to two committed verticals. For each solution, my delivery responsibilities include MVP scope, requirements, user stories, acceptance criteria, priorities and feature trade-offs. I coordinate a six-developer team through prototyping, sprint planning, validation and delivery.",
+        points: [
+          "Frame the workflow, intended user and business constraint before choosing an AI approach.",
+          "Evaluate competition, existing systems and build-versus-buy options.",
+          "Define the MVP and acceptance criteria, then keep client expectations and engineering priorities aligned.",
+        ],
+      },
+      {
+        title: "Different industries, recurring product questions",
+        body: "The portfolio spans retail and post-purchase support, marketing workflows, automotive quality, real-estate follow-ups, staffing, wealth operations, healthcare documentation, hospitality and field service. My ownership covers onboarding through delivery for the professional engagements I handle; these examples describe scope, not a single shared deployment or a blanket claim of financial impact.",
+      },
+      {
+        title: "Evaluate the agent's failure modes",
+        body: "For AI-assisted sales conversations, I built and stress-tested guardrails against fabricated headcount assumptions and unearned savings claims. Five of five assertions passed across three test cases, compared with a 40% baseline. The small evaluation is an inspectable quality check; it does not establish production reliability across all client workflows.",
+      },
+      {
         title: "Make the work tangible",
         body: "Inventory Leveling & Procurement Intelligence is a public example of a solution expressed as a working client demo. It translates orders, bills of material, available stock and lead times into procurement decisions. Its inspectable planning logic and tests provide a concrete artifact alongside the broader research and delivery work.",
       },
       {
         title: "What the work produces",
-        body: "The work produces research evidence, prioritized opportunity briefs, solution definitions and client-facing deliverables. The inventory-planning demo provides one public example; other client artifacts remain confidential.",
+        body: "The work produces research evidence, prioritized opportunity briefs, solution definitions and client-facing deliverables. The inventory-planning demo provides one inspectable example of the product thinking.",
       },
     ],
     resultTitle: "Discovery that continues into delivery.",
@@ -120,11 +137,11 @@ export const upcoreStudies = {
     relatedLabel: "See the inventory-planning client demo",
   },
   qualification: {
-    title: "Make the next sales conversation a deliberate choice.",
+    title: "Turn prospect signals into the next useful action.",
     description:
       "A five-dimension, 100-point qualification framework applied to Upcore Technologies’ live pipeline.",
     kind: "QUALIFICATION SYSTEM",
-    stage: "Method study · Applied to the live pipeline",
+    stage: "Operational system · Applied to the live pipeline",
     intro:
       "A qualification framework should explain why a prospect deserves attention and what the team should do next. At Upcore Technologies, I built a structured scorecard to support that decision.",
     facts: [
@@ -158,9 +175,9 @@ export const upcoreStudies = {
         body: "A useful review should trace a rating to the prospect information behind it. Missing information should remain unknown rather than become an optimistic assumption. The value of the scorecard is its explainability: the next conversation has a clear basis, and the team can review the evidence behind a priority.",
       },
     ],
-    resultTitle: "A shared qualification framework in operational use.",
+    resultTitle: "A qualification framework inside a working outbound system.",
     result:
-      "Delivered a five-dimension scorecard and applied it to the live pipeline. The next measurement questions are whether it improves qualification consistency, follow-through and conversion by tier. No measured performance uplift is claimed for this method study.",
+      "Built the scorecard and three AI-assisted outbound pipelines reaching 150+ prospects per week, with 12+ meetings and seven demos or proposals reported weekly. Cost-to-book fell 36% in the broader outbound workflow. The initial 32% message reply rate covered only the first 116 messages; it is not presented as a sustained rate or as proof that scoring alone caused the improvement.",
     links: [],
     related: "/case-studies/upcore-discovery",
     relatedLabel: "Read about discovery and solution delivery",

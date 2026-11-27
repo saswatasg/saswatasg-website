@@ -13,6 +13,11 @@ const initial = [
       "Hi, I’m Saswata’s AI guide. Ask about the work, the builds, or the person behind them. Where would you like to start?",
   },
 ];
+const addaQuestions = [
+  "Tell me about Saswata’s two unpublished books.",
+  "What cinema influences Saswata?",
+  "Tell me about Saswata’s photography background.",
+];
 const questions = [
   "What has Saswata delivered at Upcore Technologies?",
   "Tell me about DhanPlan and Meldstead.",
@@ -282,7 +287,13 @@ export default function PortfolioGuide() {
                 <span className="guide-message-who">
                   {message.role === "user" ? "YOU" : "AI GUIDE"}
                 </span>
-                <p>{message.content}</p>
+                <p>
+                  {i === 0 &&
+                  message.content === initial[0].content &&
+                  world === "adda"
+                    ? "Welcome to আড্ডা (Adda). Ask about Saswata’s stories, films, or the person behind this little corner. Where shall we begin?"
+                    : message.content}
+                </p>
                 {message.links?.length > 0 && (
                   <nav aria-label="Related portfolio pages">
                     {message.links
@@ -313,12 +324,14 @@ export default function PortfolioGuide() {
             ))}
             {messages.length === 1 && (
               <div className="guide-suggestions">
-                {questions.map((question) => (
-                  <button key={question} onClick={() => send(question)}>
-                    {question}
-                    <ArrowUpRight size={14} />
-                  </button>
-                ))}
+                {(world === "adda" ? addaQuestions : questions).map(
+                  (question) => (
+                    <button key={question} onClick={() => send(question)}>
+                      {question}
+                      <ArrowUpRight size={14} />
+                    </button>
+                  ),
+                )}
               </div>
             )}
             {busy && (

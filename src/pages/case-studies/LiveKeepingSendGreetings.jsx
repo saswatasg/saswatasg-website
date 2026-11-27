@@ -65,9 +65,9 @@ const LiveKeepingSendGreetings = () => {
               sub: "Mar–Sep 2026, geo-segmented",
             },
             {
-              value: "50,000+",
+              value: "110,000+",
               label: "Platform Users",
-              sub: "LiveKeeping SMB base",
+              sub: "Latest reported SMB user base",
             },
           ].map((m, i) => (
             <div
@@ -358,11 +358,11 @@ const LiveKeepingSendGreetings = () => {
                 1
               </div>
               <p className="text-sm md:text-base text-ink/80 font-medium leading-relaxed">
-                The product hypothesis was that more personal content and relevant
-                occasions would make greetings more useful. The reported +168%
-                engagement change supports further investigation, but does not
-                isolate relevance from novelty or other changes. Repeat use and
-                completed sends would help test that distinction.
+                The product hypothesis was that more personal content and
+                relevant occasions would make greetings more useful. The
+                reported +168% engagement change supports further investigation,
+                but does not isolate relevance from novelty or other changes.
+                Repeat use and completed sends would help test that distinction.
               </p>
             </div>
             <div className="flex gap-3">

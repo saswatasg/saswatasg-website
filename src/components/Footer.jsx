@@ -70,7 +70,7 @@ function Footer() {
             </h4>
             <ul className="space-y-2">
               {[
-                { href: "https://linkedin.com/in/sss99", label: "LinkedIn" },
+                { href: "https://linkedin.com/in/saswatasg", label: "LinkedIn" },
                 { href: "https://github.com/saswatasg", label: "GitHub" },
                 { href: "https://twitter.com/saswatasg", label: "Twitter" },
                 {
@@ -113,7 +113,7 @@ function Footer() {
             </h4>
             <ul className="space-y-2">
               {[
-                { href: "/assets/resume.pdf", label: "Resume" },
+                { href: "/assets/resume.pdf?v=2026-10-12", label: "Resume" },
                 {
                   href: "mailto:saswatasg@gmail.com",
                   label: "saswatasg@gmail.com",
@@ -145,7 +145,7 @@ function Footer() {
             {[
               {
                 icon: Linkedin,
-                href: "https://linkedin.com/in/sss99",
+                href: "https://linkedin.com/in/saswatasg",
                 label: "LinkedIn",
               },
               {

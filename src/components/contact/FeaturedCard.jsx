@@ -15,7 +15,7 @@ const FeaturedCard = ({ custom }) => {
       </CardHeader>
       <CardContent className="grid gap-4">
         <Button asChild variant="outline" className="justify-start gap-3 text-base p-6" onClick={() => handleAnalytics('contact_resume_clicked')}>
-          <a href="/assets/resume.pdf" download>
+          <a href="/assets/resume.pdf?v=2026-10-12" download>
             <FileText className="h-5 w-5 text-primary" />
             <span className="flex-1 text-left">My resume</span>
             <Download className="h-4 w-4 text-muted-foreground" />

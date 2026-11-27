@@ -13,9 +13,9 @@
 - [Case study deep-dives](https://saswatasg.com/case-studies/cart-checkout): checkout, enterprise discovery, inventory planning and workflow design
 
 ## Blog posts
+- [DhanPlan: monthly planning with visible assumptions](https://saswatasg.com/blog/dhanplan-retirement-calculator): How DhanPlan connects Indian savings instruments, retirement withdrawals, gap-solving and stress scenarios in a versioned monthly model.
 - [Building Topshe: a voice assistant in the browser](https://saswatasg.com/blog/topshe-browser-voice-ai): An experiment in browser-local language models, voice interaction and practical integration choices.
 - [TGB Hunt: orchestrating a self-hosted outreach workflow](https://saswatasg.com/blog/tgb-hunt-linkedin-outreach-agent): Task orchestration, campaign state and lessons from building a self-hosted outreach experiment.
-- [DhanPlan: monthly planning with visible assumptions](https://saswatasg.com/blog/dhanplan-retirement-calculator): How DhanPlan connects Indian savings instruments, retirement withdrawals, gap-solving and stress scenarios in a versioned monthly model.
 - [A data deep-dive that ends in a product decision](https://saswatasg.com/blog/data-deep-dive-method): A practical method for connecting metric definitions, funnel evidence and user workflows to a testable product decision.
 - [AI greetings: relevance, creation and reported engagement](https://saswatasg.com/blog/ai-send-greetings-168): AI image generation and a 27-occasion regional calendar for LiveKeeping’s Send Greetings feature, with a reported 168% engagement increase.
 - [The 17:1 e-way bill gap: diagnosing B2B adoption](https://saswatasg.com/blog/e-invoice-adoption-gap): A workflow investigation at LiveKeeping identified 17:1 and 19:1 adoption gaps and informed executive product discussions.

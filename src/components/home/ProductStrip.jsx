@@ -1,4 +1,5 @@
 import React from "react";
+import { productEvidence } from "@/data/professionalProfile";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Boxes } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
@@ -15,9 +16,9 @@ const products = [
   },
   {
     name: "Meldstead.com",
-    href: "https://meldstead.com/",
+    href: productEvidence.meldstead.url,
     description: "Tasks, docs and timelines in one workspace.",
-    status: "Pre-launch audit",
+    status: productEvidence.meldstead.status,
     type: "workspace",
     tone: "blue",
   },

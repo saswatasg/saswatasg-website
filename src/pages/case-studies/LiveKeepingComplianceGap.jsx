@@ -40,7 +40,7 @@ const LiveKeepingComplianceGap = () => {
         <ContextBar
           company="LiveKeeping · An IndiaMART Company"
           period="Jan–Mar 2026"
-          tags={["B2B SaaS", "50,000+ Users"]}
+          tags={["B2B SaaS", "110,000+ users · Latest reported"]}
         />
         <h1 className="font-display font-black text-4xl md:text-6xl text-white leading-tight">Why paid access was not becoming native adoption.</h1>
         <p className="text-xl text-white/60 font-medium mt-4 max-w-4xl">
@@ -99,7 +99,7 @@ const LiveKeepingComplianceGap = () => {
         </span>
         <span className="hidden md:block">|</span>
         <span>
-          Platform: LiveKeeping · 50,000+ Indian SMB users · IndiaMART
+          Platform: LiveKeeping · 110,000+ SMB users (latest reported) · IndiaMART
           subsidiary
         </span>
         <span className="hidden md:block">|</span>

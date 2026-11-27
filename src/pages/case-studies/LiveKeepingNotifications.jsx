@@ -31,7 +31,7 @@ const LiveKeepingNotifications = () => {
         className="bg-sky border-2 border-black rounded-2xl p-10 md:p-16"
         style={{ boxShadow: '12px 12px 0px 0px #3DDC91' }}
       >
-        <ContextBar company="LiveKeeping · Notification Architecture" period="Jan–Mar 2026" tags={['50,000+ Users']} />
+        <ContextBar company="LiveKeeping · Notification Architecture" period="Jan–Mar 2026" tags={['110,000+ users · Latest reported']} />
         <h1 className="font-display font-black text-4xl md:text-6xl text-ink leading-tight">
           Give notifications a clear priority.
         </h1>
@@ -60,7 +60,7 @@ const LiveKeepingNotifications = () => {
       >
         <span>Role: Associate PM — Strategy, copy, conflict logic, festival calendar, SOP</span>
         <span className="hidden md:block">|</span>
-        <span>Audience: 50,000+ Indian SMB users across Free, PRO, PRO+ tiers</span>
+        <span>Company scale: 110,000+ Indian SMB users (latest reported), across Free, PRO and PRO+ tiers</span>
         <span className="hidden md:block">|</span>
         <span>Tools: GA4, push notification platform, Excel</span>
       </motion.div>

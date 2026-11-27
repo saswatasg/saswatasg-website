@@ -1,8 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Camera, Clapperboard, BookOpen } from "lucide-react";
-import { Owl, Flower } from "./Motifs";
+import { ArrowUpRight } from "lucide-react";
+import { JournalArt } from "./JournalArt";
 
 export default function AddaPageHeader({
   label,
@@ -11,15 +11,12 @@ export default function AddaPageHeader({
   variant = "about",
 }) {
   const reduced = useReducedMotion();
-  const Icon = { photography: Camera, writing: BookOpen, cinema: Clapperboard }[
-    variant
-  ];
   return (
     <motion.header
       className="adda-page-header"
       initial={reduced ? false : { opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
+      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
     >
       <div>
         <nav className="adda-breadcrumb" aria-label="Breadcrumb">
@@ -33,10 +30,16 @@ export default function AddaPageHeader({
         {description && <p className="page-intro">{description}</p>}
       </div>
       <div className={`adda-page-art adda-art-${variant}`} aria-hidden="true">
-        <span className="eyebrow">A LITTLE OF THE OTHER SIDE</span>
-        {Icon ? <Icon strokeWidth={1.3} /> : <Owl />}
-        <Flower className="adda-art-flower" />
-        <span className="eyebrow">{label.toUpperCase()} / KOLKATA</span>
+        <JournalArt variant={variant} />
+        <span className="adda-art-caption" lang="bn">
+          {variant === "writing"
+            ? "গল্পের খাতা"
+            : variant === "cinema"
+              ? "ছবির পরে"
+              : variant === "photography"
+                ? "আরেকবার দেখা"
+                : "একটু গল্প হোক"}
+        </span>
       </div>
     </motion.header>
   );

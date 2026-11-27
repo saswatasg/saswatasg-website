@@ -85,14 +85,15 @@ const AnimatedPage = ({ children }) => {
 // A page can contain looping graphics or its own presence group; those must not
 // hold the next route behind an AnimatePresence "wait" boundary.
 const RouteTransition = ({ world, location, reduced, children }) => {
+  const { transitioning } = useWorld();
   if (world === "workbench" || world === "adda") {
     return (
       <motion.div
         key={location.pathname}
-        initial={{ opacity: 0, y: reduced ? 0 : 12 }}
+        initial={transitioning ? false : { opacity: 0, y: reduced ? 0 : 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{
-          duration: reduced ? 0.12 : 0.38,
+          duration: reduced ? 0.12 : world === "adda" ? 0.8 : 0.38,
           ease: [0.22, 1, 0.36, 1],
         }}
       >

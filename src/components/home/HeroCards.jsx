@@ -73,7 +73,7 @@ const outcomes = [
     value: "One space",
     company: "Meldstead · Independent build",
     copy: "Tasks, docs, whiteboards and timelines.",
-    to: "https://meldstead.com/",
+    to: "https://meldstead.com/app",
     external: true,
     pin: "HANDS-ON BUILDING",
     color: "var(--wb-clay)",

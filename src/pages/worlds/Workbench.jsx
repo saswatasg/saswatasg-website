@@ -142,7 +142,20 @@ export function Builds() {
                 <span className="wb-status">{p.status}</span>
                 <h2>{p.name}</h2>
                 <p>{p.description}</p>
-                {p.implementationNotes && (
+                {p.evidence && (
+                  <div className="wb-build-evidence">
+                    <div>
+                      {p.evidence.metrics.map(([value, label]) => (
+                        <div key={label}>
+                          <strong>{value}</strong>
+                          <span>{label}</span>
+                        </div>
+                      ))}
+                    </div>
+                    <p>{p.evidence.note}</p>
+                  </div>
+                )}
+                {p.implementationNotes && !p.evidence && (
                   <details className="wb-build-details">
                     <summary>Build details</summary>
                     <p>{p.implementationNotes}</p>

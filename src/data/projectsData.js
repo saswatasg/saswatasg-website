@@ -1,5 +1,7 @@
 import { Rocket, Armchair, Brain } from "lucide-react";
 
+import { productEvidence } from "./professionalProfile.js";
+
 // Publication stages describe the artifact, not implied business impact.
 export const openSourceProjects = [
   {
@@ -7,7 +9,8 @@ export const openSourceProjects = [
     tagline: "A monthly retirement plan, with visible assumptions",
     description:
       "Connect contributions, assets and retirement withdrawals in a monthly plan with visible assumptions.",
-    implementationNotes: "An India-focused planner connecting contributions, assets and retirement withdrawals in a monthly ledger. Engine 2.0.0 includes gap-solving and stress scenarios; projections remain assumption-based.",
+    implementationNotes:
+      "An India-focused planner connecting contributions, assets and retirement withdrawals in a monthly ledger. Engine 2.0.0 includes gap-solving and stress scenarios; projections remain assumption-based.",
     status: "Independent product · Live",
     group: "independent",
     tags: ["Retirement planning", "Scenario modelling", "Monthly ledger"],
@@ -30,7 +33,8 @@ export const openSourceProjects = [
     tagline: "A connected project workspace",
     description:
       "Bring tasks, documents, whiteboards and timelines into one connected project workspace.",
-    implementationNotes: "Tasks, docs, whiteboards and timelines, with AI connections and client reviews. An independent product in pre-launch final audit; public availability does not mean a completed public launch.",
+    implementationNotes:
+      "Tasks, docs, whiteboards and timelines, with AI connections and client reviews. An independent product in pre-launch beta testing.",
     status: "Independent product · Pre-launch final audit",
     group: "independent",
     tags: ["Project workspace", "Collaboration"],
@@ -48,7 +52,8 @@ export const openSourceProjects = [
     tagline: "Make procurement dependencies visible",
     description:
       "Trace shared component demand, net available stock and schedule purchasing in a procurement demo.",
-    implementationNotes: "An Upcore Technologies client demo using mock data: expands BOM demand, nets inventory and schedules purchasing. The repository documents 28 reconciliation tests; there is no live ERP integration.",
+    implementationNotes:
+      "An Upcore Technologies client demo using mock data: expands BOM demand, nets inventory and schedules purchasing. The repository documents 28 reconciliation tests; there is no live ERP integration.",
     status: "Upcore Technologies · Client demo · Mock data",
     group: "client",
     tags: ["MRP logic", "Procurement", "React", "TypeScript"],
@@ -67,7 +72,8 @@ export const openSourceProjects = [
     tagline: "From search evidence to a reviewable draft",
     description:
       "Turn search opportunities and research into reviewable WordPress drafts and a tracked content workflow.",
-    implementationNotes: "A Sierra Living Concepts content tool connecting Search Console opportunities, research and writing to WordPress drafts and a Sheets run log. It creates drafts rather than publishing automatically; client impact metrics are not published.",
+    implementationNotes:
+      "A Sierra Living Concepts content tool connecting Search Console opportunities, research and writing to WordPress drafts and a Sheets run log. It creates drafts rather than publishing automatically; client impact metrics are not published.",
     status: "Client tool · Reported client use",
     group: "client",
     tags: ["Search Console", "Python", "Content workflows"],
@@ -79,7 +85,8 @@ export const openSourceProjects = [
     tagline: "Backlink outreach with an inspectable workflow",
     description:
       "Inspect domains, contacts and page matches before drafting backlink outreach into a shared tracker.",
-    implementationNotes: "A desktop workflow for Sierra Living Concepts: discover and vet domains, find contacts, match pages and draft pitches into a Google Sheets tracker. Suppression rules apply throughout; it does not send outreach automatically. Deployment and adoption are not established here.",
+    implementationNotes:
+      "A desktop workflow for Sierra Living Concepts: discover and vet domains, find contacts, match pages and draft pitches into a Google Sheets tracker. Suppression rules apply throughout; it does not send outreach automatically. Deployment and adoption are not established here.",
     status: "Client-oriented tool · Documented implementation",
     group: "client",
     tags: ["NiceGUI", "Google Sheets", "Outreach workflows"],
@@ -91,7 +98,8 @@ export const openSourceProjects = [
     tagline: "Connect a web interface to a real device",
     description:
       "Control text, images and GIFs on a 32×32 Bluetooth display through a web interface.",
-    implementationNotes: "A personal controller for a 32×32 BLE display. A Next.js interface connects through a local FastAPI bridge for text, images, GIFs and device controls. The repository reports an MVP tested on hardware; this is a personal integration, not a commercial deployment.",
+    implementationNotes:
+      "A personal controller for a 32×32 BLE display. A Next.js interface connects through a local FastAPI bridge for text, images, GIFs and device controls. The repository reports an MVP tested on hardware; this is a personal integration, not a commercial deployment.",
     status: "Personal build · Hardware MVP",
     group: "independent",
     tags: ["Next.js", "FastAPI", "Bluetooth", "Hardware integration"],
@@ -109,7 +117,8 @@ export const openSourceProjects = [
     tagline: "A risk-model experiment with published failures",
     description:
       "Explore film-risk scoring through published backtests and an evaluation of where the model falls short.",
-    implementationNotes: "A TypeScript scoring experiment using 2,454 film records, of which 729 have trainable financial data. Published temporal backtests did not establish an advantage over simple baselines. The useful artifact is the evaluation and its limitations.",
+    implementationNotes:
+      "A TypeScript scoring experiment using 2,454 film records, of which 729 have trainable financial data. Published temporal backtests did not establish an advantage over simple baselines. The useful artifact is the evaluation and its limitations.",
     status: "Research experiment · Weak backtest",
     group: "research",
     tags: ["Next.js", "Gradient boosting", "Bayesian priors", "Evaluation"],
@@ -127,7 +136,8 @@ export const openSourceProjects = [
     tagline: "Explore a local language model in the browser",
     description:
       "Run a local language model in the browser with conversation storage and experimental voice controls.",
-    implementationNotes: "An experimental assistant running a quantised Qwen model through WebAssembly, with local conversation storage. Voice uses browser speech APIs and may involve remote services. Calendar, email and smart-home integrations are planned rather than delivered.",
+    implementationNotes:
+      "An experimental assistant running a quantised Qwen model through WebAssembly, with local conversation storage. Voice uses browser speech APIs and may involve remote services. Calendar, email and smart-home integrations are planned rather than delivered.",
     status: "Personal experiment · Browser-local LLM",
     group: "research",
     tags: ["React", "wllama", "Web Speech API", "PWA"],
@@ -145,7 +155,8 @@ export const openSourceProjects = [
     tagline: "A self-hosted outreach automation experiment",
     description:
       "Explore campaign task orchestration and follow-ups in a self-hosted outreach automation experiment.",
-    implementationNotes: "A Django and Playwright experiment for campaign tasks, connection requests and follow-ups. The implementation can send automatically; a mandatory review gate is not established. Kept as an archive of workflow engineering and product constraints.",
+    implementationNotes:
+      "A Django and Playwright experiment for campaign tasks, connection requests and follow-ups. The implementation can send automatically; a mandatory review gate is not established. Kept as an archive of workflow engineering and product constraints.",
     status: "Archive · Automation experiment",
     group: "archive",
     tags: ["Django", "Playwright", "Task orchestration"],
@@ -163,7 +174,8 @@ export const openSourceProjects = [
     tagline: "A prototype for more deliberate matching",
     description:
       "Explore a more deliberate matching experience through a working dating-product prototype.",
-    implementationNotes: "An independent dating-product prototype built with Next.js and Supabase. Explore the product direction through the demo; verified-profile coverage, matching quality and public launch timing are not established.",
+    implementationNotes:
+      "An independent dating-product prototype built with Next.js and Supabase. Explore the product direction through the demo; verified-profile coverage, matching quality and public launch timing are not established.",
     status: "Independent prototype · Demo",
     group: "research",
     tags: ["Next.js", "Supabase", "Product exploration"],
@@ -181,7 +193,8 @@ export const openSourceProjects = [
     tagline: "A small tool for choosing a film together",
     description:
       "Choose a film together through a compact app built around mood-led suggestions.",
-    implementationNotes: "A personal movie-selection app exploring mood-led choices for two people. A compact build rather than a claim of commercial traction.",
+    implementationNotes:
+      "A personal movie-selection app exploring mood-led choices for two people. A compact build rather than a claim of commercial traction.",
     status: "Archive · Personal app",
     group: "archive",
     tags: ["Next.js", "TypeScript"],
@@ -194,7 +207,24 @@ export const openSourceProjects = [
     ],
     code: "https://github.com/saswatasg/MovieSugest",
   },
-].map((project) => ({ ...project, statusClass: "bg-paper text-ink" }));
+].map((project) => {
+  const evidence = productEvidence[project.name.toLowerCase()];
+  return {
+    ...project,
+    ...(evidence
+      ? {
+          status: `Independent product · ${evidence.status}`,
+          description: `${evidence.ownership} ${evidence.capabilities}`,
+          implementationNotes: evidence.note,
+          evidence,
+          links: project.links.map((link, index) =>
+            index === 0 ? { ...link, href: evidence.url } : link,
+          ),
+        }
+      : {}),
+    statusClass: "bg-paper text-ink",
+  };
+});
 
 export const allProjects = [
   {
@@ -230,9 +260,9 @@ export const allProjects = [
     companyName: "Upcore Technologies",
     title: "AI Guardrail Evaluation",
     description:
-      "Built and stress-tested a guardrail system across five evaluations. The reported pass rate was 100% against a 40% baseline; the limited test scope does not establish general reliability.",
+      "Built and stress-tested sales-conversation guardrails: five assertions across three test cases passed, versus a 40% baseline. The small evaluation does not establish production reliability.",
     tags: ["AI Evaluation", "Guardrails", "Validation"],
-    result: "5 evaluations · Limited test scope",
+    result: "5 assertions · 3 test cases · Limited scope",
   },
   {
     company: "upcore",
@@ -341,8 +371,7 @@ export const allProjects = [
     description:
       "Deployed a Google Apps Script pipeline combining Kibana, MongoDB and GA4 in one auto-populated report used daily by the team.",
     tags: ["Google Apps Script", "Kibana", "MongoDB", "GA4"],
-    result:
-      "3 sources unified · 88 rows mapped · Deployed · Used daily",
+    result: "3 sources unified · 88 rows mapped · Deployed · Used daily",
     caseStudyLink: "/case-studies/livekeeping-report-automation",
   },
   {
@@ -457,7 +486,7 @@ export const allProjects = [
   },
   {
     company: "freelance",
-    companyName: "Freelance · Caffena",
+    companyName: "Freelance · Caffena Coffee, Delhi",
     title: "Acquisition Funnel Rebuild — Coffee D2C",
     description:
       "Rebuilt the coffee brand's full acquisition funnel — landing pages, offer architecture, and paid media creative testing — while working full-time at Sierra Living Concepts.",
@@ -466,7 +495,7 @@ export const allProjects = [
   },
   {
     company: "freelance",
-    companyName: "Freelance · Diwan",
+    companyName: "Freelance · Diwan Plywood, Jaipur",
     title: "Lead-Gen Engine — Home Interiors",
     description:
       "Designed and ran an always-on lead-generation engine for a home interiors brand — offer positioning, landing flow, and qualification filters.",

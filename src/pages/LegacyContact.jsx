@@ -16,7 +16,7 @@ const XIcon = (props) => (
 
 const socialLinks = [
   { name: 'WhatsApp', icon: MessageSquare, handler: 'whatsapp', color: 'hover:text-[#25D366]' },
-  { name: 'LinkedIn', icon: Linkedin, href: 'https://linkedin.com/in/sss99', color: 'hover:text-[#0A66C2]' },
+  { name: 'LinkedIn', icon: Linkedin, href: 'https://linkedin.com/in/saswatasg', color: 'hover:text-[#0A66C2]' },
   { name: 'Instagram', icon: Instagram, href: 'https://www.instagram.com/saswatasg99/', color: 'hover:text-[#E4405F]' },
   { name: 'Twitter', icon: XIcon, href: 'https://twitter.com/saswatasg', color: 'hover:text-ink' },
   { name: 'GitHub', icon: Github, href: 'https://github.com/saswatasg', color: 'hover:text-[#333]' },
@@ -213,7 +213,7 @@ const Contact = () => {
             </motion.div>
 
             <motion.a
-              href="/assets/resume.pdf"
+              href="/assets/resume.pdf?v=2026-10-12"
               onClick={() => trackEvent('contact', 'download_resume')}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}

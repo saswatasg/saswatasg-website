@@ -16,7 +16,7 @@ const XIcon = (props) => (
 
 const socialLinks = [
   { name: 'WhatsApp', icon: MessageSquare, handler: 'whatsapp', color: 'hover:text-[#25D366]' },
-  { name: 'LinkedIn', icon: Linkedin, href: 'https://linkedin.com/in/sss99', color: 'hover:text-[#0A66C2]' },
+  { name: 'LinkedIn', icon: Linkedin, href: 'https://linkedin.com/in/saswatasg', color: 'hover:text-[#0A66C2]' },
   { name: 'Instagram', icon: Instagram, href: 'https://www.instagram.com/saswatasg99/', color: 'hover:text-[#E4405F]' },
   { name: 'Twitter', icon: XIcon, href: 'https://twitter.com/saswatasg', color: 'hover:text-ink' },
   { name: 'Facebook', icon: Facebook, href: 'https://www.facebook.com/saswatasubhra.sengupta', color: 'hover:text-[#1877F2]' },
@@ -108,7 +108,7 @@ const ContactPanel = ({ custom }) => {
         <div className="mt-6">
           <p className="mb-3 font-medium text-ink text-sm">Quick Links</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <a href="/assets/resume.pdf" className="bg-white border-2 border-ink text-ink rounded-pill px-4 py-2.5 text-sm font-medium uppercase tracking-wide hover:bg-ink hover:text-white transition-all duration-200 inline-flex items-center gap-3 justify-start">
+            <a href="/assets/resume.pdf?v=2026-10-12" className="bg-white border-2 border-ink text-ink rounded-pill px-4 py-2.5 text-sm font-medium uppercase tracking-wide hover:bg-ink hover:text-white transition-all duration-200 inline-flex items-center gap-3 justify-start">
               <FileText className="h-4 w-4" /> My resume <Download className="h-4 w-4 ml-auto" />
             </a>
             <a href="/assets/Saswata_Sengupta.vcf" download className="bg-white border-2 border-ink text-ink rounded-pill px-4 py-2.5 text-sm font-medium uppercase tracking-wide hover:bg-ink hover:text-white transition-all duration-200 inline-flex items-center gap-3 justify-start">

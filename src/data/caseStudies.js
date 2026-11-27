@@ -2,7 +2,7 @@ const caseStudies = [
   {
     id: "upcore-inventory-leveling",
     slug: "upcore-inventory-leveling",
-    featured: true,
+    featured: false,
     company: "Upcore Technologies",
     year: "Enterprise workflows · Client demo",
     title: "Plan purchases around real dependencies",
@@ -23,6 +23,7 @@ const caseStudies = [
   },
   {
     id: "upcore-discovery",
+    featured: true,
     slug: "upcore-discovery",
     company: "Upcore Technologies",
     year: "Enterprise discovery · Delivery ownership",

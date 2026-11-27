@@ -23,12 +23,12 @@ import PageMeta from "@/components/PageMeta";
 
 const roles = [
   {
-    title: "Product Discovery Manager",
+    title: "Product Manager (Product Discovery)",
     company: "Upcore Technologies",
     period: "April 2026 – Present",
     type: "Full-time",
     context:
-      "Product discovery and end-to-end solution delivery for 23+ clients, coordinating scope and priorities with a six-developer team.",
+      "Hybrid · Mohali · Joined 13 April 2026 · Reports to the CEO. Owns client onboarding, discovery, solution design and delivery for 23+ clients across enterprise workflows, with a six-developer team.",
     tags: [
       "AI Agents",
       "Product Discovery",
@@ -43,7 +43,7 @@ const roles = [
         metric: "23+ clients",
       },
       {
-        text: "Turned a 500+ response buyer survey into prioritized agentic AI opportunities.",
+        text: "Turned a 500+ response research survey into prioritized agentic AI opportunities.",
         icon: <Search className="w-4 h-4" />,
         metric: "500+ survey",
       },
@@ -63,9 +63,9 @@ const roles = [
         metric: "-36%",
       },
       {
-        text: "Built and stress-tested an AI guardrail system across five evaluations. Reported pass rate: 100%, compared with a 40% baseline; this is a limited evaluation result.",
+        text: "Built and stress-tested guardrails for AI sales conversations: five of five assertions passed across three test cases, versus a 40% baseline. A small evaluation set, not a production reliability rate.",
         icon: <CheckCircle2 className="w-4 h-4" />,
-        metric: "5 evaluations",
+        metric: "5 assertions",
       },
       {
         text: "Produced a 16-page 'State of AI Agents' report covering market sizing, tooling landscape, adoption maturity curve, and 8+ case studies across industries.",
@@ -102,7 +102,7 @@ const roles = [
     period: "Jan 2026 – Mar 2026",
     type: "Full-time",
     context:
-      "Led B2B SaaS analytics and feature adoption initiatives for Indian SMBs.",
+      "B2B SaaS product research, reliability and adoption for Indian SMBs. LiveKeeping now serves 110,000+ SMB users (latest reported company scale).",
     tags: [
       "Fintech",
       "B2B SaaS",
@@ -122,8 +122,18 @@ const roles = [
         metric: "19:1",
       },
       {
-        text: "Deployed automated reporting used daily to track compliance errors and replace manual data pulls.",
+        text: "Deployed daily reporting across Kibana, MongoDB and GA4, saving 16+ hours of manual reporting work per week.",
         icon: <BarChart2 className="w-4 h-4" />,
+      },
+      {
+        text: "Analysed 100K+ API logs and classified preventable failures, helping reduce compliance-document rejection rates by 58%.",
+        icon: <CheckCircle2 className="w-4 h-4" />,
+        metric: "−58% rejections",
+      },
+      {
+        text: "Revived Pro+ Send Greetings with contextual guidance, behavioural notifications and image AI; reported engagement increased 168% in six weeks.",
+        icon: <TrendingUp className="w-4 h-4" />,
+        metric: "+168% engagement",
       },
       {
         text: "Led a company-wide notification strategy overhaul covering all user segments, plan tiers, renewal journeys, and conflict resolution logic across the complete product suite.",
@@ -155,7 +165,7 @@ const roles = [
     period: "May 2024 – Dec 2025",
     type: "Full-time",
     context:
-      "Owned the product growth roadmap for a US-based D2C furniture brand — from UX optimisation to revenue-driving features.",
+      "Owned the product growth roadmap for a D2C furniture brand serving the US and Canada — from UX optimisation to revenue-driving features.",
     tags: ["D2C", "E-Commerce", "UX", "Analytics", "A/B Testing"],
     achievements: [
       {
@@ -174,27 +184,32 @@ const roles = [
         metric: "–26%",
       },
       {
-        text: "AI-powered lead assistant drove close rate up to 71.63%",
+        text: "Reduced cart abandonment separately from 84.53% to 68.08%, informed by 2,000+ drop-off sessions. Recovery was modelled, not booked revenue.",
+        icon: <TrendingUp className="w-4 h-4" />,
+        metric: "−16.45 points",
+      },
+      {
+        text: "Built CRM routing and SLA workflows; reported close rate moved from 58.45% to 71.63%",
         icon: <Zap className="w-4 h-4" />,
         metric: "71.63%",
       },
       {
-        text: "Configured 118 SKU pricing tools — ATC rate up 18.17%, +$32K/month",
+        text: "Configured 118 SKU pricing tools — ATC rate up 18.17%, with a modelled $32K/month uplift",
         icon: <Settings className="w-4 h-4" />,
-        metric: "+$32K",
+        metric: "Modelled $32K",
       },
       {
-        text: "Built 5 pricing configuration tools — custom orders up 34%, +$120K/month",
+        text: "Shipped five pricing calculators — custom orders up 34%, with a modelled $152K/month uplift",
         icon: <Target className="w-4 h-4" />,
-        metric: "+$120K",
+        metric: "Modelled $152K",
       },
       {
-        text: "Automated Salesforce CRM journeys — +$113K/month recurring revenue",
+        text: "Built Salesforce lifecycle journeys, with a modelled $113K/month uplift",
         icon: <Zap className="w-4 h-4" />,
-        metric: "+$113K",
+        metric: "Modelled $113K",
       },
       {
-        text: "Led 70+ product rollouts collaborating with design, engineering, and sales teams.",
+        text: "Shipped 70+ product changes collaborating with design, engineering, and sales teams.",
         icon: <Users className="w-4 h-4" />,
         metric: "70+",
       },
@@ -208,7 +223,7 @@ const roles = [
   },
   {
     title: "Freelance Product & Growth Consultant",
-    company: "Independent · Caffena & Diwan",
+    company: "Independent · Caffena Coffee & Diwan Plywood",
     period: "May 2025 – Dec 2025",
     type: "Freelance",
     context:
@@ -216,12 +231,12 @@ const roles = [
     tags: ["Growth Consulting", "Performance Marketing", "CRO", "Lead Gen"],
     achievements: [
       {
-        text: "Caffena — rebuilt the coffee brand's acquisition funnel: revenue scaled from ₹1.62L to ₹5.78L monthly (+257%) over three months.",
+        text: "Caffena Coffee, Delhi — rebuilt the coffee brand's acquisition funnel: revenue scaled from ₹1.62L to ₹5.78L monthly (+257%) over three months.",
         icon: <TrendingUp className="w-4 h-4" />,
         metric: "+257%",
       },
       {
-        text: "Diwan — lead-gen engine producing 478–523 qualified leads/month at a ₹277–293 cost-per-lead.",
+        text: "Diwan Plywood, Jaipur — lead-gen engine producing 478–523 qualified leads/month at a ₹277–293 cost-per-lead.",
         icon: <Target className="w-4 h-4" />,
         metric: "478–523 leads/mo",
       },

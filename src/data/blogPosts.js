@@ -50,7 +50,7 @@ export const PILLAR_CTA = {
     ctas: [
       { label: "Let's talk", href: null, action: 'book' },
       { label: 'See the work', href: '/work' },
-      { label: 'Connect on LinkedIn', href: 'https://www.linkedin.com/in/sss99/', external: true },
+      { label: 'Connect on LinkedIn', href: 'https://www.linkedin.com/in/saswatasg/', external: true },
     ],
   },
   pm: {
@@ -59,7 +59,7 @@ export const PILLAR_CTA = {
     ctas: [
       { label: "Let's talk", href: null, action: 'book' },
       { label: 'See the work', href: '/work' },
-      { label: 'Follow on LinkedIn', href: 'https://www.linkedin.com/in/sss99/', external: true },
+      { label: 'Follow on LinkedIn', href: 'https://www.linkedin.com/in/saswatasg/', external: true },
     ],
   },
 };

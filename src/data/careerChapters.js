@@ -8,7 +8,7 @@ export const careerChapters = [
     context: "D2C / Product growth",
     headline: "Finding and fixing friction in the buying journey.",
     description:
-      "Owned the product growth roadmap for a US-based furniture brand, from UX optimisation to revenue-driving features.",
+      "Owned the product growth roadmap for a furniture brand serving the US and Canada, from UX optimisation to revenue-driving features.",
     slug: "cart-checkout",
   },
   {
@@ -26,7 +26,7 @@ export const careerChapters = [
     id: "upcore",
     company: "Upcore Technologies",
     date: "Apr 2026 — Present",
-    role: "Product Discovery Manager",
+    role: "Product Manager",
     context: "Enterprise AI / Discovery → Deployment",
     headline: "Turning enterprise workflows into AI agent opportunities.",
     description:
@@ -49,7 +49,7 @@ export const impactStories = [
     note: "480K sessions analysed",
     metrics: [
       ["73%→54%", "Checkout abandonment"],
-      ["70+", "Products shipped"],
+      ["20+", "Experiments run"],
     ],
     slug: "cart-checkout",
   },

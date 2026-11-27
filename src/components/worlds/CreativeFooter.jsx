@@ -70,7 +70,7 @@ function Footer() {
             </h4>
             <ul className="space-y-2">
               {[
-                { href: "https://linkedin.com/in/sss99", label: "LinkedIn" },
+                { href: "https://linkedin.com/in/saswatasg", label: "LinkedIn" },
                 { href: "https://github.com/saswatasg", label: "GitHub" },
                 { href: "https://twitter.com/saswatasg", label: "Twitter" },
                 {
@@ -153,7 +153,7 @@ function Footer() {
             {[
               {
                 icon: Linkedin,
-                href: "https://linkedin.com/in/sss99",
+                href: "https://linkedin.com/in/saswatasg",
                 label: "LinkedIn",
               },
               {

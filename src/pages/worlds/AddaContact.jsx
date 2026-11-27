@@ -23,6 +23,7 @@ export default function AddaContact() {
       />
       <AddaPageHeader
         label="Contact"
+        variant="contact"
         title={
           <>
             Pull up
@@ -74,7 +75,7 @@ export default function AddaContact() {
             <ArrowUpRight size={18} />
           </a>
           <a
-            href="https://linkedin.com/in/sss99"
+            href="https://linkedin.com/in/saswatasg"
             target="_blank"
             rel="noopener noreferrer"
           >

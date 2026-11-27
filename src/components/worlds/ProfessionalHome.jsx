@@ -133,7 +133,7 @@ export function ProfessionalHero() {
               </Link>
               <a
                 className="resume-action"
-                href="/assets/resume.pdf"
+                href="/assets/resume.pdf?v=2026-10-12"
                 target="_blank"
                 rel="noopener noreferrer"
               >

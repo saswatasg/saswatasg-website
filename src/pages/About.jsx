@@ -8,10 +8,10 @@ import {
   Users,
   GraduationCap,
   Award,
-  BookOpen,
 } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
 import { PageEnd } from "@/components/workbench/PageHeader";
+import CredentialsSection from "@/components/workbench/CredentialsSection";
 const chapters = [
   {
     company: "Understand the actual problem",
@@ -96,6 +96,9 @@ export default function About() {
               <Link to="/builds">
                 What I’m building <ArrowUpRight size={16} />
               </Link>
+              <a href="#credentials">
+                Certifications & learning <ArrowUpRight size={16} />
+              </a>
             </div>
           </div>
           <motion.figure
@@ -229,46 +232,26 @@ export default function About() {
               <GraduationCap size={28} />
               <span className="wb-label">2022–2024</span>
               <h3>IIT Jodhpur</h3>
-              <p>MBA · Marketing & Analytics</p>
+              <p>MBA · Marketing & Analytics · CGPA 7.17/10</p>
             </article>
             <article className="wb-tone-sage">
               <GraduationCap size={28} />
               <span className="wb-label">2017–2021</span>
               <h3>Jalpaiguri Government Engineering College</h3>
-              <p>B.Tech · Mechanical Engineering</p>
+              <p>B.Tech · Mechanical Engineering · CGPA 7.72/10</p>
             </article>
             <article className="wb-tone-gold">
               <Award size={28} />
-              <span className="wb-label">RECOGNITION & SHARING</span>
+              <span className="wb-label">RECOGNITION & LEADERSHIP</span>
               <h3>Tata Imagination Challenge</h3>
               <p>
-                National semifinalist. I also informally mentor 5–6 early-career
-                professionals.
+                2023 semifinalist · Certificate of Merit. Joint Secretary,
+                Encore, SME IIT Jodhpur (2022–2024).
               </p>
             </article>
           </div>
-          <details className="wb-learning-details">
-            <summary>
-              <BookOpen size={20} /> The learning continues{" "}
-              <span>Applied AI · Analytics · Product operations</span>
-            </summary>
-            <div>
-              <p>
-                <strong>Applied AI</strong> — Anthropic Academy coursework in
-                Claude and AI workflows.
-              </p>
-              <p>
-                <strong>Analytics & growth</strong> — Google Skillshop
-                credentials in analytics, advertising and conversion
-                optimization.
-              </p>
-              <p>
-                <strong>Product operations</strong> — Zoho CRM administrator
-                training.
-              </p>
-            </div>
-          </details>
         </section>
+        <CredentialsSection />
         <section className="wb-about-personal">
           <span className="wb-label">THERE’S A PERSONAL SIDE, TOO</span>
           <h2>

@@ -1,14 +1,14 @@
 {
+  "dhanplan-retirement-calculator": {
+    "wordCount": 615,
+    "readingMinutes": 3
+  },
   "topshe-browser-voice-ai": {
     "wordCount": 523,
     "readingMinutes": 2
   },
   "tgb-hunt-linkedin-outreach-agent": {
     "wordCount": 526,
-    "readingMinutes": 2
-  },
-  "dhanplan-retirement-calculator": {
-    "wordCount": 545,
     "readingMinutes": 2
   },
   "data-deep-dive-method": {
@@ -56,7 +56,7 @@
     "readingMinutes": 2
   },
   "checkout-abandonment-73-to-54": {
-    "wordCount": 465,
+    "wordCount": 521,
     "readingMinutes": 2
   }
 }

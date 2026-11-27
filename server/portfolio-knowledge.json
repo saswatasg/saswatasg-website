@@ -1,10 +1,10 @@
 {
-  "updated": "2026-10-07",
-  "identity": "Saswata Subhra Sengupta, product manager based in Kolkata, India. Product discovery, solution design, end-to-end delivery, analytics, AI and growth. Contact: saswatasg@gmail.com. LinkedIn: https://linkedin.com/in/sss99. GitHub: https://github.com/saswatasg. Resume: /assets/resume.pdf. Full-time current role: Product Discovery Manager, Upcore Technologies, April 2026–present. Derived solutions and managed end-to-end delivery for 23+ clients. Six developers coordinated. DhanPlan is live; Meldstead is in pre-launch final audit. Do not present prototypes, mock-data demos or backtests as realised business impact.",
+  "updated": "2026-10-12",
+  "identity": "Saswata Subhra Sengupta, product manager based in Kolkata, India. Product discovery, solution design, end-to-end delivery, analytics, AI and growth. Contact: saswatasg@gmail.com. LinkedIn: https://linkedin.com/in/saswatasg. GitHub: https://github.com/saswatasg. Resume: /assets/resume.pdf?v=2026-10-12. Full-time since May 2024. Current public role: Product Manager; official designation Product Discovery Manager. Upcore Technologies, from 13 April 2026, hybrid Mohali; reports to the CEO. Derived solutions and managed end-to-end delivery for 23+ clients. Six developers coordinated. DhanPlan is live; Meldstead is pre-launch, in beta testing at meldstead.com/app. Do not present prototypes, mock-data demos or backtests as realised business impact.",
   "entries": [
     {
       "title": "Sierra Living Concepts",
-      "text": "May 2024 — Dec 2025. Product Manager · Growth. D2C / Product growth. Finding and fixing friction in the buying journey. Owned the product growth roadmap for a US-based furniture brand, from UX optimisation to revenue-driving features.",
+      "text": "May 2024 — Dec 2025. Product Manager · Growth. D2C / Product growth. Finding and fixing friction in the buying journey. Owned the product growth roadmap for a furniture brand serving the US and Canada, from UX optimisation to revenue-driving features.",
       "url": "/experience",
       "kind": "career"
     },
@@ -16,7 +16,7 @@
     },
     {
       "title": "Upcore Technologies",
-      "text": "Apr 2026 — Present. Product Discovery Manager. Enterprise AI / Discovery → Deployment. Turning enterprise workflows into AI agent opportunities. Deriving solutions and managing delivery end to end for 23+ clients, alongside discovery and six-developer delivery coordination.",
+      "text": "Apr 2026 — Present. Product Manager. Enterprise AI / Discovery → Deployment. Turning enterprise workflows into AI agent opportunities. Deriving solutions and managing delivery end to end for 23+ clients, alongside discovery and six-developer delivery coordination.",
       "url": "/experience",
       "kind": "career"
     },
@@ -88,67 +88,67 @@
     },
     {
       "title": "DhanPlan",
-      "text": "Connect contributions, assets and retirement withdrawals in a monthly plan with visible assumptions. Status: Independent product · Live. Tags: Retirement planning, Scenario modelling, Monthly ledger",
+      "text": "Designed, built and deployed solo, end to end. India-first retirement planning with SIP, EPF, PPF, NPS and FIRE calculators, a connected monthly ledger, gap-solving, stress scenarios and a published methodology. Status: Independent product · Live · Since 26 May 2026. Reported monthly averages excluding the launch month, as of 12 October 2026. Users and calculator runs measure different activities. Zero marketing spend. 400+ Monthly unique users; ~220 Calculator runs / month Tags: Retirement planning, Scenario modelling, Monthly ledger",
       "url": "/builds#dhanplan",
       "kind": "build"
     },
     {
       "title": "Meldstead",
-      "text": "Bring tasks, documents, whiteboards and timelines into one connected project workspace. Status: Independent product · Pre-launch final audit. Tags: Project workspace, Collaboration",
+      "text": "Designed and built solo in six weekends. Task dependencies, documents, infinite whiteboards and timelines; an MCP connector for AI assistants and imports from Asana, ClickUp, monday.com, Notion, Linear and Jira. Status: Independent product · Pre-launch · Beta testing. Beta snapshot from 1 October 2026, reported 12 October. Active means logging in or making an update at least once every 72 hours. 180+ Beta users; 130+ Active users Tags: Project workspace, Collaboration",
       "url": "/builds#meldstead",
       "kind": "build"
     },
     {
       "title": "Inventory Leveling Agent",
-      "text": "Trace shared component demand, net available stock and schedule purchasing in a procurement demo. Status: Upcore Technologies · Client demo · Mock data. Tags: MRP logic, Procurement, React, TypeScript",
+      "text": "Trace shared component demand, net available stock and schedule purchasing in a procurement demo. Status: Upcore Technologies · Client demo · Mock data. An Upcore Technologies client demo using mock data: expands BOM demand, nets inventory and schedules purchasing. The repository documents 28 reconciliation tests; there is no live ERP integration.  Tags: MRP logic, Procurement, React, TypeScript",
       "url": "/builds#inventory-leveling-agent",
       "kind": "build"
     },
     {
       "title": "BlogHero",
-      "text": "Turn search opportunities and research into reviewable WordPress drafts and a tracked content workflow. Status: Client tool · Reported client use. Tags: Search Console, Python, Content workflows",
+      "text": "Turn search opportunities and research into reviewable WordPress drafts and a tracked content workflow. Status: Client tool · Reported client use. A Sierra Living Concepts content tool connecting Search Console opportunities, research and writing to WordPress drafts and a Sheets run log. It creates drafts rather than publishing automatically; client impact metrics are not published.  Tags: Search Console, Python, Content workflows",
       "url": "/builds#bloghero",
       "kind": "build"
     },
     {
       "title": "LinkForge",
-      "text": "Inspect domains, contacts and page matches before drafting backlink outreach into a shared tracker. Status: Client-oriented tool · Documented implementation. Tags: NiceGUI, Google Sheets, Outreach workflows",
+      "text": "Inspect domains, contacts and page matches before drafting backlink outreach into a shared tracker. Status: Client-oriented tool · Documented implementation. A desktop workflow for Sierra Living Concepts: discover and vet domains, find contacts, match pages and draft pitches into a Google Sheets tracker. Suppression rules apply throughout; it does not send outreach automatically. Deployment and adoption are not established here.  Tags: NiceGUI, Google Sheets, Outreach workflows",
       "url": "/builds#linkforge",
       "kind": "build"
     },
     {
       "title": "Pixel Display Controller",
-      "text": "Control text, images and GIFs on a 32×32 Bluetooth display through a web interface. Status: Personal build · Hardware MVP. Tags: Next.js, FastAPI, Bluetooth, Hardware integration",
+      "text": "Control text, images and GIFs on a 32×32 Bluetooth display through a web interface. Status: Personal build · Hardware MVP. A personal controller for a 32×32 BLE display. A Next.js interface connects through a local FastAPI bridge for text, images, GIFs and device controls. The repository reports an MVP tested on hardware; this is a personal integration, not a commercial deployment.  Tags: Next.js, FastAPI, Bluetooth, Hardware integration",
       "url": "/builds#pixel-display-controller",
       "kind": "build"
     },
     {
       "title": "FilmRisk.AI",
-      "text": "Explore film-risk scoring through published backtests and an evaluation of where the model falls short. Status: Research experiment · Weak backtest. Tags: Next.js, Gradient boosting, Bayesian priors, Evaluation",
+      "text": "Explore film-risk scoring through published backtests and an evaluation of where the model falls short. Status: Research experiment · Weak backtest. A TypeScript scoring experiment using 2,454 film records, of which 729 have trainable financial data. Published temporal backtests did not establish an advantage over simple baselines. The useful artifact is the evaluation and its limitations.  Tags: Next.js, Gradient boosting, Bayesian priors, Evaluation",
       "url": "/builds#filmrisk-ai",
       "kind": "build"
     },
     {
       "title": "Topshe",
-      "text": "Run a local language model in the browser with conversation storage and experimental voice controls. Status: Personal experiment · Browser-local LLM. Tags: React, wllama, Web Speech API, PWA",
+      "text": "Run a local language model in the browser with conversation storage and experimental voice controls. Status: Personal experiment · Browser-local LLM. An experimental assistant running a quantised Qwen model through WebAssembly, with local conversation storage. Voice uses browser speech APIs and may involve remote services. Calendar, email and smart-home integrations are planned rather than delivered.  Tags: React, wllama, Web Speech API, PWA",
       "url": "/builds#topshe",
       "kind": "build"
     },
     {
       "title": "TGB Hunt",
-      "text": "Explore campaign task orchestration and follow-ups in a self-hosted outreach automation experiment. Status: Archive · Automation experiment. Tags: Django, Playwright, Task orchestration",
+      "text": "Explore campaign task orchestration and follow-ups in a self-hosted outreach automation experiment. Status: Archive · Automation experiment. A Django and Playwright experiment for campaign tasks, connection requests and follow-ups. The implementation can send automatically; a mandatory review gate is not established. Kept as an archive of workflow engineering and product constraints.  Tags: Django, Playwright, Task orchestration",
       "url": "/builds#tgb-hunt",
       "kind": "build"
     },
     {
       "title": "Intent",
-      "text": "Explore a more deliberate matching experience through a working dating-product prototype. Status: Independent prototype · Demo. Tags: Next.js, Supabase, Product exploration",
+      "text": "Explore a more deliberate matching experience through a working dating-product prototype. Status: Independent prototype · Demo. An independent dating-product prototype built with Next.js and Supabase. Explore the product direction through the demo; verified-profile coverage, matching quality and public launch timing are not established.  Tags: Next.js, Supabase, Product exploration",
       "url": "/builds#intent",
       "kind": "build"
     },
     {
       "title": "11 PM Cinema",
-      "text": "Choose a film together through a compact app built around mood-led suggestions. Status: Archive · Personal app. Tags: Next.js, TypeScript",
+      "text": "Choose a film together through a compact app built around mood-led suggestions. Status: Archive · Personal app. A personal movie-selection app exploring mood-led choices for two people. A compact build rather than a claim of commercial traction.  Tags: Next.js, TypeScript",
       "url": "/builds#11-pm-cinema",
       "kind": "build"
     },
@@ -172,7 +172,7 @@
     },
     {
       "title": "AI Guardrail Evaluation",
-      "text": "Upcore Technologies. Built and stress-tested a guardrail system across five evaluations. The reported pass rate was 100% against a 40% baseline; the limited test scope does not establish general reliability. 5 evaluations · Limited test scope",
+      "text": "Upcore Technologies. Built and stress-tested sales-conversation guardrails: five assertions across three test cases passed, versus a 40% baseline. The small evaluation does not establish production reliability. 5 assertions · 3 test cases · Limited scope",
       "url": "/work",
       "kind": "product work"
     },
@@ -304,13 +304,13 @@
     },
     {
       "title": "Acquisition Funnel Rebuild — Coffee D2C",
-      "text": "Freelance · Caffena. Rebuilt the coffee brand's full acquisition funnel — landing pages, offer architecture, and paid media creative testing — while working full-time at Sierra Living Concepts. Revenue: ₹1.62L → ₹5.78L/mo (+257%)",
+      "text": "Freelance · Caffena Coffee, Delhi. Rebuilt the coffee brand's full acquisition funnel — landing pages, offer architecture, and paid media creative testing — while working full-time at Sierra Living Concepts. Revenue: ₹1.62L → ₹5.78L/mo (+257%)",
       "url": "/work",
       "kind": "product work"
     },
     {
       "title": "Lead-Gen Engine — Home Interiors",
-      "text": "Freelance · Diwan. Designed and ran an always-on lead-generation engine for a home interiors brand — offer positioning, landing flow, and qualification filters. 478–523 qualified leads/mo · CPL: ₹277–293",
+      "text": "Freelance · Diwan Plywood, Jaipur. Designed and ran an always-on lead-generation engine for a home interiors brand — offer positioning, landing flow, and qualification filters. 478–523 qualified leads/mo · CPL: ₹277–293",
       "url": "/work",
       "kind": "product work"
     },
@@ -327,6 +327,186 @@
       "kind": "personal"
     },
     {
+      "title": "Knowing what to buy. And when to buy it.",
+      "text": "A manufacturer’s planning question is bigger than “what is running low?” It is whether the right components will arrive in time, without tying up cash before they are needed. This demo makes that relationship visible. The delivered artifact connects inventory health, procurement timing and cost impact. It runs on realistic mock data with no live ERP connection, backend or database. Production integration, data quality, operational acceptance and realized financial effects remain separate deployment and measurement questions. The planning problem: A finished product can depend on many components, and the same inexpensive part can appear in several bills of material. Looking at each order separately hides the combined requirement. Buying every component immediately can solve one timing problem while tying up cash before production needs it. My contribution: At Upcore Technologies, I derive solutions and manage their delivery end to end for 23+ clients. Inventory Leveling is one concrete client-demo artifact within that work: translating a procurement problem into a product workflow, planning logic and a working interface. The demo’s scope is distinct from an integrated production deployment. From a component list to a planning decision: The workflow expands sales orders through their bills of material, combines gross demand by component and nets it against on-hand stock and incoming purchase orders. It exposes stock requirements, shortage priorities and procurement timing. A per-order trace lets the user inspect why a shared component needs attention. A schedule that responds to the plan: The user can change the build date and quantity or upload a bill of material as CSV. The Gantt updates the ordering schedule around those inputs. Components whose lead time exceeds the available runway are flagged for forecasting or pre-stocking. Cost views express consequences in working capital and carrying costs using the demo data. Validation before integration: The public repository documents 28 reconciliation tests covering demand aggregation, stock classifications, recommended quantities, independent cost calculations, lead-time scheduling and CSV parsing. This validates calculations against the defined dataset; it does not measure realized client savings or establish resilience against every production-data condition.",
+      "url": "/case-studies/upcore-inventory-leveling",
+      "kind": "case study detail"
+    },
+    {
+      "title": "Find the right problem. Own the path to release.",
+      "text": "Enterprise interest in AI is a starting point. I own the journey from client onboarding to discovery, solution definition and delivery. At Upcore Technologies, that responsibility spans 23+ clients. Built a discovery practice and took responsibility for deriving solutions and managing delivery across 23+ client engagements. This overview covers the role and operating scope; the inventory case below shows a specific solution and its delivery stage. Build a discovery practice, not just a call calendar: I built the discovery practice from scratch: structured client conversations, a survey with 500+ respondents and an evidence framework for prioritization. The purpose was to give problem definition and opportunity selection a repeatable basis. Client conversations reveal workflow details; the survey adds a broader perspective. The evidence framework helps bring those inputs into opportunity discussions. Understand the opportunity before defining the solution: The work includes 20+ prospective-client conversations across 12 verticals and a prioritized top-three opportunity brief. The brief connects opportunities to their importance, expected value and feasibility, making the basis for the next product decision visible. Carry the solution through delivery: I derive solutions and manage their delivery end to end for 23+ clients. I also coordinate a six-developer team through sprint planning and backlog management. This is delivery leadership across functions; the developers are not my direct reports. Turn evidence into a product commitment: I work with the CEO on niche definition, pricing and opportunity selection. Five candidate sub-sectors were narrowed to two committed verticals. For each solution, my delivery responsibilities include MVP scope, requirements, user stories, acceptance criteria, priorities and feature trade-offs. I coordinate a six-developer team through prototyping, sprint planning, validation and delivery. Different industries, recurring product questions: The portfolio spans retail and post-purchase support, marketing workflows, automotive quality, real-estate follow-ups, staffing, wealth operations, healthcare documentation, hospitality and field service. My ownership covers onboarding through delivery for the professional engagements I handle; these examples describe scope, not a single shared deployment or a blanket claim of financial impact. Evaluate the agent's failure modes: For AI-assisted sales conversations, I built and stress-tested guardrails against fabricated headcount assumptions and unearned savings claims. Five of five assertions passed across three test cases, compared with a 40% baseline. The small evaluation is an inspectable quality check; it does not establish production reliability across all client workflows. Make the work tangible: Inventory Leveling & Procurement Intelligence is a public example of a solution expressed as a working client demo. It translates orders, bills of material, available stock and lead times into procurement decisions. Its inspectable planning logic and tests provide a concrete artifact alongside the broader research and delivery work. What the work produces: The work produces research evidence, prioritized opportunity briefs, solution definitions and client-facing deliverables. The inventory-planning demo provides one inspectable example of the product thinking.",
+      "url": "/case-studies/upcore-discovery",
+      "kind": "case study detail"
+    },
+    {
+      "title": "Turn prospect signals into the next useful action.",
+      "text": "A qualification framework should explain why a prospect deserves attention and what the team should do next. At Upcore Technologies, I built a structured scorecard to support that decision. Built the scorecard and three AI-assisted outbound pipelines reaching 150+ prospects per week, with 12+ meetings and seven demos or proposals reported weekly. Cost-to-book fell 36% in the broader outbound workflow. The initial 32% message reply rate covered only the first 116 messages; it is not presented as a sustained rate or as proof that scoring alone caused the improvement. The decision behind the score: Qualification turns prospect information into a consistent basis for deciding where to spend attention. A shared framework makes that decision easier to explain across the team. The output is a priority and a next action, rather than a promise that a prospect will convert. What I built: I developed a five-dimension qualification framework on a 100-point scale and applied it to the live pipeline. Four tiers—Hot, Warm, Educate and Park—make the score actionable. The framework supports commercial judgment; the score itself is not a measured probability of closing a deal. Keep the evidence visible: A useful review should trace a rating to the prospect information behind it. Missing information should remain unknown rather than become an optimistic assumption. The value of the scorecard is its explainability: the next conversation has a clear basis, and the team can review the evidence behind a priority.",
+      "url": "/case-studies/upcore-lead-scoring",
+      "kind": "case study detail"
+    },
+    {
+      "title": "Claude 101",
+      "text": "Anthropic Academy. Course completion. Issued May 2026.",
+      "url": "/about#credentials",
+      "kind": "credential"
+    },
+    {
+      "title": "Claude Code 101",
+      "text": "Anthropic Academy. Course completion. Issued May 2026.",
+      "url": "/about#credentials",
+      "kind": "credential"
+    },
+    {
+      "title": "Claude Code in Action",
+      "text": "Anthropic Academy. Course completion. Issued 2026.",
+      "url": "/about#credentials",
+      "kind": "credential"
+    },
+    {
+      "title": "Claude with the Anthropic API",
+      "text": "Anthropic Academy. Course completion. Issued 2026.",
+      "url": "/about#credentials",
+      "kind": "credential"
+    },
+    {
+      "title": "Introduction to Model Context Protocol",
+      "text": "Anthropic Academy. Course completion. Issued 2026.",
+      "url": "/about#credentials",
+      "kind": "credential"
+    },
+    {
+      "title": "Model Context Protocol: Advanced Topics",
+      "text": "Anthropic Academy. Course completion. Issued 2026.",
+      "url": "/about#credentials",
+      "kind": "credential"
+    },
+    {
+      "title": "Introduction to Agent Skills",
+      "text": "Anthropic Academy. Course completion. Issued 2026.",
+      "url": "/about#credentials",
+      "kind": "credential"
+    },
+    {
+      "title": "Introduction to Subagents",
+      "text": "Anthropic Academy. Course completion. Issued 2026.",
+      "url": "/about#credentials",
+      "kind": "credential"
+    },
+    {
+      "title": "Claude Platform 101",
+      "text": "Anthropic Academy. Course completion. Issued 2026.",
+      "url": "/about#credentials",
+      "kind": "credential"
+    },
+    {
+      "title": "Introduction to Claude Cowork",
+      "text": "Anthropic Academy. Course completion. Issued 2026.",
+      "url": "/about#credentials",
+      "kind": "credential"
+    },
+    {
+      "title": "Claude with Amazon Bedrock",
+      "text": "Anthropic Academy. Course completion. Issued 2026.",
+      "url": "/about#credentials",
+      "kind": "credential"
+    },
+    {
+      "title": "Claude with Google Vertex AI",
+      "text": "Anthropic Academy. Course completion. Issued 2026.",
+      "url": "/about#credentials",
+      "kind": "credential"
+    },
+    {
+      "title": "AI Fluency: Framework & Foundations",
+      "text": "Anthropic Academy. Course completion. Issued 2026.",
+      "url": "/about#credentials",
+      "kind": "credential"
+    },
+    {
+      "title": "AI Fluency: AI Capabilities & Limitations",
+      "text": "Anthropic Academy. Course completion. Issued 2026.",
+      "url": "/about#credentials",
+      "kind": "credential"
+    },
+    {
+      "title": "AI Fluency for Builders",
+      "text": "Anthropic Academy. Course completion. Issued 2026.",
+      "url": "/about#credentials",
+      "kind": "credential"
+    },
+    {
+      "title": "AI Fluency for Students",
+      "text": "Anthropic Academy. Course completion. Issued 2026.",
+      "url": "/about#credentials",
+      "kind": "credential"
+    },
+    {
+      "title": "AI Fluency for Educators",
+      "text": "Anthropic Academy. Course completion. Issued 2026.",
+      "url": "/about#credentials",
+      "kind": "credential"
+    },
+    {
+      "title": "AI Fluency for Nonprofits",
+      "text": "Anthropic Academy. Course completion. Issued 2026.",
+      "url": "/about#credentials",
+      "kind": "credential"
+    },
+    {
+      "title": "AI Fluency for Small Businesses",
+      "text": "Anthropic Academy. Course completion. Issued 2026.",
+      "url": "/about#credentials",
+      "kind": "credential"
+    },
+    {
+      "title": "Teaching the AI Fluency Framework",
+      "text": "Anthropic Academy. Course completion. Issued 2026.",
+      "url": "/about#credentials",
+      "kind": "credential"
+    },
+    {
+      "title": "Google Analytics Certification (2026)",
+      "text": "Google Skillshop. Certification. Issued 1 Sep 2026. Valid to 1 Sep 2027.",
+      "url": "/about#credentials",
+      "kind": "credential"
+    },
+    {
+      "title": "AI-Powered Performance Ads Certification",
+      "text": "Google Skillshop. Certification. Issued 1 Sep 2026. Valid to 1 Sep 2027.",
+      "url": "/about#credentials",
+      "kind": "credential"
+    },
+    {
+      "title": "Conversion Optimization Certification Exam",
+      "text": "Google Skillshop. Certification. Issued 1 Sep 2026. Valid to 1 Sep 2027.",
+      "url": "/about#credentials",
+      "kind": "credential"
+    },
+    {
+      "title": "Zoho CRM for Administrators",
+      "text": "Zoho. Training completion. Issued 26–30 May 2025.",
+      "url": "/about#credentials",
+      "kind": "credential"
+    },
+    {
+      "title": "What makes customers satisfied?",
+      "text": "MBA · Customer research. 6,500+ reviews. Examined Amazon reviews across six e-commerce categories alongside survey data, using NLP and quantitative research to identify satisfaction drivers and recommend product and service improvements. Research synthesis, dashboards and recommendations; an academic study.",
+      "url": "/about",
+      "kind": "academic"
+    },
+    {
+      "title": "Which health-monitoring product should exist?",
+      "text": "MBA · Product strategy. Segmentation → MVP. Used factor and cluster analysis, competitive research and market sizing to define customer segments, prioritise features and propose an MVP roadmap for an IoT health-monitoring application. A product-strategy proposal; not a commercial product launch.",
+      "url": "/about",
+      "kind": "academic"
+    },
+    {
+      "title": "Personal product usage definitions",
+      "text": "Beta snapshot from 1 October 2026, reported 12 October. Active means logging in or making an update at least once every 72 hours. Reported monthly averages excluding the launch month, as of 12 October 2026. Users and calculator runs measure different activities. Zero marketing spend.",
+      "url": "/builds",
+      "kind": "build"
+    },
+    {
       "title": "The personal side: আড্ডা (Adda)",
       "text": "A personal cultural journal: stories, films and everyday observations, Bengal and Kolkata. Cinema interests include Satyajit Ray, Rituparno Ghosh, Hollywood and some Bollywood. No specific favourite film ranking has been supplied. Photography page currently contains illustrative placeholders, not a curated photo collection.",
       "url": "/adda",
@@ -334,13 +514,13 @@
     },
     {
       "title": "Education and learning",
-      "text": "MBA, Marketing & Analytics, IIT Jodhpur, 2022–2024. B.Tech, Mechanical Engineering, Jalpaiguri Government Engineering College, 2017–2021. Anthropic Academy coursework; Google Skillshop credentials; Zoho CRM administrator training. Tata Imagination Challenge national semifinalist. Informally mentors 5–6 early-career professionals.",
+      "text": "MBA, Marketing & Analytics, IIT Jodhpur, 2022–2024. B.Tech, Mechanical Engineering, Jalpaiguri Government Engineering College, 2017–2021. Anthropic Academy coursework; Google Skillshop credentials; Zoho CRM administrator training. MBA CGPA 7.17/10, B.Tech CGPA 7.72/10. Joint Secretary, Encore, SME IIT Jodhpur. Tata Imagination Challenge 2023 semifinalist. Informally mentors 5–6 early-career professionals.",
       "url": "/about",
       "kind": "about"
     },
     {
       "title": "Consulting and earlier experience",
-      "text": "Independent consulting alongside Sierra Living Concepts, May–Dec 2025: Caffena acquisition funnel, monthly revenue ₹1.62L to ₹5.78L (+257%) over three months; Diwan lead generation, 478–523 qualified leads/month, ₹277–293 CPL. Mozo Hunt Pvt Ltd Marketing & Sales Intern, May–July 2023. Rotaract Club, Delhi, Marketing Intern, December 2022. Freelance photography September 2019–June 2021, 58+ projects and a six-person creative team.",
+      "text": "Independent consulting alongside Sierra Living Concepts, May–Dec 2025: Caffena Coffee, Delhi, acquisition funnel, monthly revenue ₹1.62L to ₹5.78L (+257%) over three months; Diwan Plywood, Jaipur, lead generation, 478–523 qualified leads/month, ₹277–293 CPL. Mozo Hunt Pvt Ltd Marketing & Sales Intern, May–July 2023. Rotaract Club, Delhi, Marketing Intern, December 2022. Freelance photography September 2019–June 2021, 58+ projects and a six-person creative team.",
       "url": "/experience",
       "kind": "career"
     },

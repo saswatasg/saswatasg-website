@@ -14,7 +14,7 @@ const AuthorBox = ({ compact = false }) => (
           : 'PM at Upcore Technologies. Cut checkout abandonment 73.1% to 53.9%. IIT Jodhpur MBA. Writing about delivered work, product decisions and experiments.'}
       </p>
       <div className="flex items-center gap-3 mt-2">
-        <a href="https://www.linkedin.com/in/sss99/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-xs font-bold text-purple hover:text-ink transition-colors">
+        <a href="https://www.linkedin.com/in/saswatasg/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-xs font-bold text-purple hover:text-ink transition-colors">
           <Linkedin className="w-3.5 h-3.5" /> LinkedIn
         </a>
         <a href="https://github.com/saswatasg" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-xs font-bold text-purple hover:text-ink transition-colors">

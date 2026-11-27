@@ -1,14 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import PageMeta from "@/components/PageMeta";
+import UnfinishedRoom from "@/components/worlds/UnfinishedRoom";
 import Portrait from "@/components/worlds/Portrait";
-import {
-  Owl,
-  Flower,
-  FolkBorder,
-  FishRule,
-  AddaWordmark,
-} from "@/components/worlds/Motifs";
+import { JournalArt } from "@/components/worlds/JournalArt";
+import { Owl, Flower, FolkBorder, FishRule } from "@/components/worlds/Motifs";
 import { books, photographySeries } from "@/data/creativeContent";
 import { openSourceProjects } from "@/data/projectsData";
 import AddaPageHeader, {
@@ -40,49 +36,12 @@ export function BookPreview({ book }) {
 export default function Adda() {
   const series = photographySeries[0];
   return (
-    <div className="adda-home">
+    <div className="adda-home room-home">
       <PageMeta
         title="Adda | Saswata S. Sengupta"
         description="Pull up a chair at Adda, Saswata’s personal side. Little stories, a writing desk, films that linger and a little Bengal."
       />
-      <FolkBorder />
-      <section className="adda-hero shared-hero">
-        <div className="adda-hero-copy">
-          <p className="eyebrow">COME IN. THERE’S ROOM FOR ANOTHER STORY.</p>
-          <AddaWordmark />
-          <h1>
-            The world is full
-            <br />
-            of <em>little stories.</em>
-          </h1>
-          <p>
-            A conversation that goes on a little longer.
-            <br />
-            Welcome to the other side of my workbench.
-          </p>
-          <a className="adda-button" href="#adda-shelf">
-            Take a look around ↓
-          </a>
-        </div>
-        <div className="adda-portrait-wrap">
-          <Flower className="portrait-flower" />
-          <Portrait world="adda" />
-          <span className="adda-handnote">
-            Same person,
-            <br />
-            another lens.
-          </span>
-        </div>
-        <img
-          className="adda-skyline"
-          src="/assets/adda/kolkata-skyline.svg"
-          alt=""
-          aria-hidden="true"
-          width="1800"
-          height="500"
-        />
-        <Owl className="adda-hero-owl" />
-      </section>
+      <UnfinishedRoom />
       <FishRule />
       <nav className="adda-contents" aria-label="Explore Adda">
         <span className="eyebrow">AROUND THE TABLE</span>
@@ -150,9 +109,6 @@ export default function Adda() {
             </h3>
             <p>A detective story in North Kolkata.</p>
             <p>A school and a town with questions.</p>
-            <Link className="text-link" to="/writing">
-              Open the writing desk ↗
-            </Link>
           </div>
         </div>
       </section>
@@ -174,9 +130,9 @@ export default function Adda() {
             Stay for the cinema ↗
           </Link>
         </div>
-        <span className="film-reel" aria-hidden="true">
-          ◉
-        </span>
+        <div className="cinema-projector-art">
+          <JournalArt variant="cinema" />
+        </div>
       </section>
       <section className="adda-personal shared-section" id="adda-person">
         <Owl />

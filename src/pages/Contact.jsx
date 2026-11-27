@@ -23,7 +23,7 @@ const links = [
     icon: Linkedin,
     label: "Connect on LinkedIn",
     detail: "The professional conversation",
-    href: "https://linkedin.com/in/sss99",
+    href: "https://linkedin.com/in/saswatasg",
     tone: "blue",
   },
   {
@@ -37,7 +37,7 @@ const links = [
     icon: FileText,
     label: "Resume",
     detail: "The journey, in one document",
-    href: "/assets/resume.pdf",
+    href: "/assets/resume.pdf?v=2026-10-12",
     tone: "clay",
   },
 ];

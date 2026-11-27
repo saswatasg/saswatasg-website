@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 const stories = [
   {
     company: "Upcore Technologies",
-    role: "Product Discovery Manager · Apr 2026–present",
+    role: "Product Manager · Apr 2026–present",
     domain: "ENTERPRISE AI",
     color: "var(--wb-gold)",
     title: "Taking client problems through to delivery.",

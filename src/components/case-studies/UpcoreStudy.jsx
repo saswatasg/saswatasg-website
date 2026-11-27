@@ -59,7 +59,7 @@ export default function UpcoreStudy({ study }) {
         variants={itemVariants}
         className="my-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium"
       >
-        <span>Role · Product Discovery Manager</span>
+        <span>Role · Product Manager (Product Discovery)</span>
         <span>{content.stage}</span>
       </motion.div>
       <motion.section
@@ -67,7 +67,9 @@ export default function UpcoreStudy({ study }) {
         aria-label="Workflow overview"
         className="bg-ink text-white rounded-2xl p-6 md:p-8 mb-8"
       >
-        <p className="text-xs font-bold tracking-widest mb-5 text-white">THE WORKFLOW</p>
+        <p className="text-xs font-bold tracking-widest mb-5 text-white">
+          THE WORKFLOW
+        </p>
         <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {content.flow.map((step, i) => (
             <li key={step} className="border border-white/30 rounded-xl p-4">
@@ -82,7 +84,7 @@ export default function UpcoreStudy({ study }) {
         <p className="mt-5 text-sm text-white/80">
           {study === "inventory"
             ? "A schematic of the demo logic. Figures in the application use mock data."
-            : "A schematic overview, rather than a reproduction of a confidential client artifact."}
+            : "A schematic overview of the workflow and its decision points."}
         </p>
       </motion.section>
       <div className="space-y-5">

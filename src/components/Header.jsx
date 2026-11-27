@@ -37,6 +37,9 @@ const addaNavItems = [
 ];
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [compact, setCompact] = useState(false);
+  const [chapter, setChapter] = useState("Come in");
+  const addaToggle = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
   const root = useRef(null),
@@ -54,6 +57,50 @@ export default function Header() {
   const progress = useSpring(scrollYProgress, { stiffness: 100, damping: 28 });
   useEffect(() => setOpen(false), [location.pathname, location.search]);
   useEffect(() => {
+    if (!creative) {
+      setCompact(false);
+      return;
+    }
+    let frame;
+    const update = () => {
+      const mobile = window.matchMedia("(max-width:999px)").matches;
+      setCompact(
+        (previous) => mobile || window.scrollY > (previous ? 90 : 160),
+      );
+      const current = addaNavItems.find((item) =>
+        location.pathname.startsWith(item.path.split("?")[0]),
+      );
+      let label = current?.name || "Come in";
+      if (location.pathname === "/adda") {
+        [
+          ["adda-shelf", "A second look"],
+          ["adda-desk", "On the desk"],
+          ["adda-cinema", "After the credits"],
+          ["adda-person", "The person"],
+        ].forEach(([id, text]) => {
+          if (
+            document.getElementById(id)?.getBoundingClientRect().top <
+            window.innerHeight * 0.45
+          )
+            label = text;
+        });
+      }
+      setChapter(label);
+    };
+    const requestUpdate = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", requestUpdate);
+      window.removeEventListener("resize", requestUpdate);
+    };
+  }, [creative, location.pathname]);
+  useEffect(() => {
     const desktop = window.matchMedia("(min-width:1000px)");
     const close = () => {
       if (desktop.matches) setOpen(false);
@@ -66,7 +113,7 @@ export default function Header() {
     const escape = (event) => {
       if (event.key === "Escape") {
         setOpen(false);
-        toggle.current?.focus();
+        (creative && compact ? addaToggle.current : toggle.current)?.focus();
       }
     };
     const outside = (event) => {
@@ -78,7 +125,7 @@ export default function Header() {
       document.removeEventListener("keydown", escape);
       document.removeEventListener("pointerdown", outside);
     };
-  }, [open]);
+  }, [open, creative, compact]);
   const navigation = (mobile) =>
     (creative ? addaNavItems : navItems).map((item) => {
       const path = item.path.split("?")[0];
@@ -110,7 +157,7 @@ export default function Header() {
   return (
     <header
       ref={root}
-      className={`wb-island ${creative ? "adda-island" : ""} ${open ? "is-expanded" : ""}`}
+      className={`wb-island ${creative ? "adda-island" : ""} ${creative && compact ? "is-compact" : ""} ${open ? "is-expanded" : ""}`}
       aria-label={`${creative ? "Adda" : "Workbench"} navigation`}
     >
       <div className="wb-island-row">
@@ -129,45 +176,68 @@ export default function Header() {
           className="wb-mode-switch wb-world-switch"
           aria-label="Choose a side"
         >
-          {["workbench", "adda"].map((mode) => (
-            <a
-              key={mode}
-              href={destination(mode)}
-              aria-current={world === mode ? "page" : undefined}
-              aria-disabled={!!transitioning}
-              onClick={(event) => {
-                if (
-                  event.button === 0 &&
-                  !event.metaKey &&
-                  !event.ctrlKey &&
-                  !event.shiftKey &&
-                  !event.altKey
-                ) {
-                  event.preventDefault();
-                  setOpen(false);
-                  switchWorld(mode);
+          {["workbench", "adda"].map((mode) => {
+            const menuControl = creative && compact && mode === "adda";
+            const Control = menuControl ? "button" : "a";
+            return (
+              <Control
+                key={mode}
+                ref={menuControl ? addaToggle : undefined}
+                href={menuControl ? undefined : destination(mode)}
+                aria-current={
+                  !menuControl && world === mode ? "page" : undefined
                 }
-              }}
-            >
-              {world === mode && <span className="wb-mode-indicator" />}
-              <span className="wb-switch-word">
-                {mode === "adda" ? (
-                  <>
-                    <Coffee size={14} />
-                    <span lang="bn" className="wb-switch-bengali">
-                      আড্ডা
-                    </span>
-                    <small>(Adda)</small>
-                  </>
-                ) : (
-                  <>
-                    <Briefcase size={14} />
-                    <span>Workbench</span>
-                  </>
+                aria-expanded={menuControl ? open : undefined}
+                aria-controls={menuControl ? "wb-mobile-navigation" : undefined}
+                aria-label={
+                  menuControl
+                    ? `আড্ডা (Adda) — ${open ? "close" : "open"} navigation`
+                    : undefined
+                }
+                aria-disabled={!!transitioning}
+                onClick={(event) => {
+                  if (menuControl) {
+                    setOpen((value) => !value);
+                    return;
+                  }
+                  if (
+                    event.button === 0 &&
+                    !event.metaKey &&
+                    !event.ctrlKey &&
+                    !event.shiftKey &&
+                    !event.altKey
+                  ) {
+                    event.preventDefault();
+                    setOpen(false);
+                    switchWorld(mode);
+                  }
+                }}
+              >
+                {world === mode && <span className="wb-mode-indicator" />}
+                <span className="wb-switch-word">
+                  {mode === "adda" ? (
+                    <>
+                      <Coffee size={14} />
+                      <span lang="bn" className="wb-switch-bengali">
+                        আড্ডা
+                      </span>
+                      <small>(Adda)</small>
+                    </>
+                  ) : (
+                    <>
+                      <Briefcase size={14} />
+                      <span>Workbench</span>
+                    </>
+                  )}
+                </span>
+                {menuControl && (
+                  <span className="adda-island-caption">
+                    {chapter} <span aria-hidden="true">{open ? "−" : "+"}</span>
+                  </span>
                 )}
-              </span>
-            </a>
-          ))}
+              </Control>
+            );
+          })}
         </nav>
         <button
           className="wb-nav-cta"
@@ -204,7 +274,31 @@ export default function Header() {
             }}
           >
             <div>
+              {creative && (
+                <Link
+                  to="/adda"
+                  className="wb-nav-link"
+                  onClick={() => setOpen(false)}
+                >
+                  Adda home <Home size={17} />
+                </Link>
+              )}
               {navigation(true)}
+              {creative && location.pathname === "/adda" && (
+                <div className="adda-chapter-links" aria-label="On this page">
+                  <span>IN THIS ROOM</span>
+                  {[
+                    ["adda-shelf", "A second look"],
+                    ["adda-desk", "On the desk"],
+                    ["adda-cinema", "After the credits"],
+                    ["adda-person", "The person"],
+                  ].map(([id, label]) => (
+                    <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>
+                      {label} <ArrowUpRight size={15} />
+                    </a>
+                  ))}
+                </div>
+              )}
               <Link
                 to="/"
                 className="wb-nav-link"
