@@ -3,10 +3,7 @@ import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import { useLocation } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import CreativeFooter from "@/components/worlds/CreativeFooter";
-import WorldMotion from "@/components/worlds/WorldMotion";
 import WorkbenchMotion from "@/components/workbench/WorkbenchMotion";
-import { useWorld } from "@/contexts/WorldContext";
 import PortfolioGuide from "@/components/PortfolioGuide";
 import BookingDialog from "@/components/BookingDialog";
 import WhatsAppModal from "@/components/WhatsAppModal";
@@ -14,12 +11,7 @@ import CaseStudyPopup from "@/components/CaseStudyPopup";
 import { Toaster } from "@/components/ui/toaster";
 import { trackEvent } from "@/utils/analytics";
 
-const CreativeScope = ({ active, children }) =>
-  active ? <div className="creative-shell">{children}</div> : children;
-
 const Layout = ({ children }) => {
-  const { world } = useWorld();
-  const creative = world !== "workbench";
   const [popupSlug, setPopupSlug] = useState(null);
   const location = useLocation();
   const maxScroll = useRef(0);
@@ -60,54 +52,42 @@ const Layout = ({ children }) => {
 
   return (
     <MotionConfig reducedMotion="user">
-      <CreativeScope active={creative}>
-        <div
-          className={
-            creative
-              ? `world-shell ${world || "entrance"} min-h-screen flex flex-col`
-              : "workbench-shell min-h-screen flex flex-col"
-          }
-          data-world={world || "entrance"}
-          data-page-type={location.pathname === "/workbench" ? "home" : "page"}
+      <div
+        className="workbench-shell min-h-screen flex flex-col"
+        data-page-type={location.pathname === "/" ? "home" : "page"}
+      >
+        <a
+          href="#main-content"
+          className="skip-link hover:bg-ink hover:text-white transition-colors duration-200"
         >
-          <a
-            href="#main-content"
-            className="skip-link hover:bg-ink hover:text-white transition-colors duration-200"
-          >
-            Skip to main content
-          </a>
-          {world && <Header />}
-          {creative && <WorldMotion />}
-          {world === "workbench" && <WorkbenchMotion />}
-          <main id="main-content" className="flex-grow flex flex-col">
-            {children}
-          </main>
-          <WhatsAppModal />
-          <BookingDialog />
-          <AnimatePresence>
-            {popupSlug && (
-              <motion.div
-                key={popupSlug}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.15 }}
-              >
-                <CaseStudyPopup
-                  slug={popupSlug}
-                  onClose={() => setPopupSlug(null)}
-                />
-              </motion.div>
-            )}
-          </AnimatePresence>
-          {world === "workbench" ? (
-            <Footer />
-          ) : world === "adda" ? (
-            <CreativeFooter />
-          ) : null}
-          <Toaster />
-        </div>
-      </CreativeScope>
+          Skip to main content
+        </a>
+        <Header />
+        <WorkbenchMotion />
+        <main id="main-content" className="flex-grow flex flex-col">
+          {children}
+        </main>
+        <WhatsAppModal />
+        <BookingDialog />
+        <AnimatePresence>
+          {popupSlug && (
+            <motion.div
+              key={popupSlug}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.15 }}
+            >
+              <CaseStudyPopup
+                slug={popupSlug}
+                onClose={() => setPopupSlug(null)}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
+        <Footer />
+        <Toaster />
+      </div>
       <PortfolioGuide />
     </MotionConfig>
   );

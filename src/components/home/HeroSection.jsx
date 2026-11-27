@@ -132,18 +132,15 @@ export default function HeroSection({ bannerDismissed, onDismissBanner }) {
               </motion.div>
               <motion.figure
                 className="wb-editorial-portrait"
-                layoutId="portrait-workbench"
                 style={{
-                  viewTransitionName: "portrait-workbench",
                   rotate: -2,
                   ...(reduced ? {} : { rotateX, rotateY }),
                 }}
-                transition={{ layout: { duration: 0.65, ease } }}
               >
                 <div className="wb-portrait-photo">
                   <span className="wb-portrait-disc" aria-hidden="true" />
                   <img
-                    src="/assets/worlds/portrait-workbench.png"
+                    src="/assets/portrait.png"
                     alt="Saswata S. Sengupta wearing round glasses and a black shirt"
                     width="1254"
                     height="1254"
@@ -188,14 +185,14 @@ export default function HeroSection({ bannerDismissed, onDismissBanner }) {
               )}
             </motion.div>
           </div>
-          <a href="#workbench-impact" className="wb-scroll-cue">
+          <a href="#impact" className="wb-scroll-cue">
             <ArrowDown size={16} />
             <span>THE PROOF IS BELOW</span>
           </a>
         </div>
       </section>
       <ProductStrip />
-      <div id="workbench-impact">
+      <div id="impact">
         <ImpactEvidence />
       </div>
     </>

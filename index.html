@@ -5,7 +5,6 @@
          content before paint; the client mounts the requested route instead. -->
     <script>
       var requestedRoute = location.pathname;
-      if (requestedRoute === '/contact' && new URLSearchParams(location.search).get('world') === 'adda') requestedRoute += '?world=adda';
       if (document.documentElement.dataset.route && document.documentElement.dataset.route !== requestedRoute) document.documentElement.classList.add('route-bootstrap');
     </script>
     <style>.route-bootstrap #root { visibility: hidden; }</style>

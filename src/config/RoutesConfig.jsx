@@ -1,17 +1,13 @@
 import React, { Suspense } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
 
-import { useWorld } from "@/contexts/WorldContext";
-import SplitEntrance from "@/pages/worlds/SplitEntrance";
-import Adda, { Writing, Cinema, AddaAbout } from "@/pages/worlds/Adda";
-import Photography, { PhotographySeries } from "@/pages/worlds/Photography";
-import { Builds } from "@/pages/worlds/Workbench";
+import Home from "@/pages/Home";
 
-const Home = React.lazy(() => import("@/pages/Home"));
 const About = React.lazy(() => import("@/pages/About"));
 const Experience = React.lazy(() => import("@/pages/Experience"));
 const Projects = React.lazy(() => import("@/pages/Projects"));
+const Builds = React.lazy(() => import("@/pages/Builds"));
 const CaseStudies = React.lazy(() => import("@/pages/CaseStudies"));
 const Work = React.lazy(() => import("@/pages/Work"));
 const CaseStudyCartCheckout = React.lazy(
@@ -58,17 +54,6 @@ const RelationshipMagazine = React.lazy(
   () => import("@/pages/lab/RelationshipMagazine"),
 );
 
-const pageVariants = {
-  initial: { opacity: 0, y: 20, scale: 0.98 },
-  in: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { type: "spring", stiffness: 100, damping: 20 },
-  },
-  out: { opacity: 0, y: -20, scale: 0.98, transition: { duration: 0.2 } },
-};
-
 const PageLoader = () => (
   <div className="flex flex-col justify-center items-center min-h-[calc(100vh-200px)] w-full gap-4">
     <div className="w-12 h-12 rounded-full bg-muted animate-pulse"></div>
@@ -81,112 +66,47 @@ const AnimatedPage = ({ children }) => {
   return <Suspense fallback={<PageLoader />}>{children}</Suspense>;
 };
 
-// Keep professional navigation independent of descendant exit animations.
-// A page can contain looping graphics or its own presence group; those must not
-// hold the next route behind an AnimatePresence "wait" boundary.
-const RouteTransition = ({ world, location, reduced, children }) => {
-  const { transitioning } = useWorld();
-  if (world === "workbench" || world === "adda") {
-    return (
-      <motion.div
-        key={location.pathname}
-        initial={transitioning ? false : { opacity: 0, y: reduced ? 0 : 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{
-          duration: reduced ? 0.12 : world === "adda" ? 0.8 : 0.38,
-          ease: [0.22, 1, 0.36, 1],
-        }}
-      >
-        {children}
-      </motion.div>
-    );
-  }
-  return (
-    <AnimatePresence key={world || "entrance"} mode="sync">
-      <motion.div
-        key={location.pathname}
-        initial="initial"
-        animate="in"
-        exit="out"
-        variants={pageVariants}
-      >
-        {children}
-      </motion.div>
-    </AnimatePresence>
-  );
-};
+// Keep navigation independent of descendant exit animations. A page can contain
+// looping graphics or its own presence group; those must not hold the next
+// route behind an AnimatePresence "wait" boundary.
+const RouteTransition = ({ location, reduced, children }) => (
+  <motion.div
+    key={location.pathname}
+    initial={{ opacity: 0, y: reduced ? 0 : 12 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: reduced ? 0.12 : 0.38, ease: [0.22, 1, 0.36, 1] }}
+  >
+    {children}
+  </motion.div>
+);
+
+// Retired URLs from the former two-sided site. vercel.json answers these with
+// permanent redirects; these keep client-side navigation and dev consistent.
+const retiredRoutes = [
+  ["/workbench", "/"],
+  ["/adda/*", "/about"],
+  ["/writing", "/about"],
+  ["/cinema", "/about"],
+  ["/photography/*", "/about"],
+];
 
 const RoutesConfig = () => {
   const location = useLocation();
-  const { world } = useWorld();
   const reduced = useReducedMotion();
   return (
-    <RouteTransition world={world} location={location} reduced={reduced}>
+    <RouteTransition location={location} reduced={reduced}>
       <Routes location={location}>
         <Route
           path="/"
-          element={
-            <AnimatedPage>
-              <SplitEntrance />
-            </AnimatedPage>
-          }
-        />
-        <Route
-          path="/workbench"
           element={
             <AnimatedPage>
               <Home />
             </AnimatedPage>
           }
         />
-        <Route
-          path="/adda"
-          element={
-            <AnimatedPage>
-              <Adda />
-            </AnimatedPage>
-          }
-        />
-        <Route
-          path="/writing"
-          element={
-            <AnimatedPage>
-              <Writing />
-            </AnimatedPage>
-          }
-        />
-        <Route
-          path="/cinema"
-          element={
-            <AnimatedPage>
-              <Cinema />
-            </AnimatedPage>
-          }
-        />
-        <Route
-          path="/photography"
-          element={
-            <AnimatedPage>
-              <Photography />
-            </AnimatedPage>
-          }
-        />
-        <Route
-          path="/photography/:series"
-          element={
-            <AnimatedPage>
-              <PhotographySeries />
-            </AnimatedPage>
-          }
-        />
-        <Route
-          path="/adda/about"
-          element={
-            <AnimatedPage>
-              <AddaAbout />
-            </AnimatedPage>
-          }
-        />
+        {retiredRoutes.map(([path, to]) => (
+          <Route key={path} path={path} element={<Navigate to={to} replace />} />
+        ))}
         <Route
           path="/builds"
           element={

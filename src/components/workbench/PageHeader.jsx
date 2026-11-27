@@ -52,7 +52,7 @@ export default function PageHeader({
     >
       <div className="wb-page-header-copy">
         <nav aria-label="Breadcrumb" className="wb-breadcrumb">
-          <Link to="/workbench">Workbench</Link>
+          <Link to="/">Home</Link>
           <span>/</span>
           <span>{label}</span>
         </nav>

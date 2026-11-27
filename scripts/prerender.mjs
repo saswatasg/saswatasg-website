@@ -9,14 +9,7 @@ const dist = path.join(root, "dist");
 
 const STATIC_ROUTES = [
   "/",
-  "/workbench",
   "/builds",
-  "/adda",
-  "/photography",
-  "/photography/frame-studies",
-  "/writing",
-  "/cinema",
-  "/adda/about",
   "/about",
   "/experience",
   "/work",
@@ -32,7 +25,6 @@ const STATIC_ROUTES = [
   "/case-studies/livekeeping-notifications",
   "/case-studies/livekeeping-report-automation",
   "/contact",
-  "/contact?world=adda",
 ];
 
 // Strip ALL template SEO tags so the per-route Helmet output (injected below)
@@ -153,11 +145,9 @@ try {
     );
 
     const outPath =
-      route === "/contact?world=adda"
-        ? path.join(dist, "contact-adda.html")
-        : route === "/"
-          ? path.join(dist, "index.html")
-          : path.join(dist, route.replace(/^\//, ""), "index.html");
+      route === "/"
+        ? path.join(dist, "index.html")
+        : path.join(dist, route.replace(/^\//, ""), "index.html");
     await writeRoute(outPath, html);
     console.log(`[prerender] wrote ${route} (${body.trim().length} chars)`);
   }

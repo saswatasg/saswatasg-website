@@ -315,18 +315,6 @@
       "kind": "product work"
     },
     {
-      "title": "Book One",
-      "text": "Unpublished. A detective story involving serial killings in North Kolkata. Title and language to come.",
-      "url": "/writing",
-      "kind": "personal"
-    },
-    {
-      "title": "Book Two",
-      "text": "Unpublished. A societal story about school and the education system in a fictional town. Title and language to come.",
-      "url": "/writing",
-      "kind": "personal"
-    },
-    {
       "title": "Knowing what to buy. And when to buy it.",
       "text": "A manufacturer’s planning question is bigger than “what is running low?” It is whether the right components will arrive in time, without tying up cash before they are needed. This demo makes that relationship visible. The delivered artifact connects inventory health, procurement timing and cost impact. It runs on realistic mock data with no live ERP connection, backend or database. Production integration, data quality, operational acceptance and realized financial effects remain separate deployment and measurement questions. The planning problem: A finished product can depend on many components, and the same inexpensive part can appear in several bills of material. Looking at each order separately hides the combined requirement. Buying every component immediately can solve one timing problem while tying up cash before production needs it. My contribution: At Upcore Technologies, I derive solutions and manage their delivery end to end for 23+ clients. Inventory Leveling is one concrete client-demo artifact within that work: translating a procurement problem into a product workflow, planning logic and a working interface. The demo’s scope is distinct from an integrated production deployment. From a component list to a planning decision: The workflow expands sales orders through their bills of material, combines gross demand by component and nets it against on-hand stock and incoming purchase orders. It exposes stock requirements, shortage priorities and procurement timing. A per-order trace lets the user inspect why a shared component needs attention. A schedule that responds to the plan: The user can change the build date and quantity or upload a bill of material as CSV. The Gantt updates the ordering schedule around those inputs. Components whose lead time exceeds the available runway are flagged for forecasting or pre-stocking. Cost views express consequences in working capital and carrying costs using the demo data. Validation before integration: The public repository documents 28 reconciliation tests covering demand aggregation, stock classifications, recommended quantities, independent cost calculations, lead-time scheduling and CSV parsing. This validates calculations against the defined dataset; it does not measure realized client savings or establish resilience against every production-data condition.",
       "url": "/case-studies/upcore-inventory-leveling",
@@ -507,9 +495,9 @@
       "kind": "build"
     },
     {
-      "title": "The personal side: আড্ডা (Adda)",
-      "text": "A personal cultural journal: stories, films and everyday observations, Bengal and Kolkata. Cinema interests include Satyajit Ray, Rituparno Ghosh, Hollywood and some Bollywood. No specific favourite film ranking has been supplied. Photography page currently contains illustrative placeholders, not a curated photo collection.",
-      "url": "/adda",
+      "title": "Outside work",
+      "text": "Kolkata is home. Away from product work, Saswata cooks and still makes photographs. Before product management he worked as a freelance photographer from September 2019 to June 2021, completing more than 58 event and commercial projects and leading a six-person creative team. No photo gallery is published on the site.",
+      "url": "/about",
       "kind": "personal"
     },
     {

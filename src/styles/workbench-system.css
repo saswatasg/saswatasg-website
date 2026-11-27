@@ -206,9 +206,6 @@
 .workbench-shell
   :is(
     .wb-nav-link,
-    .wb-mode-switch,
-    .wb-mode-switch a,
-    .wb-mode-indicator,
     .wb-nav-cta,
     .wb-menu-toggle,
     .wb-mobile-talk,
@@ -703,16 +700,10 @@
 }
 .workbench-shell .wb-nav-link:hover:not(.is-active),
 .workbench-shell .wb-nav-cta:hover,
-.workbench-shell .wb-mode-switch a:hover:not([aria-current]),
 .workbench-shell .wb-brand:hover:not([aria-current]) {
   background: #dfe7ed;
   color: #0a0a0a;
   transform: none;
-}
-.workbench-shell .wb-mode-switch a {
-  height: 40px;
-  min-height: 40px;
-  padding-block: 0;
 }
 .workbench-shell .wb-brand {
   height: 44px;
@@ -1962,59 +1953,6 @@
   scroll-margin-top: 100px;
 }
 
-/* The world switch is a small portal, not an anonymous pair of tabs. */
-.workbench-shell .wb-world-switch {
-  position: relative;
-  isolation: isolate;
-  border: 1px solid #f2c85b80;
-  background: #282825;
-  overflow: visible;
-  padding: 3px;
-  box-shadow: 2px 2px 0 #f2c85b70;
-  animation: wb-switch-invite 24s ease-in-out infinite;
-}
-.workbench-shell .wb-world-switch a {
-  padding-inline: 10px;
-}
-.workbench-shell .wb-world-switch .wb-switch-word {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.workbench-shell .wb-switch-bengali,
-.adda-mode-bengali {
-  font-family: "Noto Serif Bengali", serif;
-  font-size: 18px;
-  line-height: 1.2;
-}
-.workbench-shell .wb-switch-word small {
-  font-size: 9px;
-}
-.workbench-shell .wb-world-switch .wb-mode-indicator {
-  border: 1px solid var(--wb-ink);
-  background: var(--wb-amber);
-  box-shadow: 2px 2px 0 #0a0a0a;
-}
-
-@keyframes wb-switch-invite {
-  0%,
-  75%,
-  100% {
-    transform: rotate(0);
-  }
-  77% {
-    transform: rotate(-2deg) translateY(-2px);
-  }
-  79% {
-    transform: rotate(2deg);
-  }
-  81% {
-    transform: rotate(-1deg);
-  }
-  83% {
-    transform: rotate(0);
-  }
-}
 
 /* Portfolio guide is mounted outside world scopes; it follows either theme. */
 .portfolio-guide-launch {
@@ -2245,38 +2183,10 @@
   font-weight: 800;
   text-decoration: underline;
 }
-.guide-adda-invite {
-  margin-top: 14px;
-  display: flex;
-  gap: 5px;
-  align-items: center;
-  font-size: 11px;
-  font-weight: 800;
-  min-height: 44px;
-  background: #eee3bd;
-  padding: 8px;
-  border: 1px solid #0a0a0a;
-}
-.guide-adda-invite [lang="bn"] {
-  font-family: "Noto Serif Bengali", serif;
-  font-size: 17px;
-}
-.portfolio-guide-launch[data-world="adda"] .portfolio-guide-avatar,
-.portfolio-guide-panel[data-world="adda"] .guide-panel-heading {
-  background: #dbc18e;
-}
 .portfolio-guide-panel :is(button, a, input):focus-visible,
 .portfolio-guide-launch button:focus-visible {
   outline: 3px solid #a5432e;
   outline-offset: 2px;
-}
-@media (max-width: 999px) {
-  .workbench-shell .wb-world-switch a {
-    padding-inline: 8px;
-  }
-  .workbench-shell .wb-switch-word > svg {
-    display: none;
-  }
 }
 @media (max-width: 700px) {
   .workbench-shell .wb-career-map-heading {
@@ -2356,14 +2266,8 @@
     height: min(600px, calc(100dvh - 95px));
     box-shadow: 3px 3px 0 #0a0a0a;
   }
-  .portfolio-guide-launch[data-world="adda"] {
-    bottom: 86px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .workbench-shell .wb-world-switch {
-    animation: none;
-  }
   .workbench-shell .wb-career-track button:hover .wb-career-node {
     transform: none;
   }
@@ -2375,47 +2279,6 @@
   }
 }
 
-/* Bengali lettering leads the personal side, with a quiet English gloss. */
-.creative-shell .adda .adda-bengali-wordmark {
-  display: flex;
-  align-items: baseline;
-  gap: 18px;
-  max-width: 100%;
-  width: fit-content;
-  margin: 20px 0 24px;
-  transform: rotate(-2deg);
-  -webkit-text-stroke: 0;
-}
-.creative-shell .adda .adda-bengali-wordmark .adda-bengali-title {
-  font-family: "Noto Serif Bengali", serif;
-  font-size: clamp(64px, 7vw, 100px);
-  font-weight: 400;
-  line-height: 1.3;
-  letter-spacing: -0.055em;
-  margin: 0;
-  color: #a54330;
-}
-.creative-shell .adda .adda-bengali-wordmark small {
-  font:
-    italic 18px Georgia,
-    serif;
-  letter-spacing: 0;
-  color: #a54330;
-}
-.creative-shell .adda .adda-bengali-wordmark::after {
-  display: none;
-}
-@media (max-width: 360px) {
-  .creative-shell .adda .adda-bengali-wordmark {
-    gap: 10px;
-  }
-  .creative-shell .adda .adda-bengali-wordmark .adda-bengali-title {
-    font-size: 56px;
-  }
-  .creative-shell .adda .adda-bengali-wordmark small {
-    font-size: 16px;
-  }
-}
 
 /* Supplied gold chat character: all poses are viewBox crops of one sprite sheet. */
 .chat-sprite-avatar {
@@ -2465,8 +2328,7 @@
 }
 
 /* The avatar is a freestanding character, not a card or badge. */
-.portfolio-guide-launch .portfolio-guide-avatar,
-.portfolio-guide-launch[data-world="adda"] .portfolio-guide-avatar {
+.portfolio-guide-launch .portfolio-guide-avatar {
   padding: 0;
   width: 100px;
   height: 108px;
@@ -3226,5 +3088,38 @@
   }
   .workbench-shell .wb-process-detail-inner {
     min-height: 646px;
+  }
+}
+
+/* Kolkata, drawn in one line: Victoria Memorial, Howrah Bridge, the skyline. */
+.site-footer .wb-footer-skyline {
+  height: clamp(64px, 11vw, 150px);
+  margin: 0 0 44px;
+  background-color: rgba(245, 242, 236, 0.34);
+  -webkit-mask: url("/assets/kolkata-skyline.svg") center bottom / auto 100%
+    no-repeat;
+  mask: url("/assets/kolkata-skyline.svg") center bottom / auto 100% no-repeat;
+}
+
+/* One Bengali fish between two lines of water, above the personal note. */
+.wb-fish-divider {
+  display: block;
+  width: min(560px, 80%);
+  height: 36px;
+  margin: 72px auto 0;
+  color: var(--wb-coral, #e85d3a);
+  opacity: 0.75;
+}
+.wb-fish-divider + .wb-about-personal {
+  margin-top: 28px;
+}
+@media (max-width: 699px) {
+  .wb-fish-divider {
+    height: 24px;
+    margin-top: 48px;
+  }
+  .site-footer .wb-footer-skyline {
+    margin-bottom: 32px;
+    background-color: rgba(245, 242, 236, 0.5);
   }
 }

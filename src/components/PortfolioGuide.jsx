@@ -4,7 +4,6 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { X, Send, ArrowUpRight, MessageCircle, RotateCcw } from "lucide-react";
 import ChatAvatar from "@/components/ChatAvatar";
-import { useWorld } from "@/contexts/WorldContext";
 import { chatViewport } from "@/utils/chatViewport";
 const initial = [
   {
@@ -13,18 +12,12 @@ const initial = [
       "Hi, I’m Saswata’s AI guide. Ask about the work, the builds, or the person behind them. Where would you like to start?",
   },
 ];
-const addaQuestions = [
-  "Tell me about Saswata’s two unpublished books.",
-  "What cinema influences Saswata?",
-  "Tell me about Saswata’s photography background.",
-];
 const questions = [
   "What has Saswata delivered at Upcore Technologies?",
   "Tell me about DhanPlan and Meldstead.",
-  "What is the personal side of Saswata?",
+  "What does Saswata do outside work?",
 ];
 export default function PortfolioGuide() {
-  const { world, switchWorld } = useWorld();
   const location = useLocation();
   const reduced = useReducedMotion();
   const [open, setOpen] = useState(false),
@@ -77,7 +70,7 @@ export default function PortfolioGuide() {
     controller = useRef(null);
   useEffect(() => () => controller.current?.abort(), []);
   useEffect(() => {
-    if (open || quiet || everOpened || !world) return;
+    if (open || quiet || everOpened) return;
     let count = 0;
     try {
       count = Number(sessionStorage.getItem("guide-prompts") || 0);
@@ -93,7 +86,7 @@ export default function PortfolioGuide() {
       count ? 90000 : 18000,
     );
     return () => clearTimeout(timer);
-  }, [open, quiet, everOpened, world, location.pathname]);
+  }, [open, quiet, everOpened, location.pathname]);
   useEffect(() => {
     if (!prompt) return;
     const timer = setTimeout(() => setPrompt(false), 12000);
@@ -144,7 +137,6 @@ export default function PortfolioGuide() {
           role: "assistant",
           content: data.reply,
           links: data.links,
-          suggestAdda: data.suggestAdda,
         },
       ]);
     } catch (e) {
@@ -162,7 +154,6 @@ export default function PortfolioGuide() {
       // open a phone keyboard when its answer arrives.
     }
   }
-  if (!world) return null;
   const avatarState = busy
     ? "thinking"
     : error
@@ -176,7 +167,7 @@ export default function PortfolioGuide() {
             : "idle";
   return (
     <Dialog.Root modal={false} open={open} onOpenChange={changeOpen}>
-      <div className="portfolio-guide-launch" data-world={world}>
+      <div className="portfolio-guide-launch">
         <AnimatePresence>
           {prompt && !open && (
             <motion.div
@@ -186,9 +177,7 @@ export default function PortfolioGuide() {
               exit={{ opacity: 0 }}
             >
               <button onClick={() => changeOpen(true)}>
-                {world === "adda"
-                  ? "A story, a film, a little আড্ডা?"
-                  : "Curious how these ideas became real work?"}
+                Curious how these ideas became real work?
                 <span>
                   Ask the AI guide <ArrowUpRight size={14} />
                 </span>
@@ -219,7 +208,6 @@ export default function PortfolioGuide() {
       <Dialog.Portal>
         <Dialog.Content
           className="portfolio-guide-panel"
-          data-world={world}
           data-keyboard-open={viewport?.keyboardOpen || false}
           style={
             viewport
@@ -245,7 +233,7 @@ export default function PortfolioGuide() {
             <div>
               <Dialog.Title>Ask Saswata’s AI guide</Dialog.Title>
               <Dialog.Description>
-                Work, builds & a little আড্ডা (Adda).
+                Work, builds & the person behind them.
               </Dialog.Description>
             </div>
             <Dialog.Close ref={closeRef} aria-label="Close chat">
@@ -287,13 +275,7 @@ export default function PortfolioGuide() {
                 <span className="guide-message-who">
                   {message.role === "user" ? "YOU" : "AI GUIDE"}
                 </span>
-                <p>
-                  {i === 0 &&
-                  message.content === initial[0].content &&
-                  world === "adda"
-                    ? "Welcome to আড্ডা (Adda). Ask about Saswata’s stories, films, or the person behind this little corner. Where shall we begin?"
-                    : message.content}
-                </p>
+                <p>{message.content}</p>
                 {message.links?.length > 0 && (
                   <nav aria-label="Related portfolio pages">
                     {message.links
@@ -308,30 +290,16 @@ export default function PortfolioGuide() {
                       ))}
                   </nav>
                 )}
-                {message.suggestAdda && world !== "adda" && (
-                  <button
-                    className="guide-adda-invite"
-                    onClick={() => {
-                      setOpen(false);
-                      switchWorld("adda");
-                    }}
-                  >
-                    Step into <span lang="bn">আড্ডা</span> (Adda){" "}
-                    <ArrowUpRight size={14} />
-                  </button>
-                )}
               </div>
             ))}
             {messages.length === 1 && (
               <div className="guide-suggestions">
-                {(world === "adda" ? addaQuestions : questions).map(
-                  (question) => (
-                    <button key={question} onClick={() => send(question)}>
-                      {question}
-                      <ArrowUpRight size={14} />
-                    </button>
-                  ),
-                )}
+                {questions.map((question) => (
+                  <button key={question} onClick={() => send(question)}>
+                    {question}
+                    <ArrowUpRight size={14} />
+                  </button>
+                ))}
               </div>
             )}
             {busy && (

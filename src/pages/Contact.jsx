@@ -12,8 +12,6 @@ import {
   MapPin,
 } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
-import { useWorld } from "@/contexts/WorldContext";
-import AddaContact from "./worlds/AddaContact";
 import { openScheduleBooking } from "@/utils/openCalendar";
 const ContactForm = React.lazy(
   () => import("@/components/contact/ContactForm"),
@@ -42,9 +40,7 @@ const links = [
   },
 ];
 export default function Contact() {
-  const { world } = useWorld();
   const reduced = useReducedMotion();
-  if (world === "adda") return <AddaContact />;
   return (
     <>
       <PageMeta
@@ -53,7 +49,7 @@ export default function Contact() {
       />
       <div className="wb-page wb-contact-new">
         <nav className="wb-breadcrumb" aria-label="Breadcrumb">
-          <Link to="/workbench">Workbench</Link>
+          <Link to="/">Home</Link>
           <span>/ Contact</span>
         </nav>
         <header className="wb-connect-hero">

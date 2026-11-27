@@ -2,12 +2,10 @@
 // credentialless is a native iframe attribute; the older React lint rule omits it.
 import React, { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { useWorld } from "@/contexts/WorldContext";
 import { CalendarDays, X, Mail, Loader2 } from "lucide-react";
 import { SCHEDULE_URL } from "@/utils/openCalendar";
 
 export default function BookingDialog() {
-  const { world } = useWorld();
   const [open, setOpen] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [revision, setRevision] = useState(0);
@@ -27,7 +25,6 @@ export default function BookingDialog() {
         <Dialog.Overlay className="booking-overlay" />
         <Dialog.Content
           className="booking-dialog"
-          data-world={world}
           onCloseAutoFocus={(event) => {
             event.preventDefault();
             if (opener.current?.isConnected) opener.current.focus();

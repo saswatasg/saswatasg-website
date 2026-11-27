@@ -7,17 +7,6 @@
       "destination": "/api/$1"
     },
     {
-      "source": "/contact",
-      "has": [
-        {
-          "type": "query",
-          "key": "world",
-          "value": "adda"
-        }
-      ],
-      "destination": "/contact-adda.html"
-    },
-    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
@@ -94,6 +83,41 @@
     {
       "source": "/pay",
       "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/workbench",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/adda",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/adda/:path*",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/writing",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/cinema",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/photography",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/photography/:path*",
+      "destination": "/about",
       "permanent": true
     },
     {

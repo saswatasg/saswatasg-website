@@ -7,14 +7,7 @@ const SITE_URL = "https://saswatasg.com";
 
 const ROUTES = [
   "/",
-  "/workbench",
   "/builds",
-  "/adda",
-  "/photography",
-  "/photography/frame-studies",
-  "/writing",
-  "/cinema",
-  "/adda/about",
   "/about",
   "/experience",
   "/work",
@@ -30,7 +23,6 @@ const ROUTES = [
   "/case-studies/livekeeping-notifications",
   "/case-studies/livekeeping-report-automation",
   "/contact",
-  "/contact?world=adda",
 ];
 
 const BLOG_DIR = path.join(dist, "blog");
@@ -55,11 +47,9 @@ function fail(route, issue) {
 }
 
 function fileFor(route) {
-  return route === "/contact?world=adda"
-    ? path.join(dist, "contact-adda.html")
-    : route === "/"
-      ? path.join(dist, "index.html")
-      : path.join(dist, route.replace(/^\//, ""), "index.html");
+  return route === "/"
+    ? path.join(dist, "index.html")
+    : path.join(dist, route.replace(/^\//, ""), "index.html");
 }
 
 function stripHtml(html) {
@@ -96,11 +86,7 @@ for (const route of ROUTES) {
     /<link[^>]*rel="canonical"[^>]*href="([^"]+)"[^>]*\/?>/i,
   );
   const expectedCanonical =
-    route === "/contact?world=adda"
-      ? `${SITE_URL}/contact`
-      : route === "/"
-        ? `${SITE_URL}/`
-        : `${SITE_URL}${route}`;
+    route === "/" ? `${SITE_URL}/` : `${SITE_URL}${route}`;
   if (!canonicalMatch || canonicalMatch[1] !== expectedCanonical) {
     fail(
       route,
@@ -115,9 +101,9 @@ for (const route of ROUTES) {
   } else {
     if (title.length > 60)
       fail(route, `title is ${title.length} chars (>60): "${title}"`);
-    if (usedTitles.has(title) && route !== "/contact?world=adda")
+    if (usedTitles.has(title))
       fail(route, `title duplicated on ${usedTitles.get(title)}`);
-    if (route !== "/contact?world=adda") usedTitles.set(title, route);
+    usedTitles.set(title, route);
   }
 
   const descriptionMatch = html.match(
@@ -130,13 +116,7 @@ for (const route of ROUTES) {
     fail(route, `description is ${description.length} chars (>155)`);
   }
 
-  const navPaths =
-    route === "/"
-      ? ["/workbench", "/adda"]
-      : /^\/(adda|photography|writing|cinema)(\/|$)/.test(route) ||
-          route === "/contact?world=adda"
-        ? ["/photography", "/writing"]
-        : ["/about", "/work"];
+  const navPaths = ["/about", "/work"];
   const hasInternalNavLinks = navPaths.every((link) =>
     html.includes(`href="${link}"`),
   );

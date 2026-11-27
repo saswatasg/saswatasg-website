@@ -1268,9 +1268,6 @@
 .workbench-shell[data-page-type="page"] #main-content .text-ink\/20 {
   color: #5e5a50;
 }
-.workbench-shell .wb-world-switch a {
-  min-width: 44px;
-}
 .wb-about-lens a {
   min-height: 44px;
   align-items: center;

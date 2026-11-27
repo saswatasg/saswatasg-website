@@ -3,7 +3,6 @@ import matter from "gray-matter";
 import caseStudies from "../src/data/caseStudies.js";
 import { openSourceProjects, allProjects } from "../src/data/projectsData.js";
 import { careerChapters } from "../src/data/careerChapters.js";
-import { books } from "../src/data/creativeContent.js";
 import { upcoreStudies } from "../src/data/upcoreStudies.js";
 import { credentials } from "../src/data/credentials.js";
 import {
@@ -35,12 +34,6 @@ const entries = [
     url: p.caseStudyLink || "/work",
     kind: "product work",
   })),
-  ...books.map((p) => ({
-    title: p.title,
-    text: `${p.status}. ${p.note}`,
-    url: "/writing",
-    kind: "personal",
-  })),
   ...Object.entries(upcoreStudies).map(([key, p]) => ({
     title: p.title,
     text: `${p.intro} ${p.result} ${p.sections.map((s) => `${s.title}: ${s.body}`).join(" ")}`,
@@ -66,9 +59,9 @@ const entries = [
     kind: "build",
   },
   {
-    title: "The personal side: আড্ডা (Adda)",
-    text: "A personal cultural journal: stories, films and everyday observations, Bengal and Kolkata. Cinema interests include Satyajit Ray, Rituparno Ghosh, Hollywood and some Bollywood. No specific favourite film ranking has been supplied. Photography page currently contains illustrative placeholders, not a curated photo collection.",
-    url: "/adda",
+    title: "Outside work",
+    text: "Kolkata is home. Away from product work, Saswata cooks and still makes photographs. Before product management he worked as a freelance photographer from September 2019 to June 2021, completing more than 58 event and commercial projects and leading a six-person creative team. No photo gallery is published on the site.",
+    url: "/about",
     kind: "personal",
   },
   {

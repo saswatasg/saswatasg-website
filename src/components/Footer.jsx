@@ -27,6 +27,7 @@ function Footer() {
   return (
     <footer className="site-footer bg-ink text-white mt-auto border-t-4 border-coral">
       <div className="max-w-[1200px] mx-auto px-4 md:px-6 py-12 md:py-16">
+        <div className="wb-footer-skyline" aria-hidden="true" />
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-10">
           <div className="col-span-2 md:col-span-1">
             <p className="wb-footer-name font-display font-bold text-xl text-white">
@@ -42,7 +43,7 @@ function Footer() {
             </h4>
             <ul className="space-y-2">
               {[
-                { to: "/workbench", label: "Home" },
+                { to: "/", label: "Home" },
                 { to: "/about", label: "About" },
                 { to: "/experience", label: "Experience" },
                 { to: "/work", label: "Work" },

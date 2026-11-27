@@ -43,7 +43,7 @@ const NotFound = () => {
               </Link>
             </div>
             <Link
-              to="/workbench"
+              to="/"
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-black rounded-lg border-2 border-black bg-white text-ink hover:bg-canvas min-h-[44px]"
             >
               <ArrowLeft className="w-4 h-4" />

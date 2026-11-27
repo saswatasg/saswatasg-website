@@ -1,8 +1,14 @@
-# Workbench — editorial neo-brutalism
+# Portfolio design system — editorial neo-brutalism
 
-The right hero card and layered portrait are the visual reference for all
-professional pages. This contract supersedes the previous Material-inspired
-surface treatment. Adda and the split entrance are outside its scope.
+The right hero card and layered portrait are the visual reference for every
+page. This contract supersedes the previous Material-inspired surface
+treatment. Internal `wb-`/`workbench-` class and file names are historical;
+the site itself is presented simply as Saswata's portfolio.
+
+Two quiet Kolkata touches are allowed, each used once: the one-line Kolkata
+skyline at the top of the footer, and the fish-and-wave divider above the
+Outside work note on About. Do not add further folk motifs or Bengali
+lettering without a design decision.
 
 ## Source of truth
 
@@ -54,7 +60,7 @@ adapted through scoped compatibility rules in the system stylesheet.
 
 The outer floating navigation is rectangular in resting, scrolled and expanded
 mobile states. Its internal
-links, world selector, booking button and menu control use 4px corners.
+links, booking button and menu control use 4px corners.
 Carousel dots and circular marks in illustrations remain circular.
 The header uses only a home icon; the footer displays the full name as plain
 text. Builds is a primary navigation destination. A slim “From my build lab”
@@ -80,7 +86,7 @@ page layout is allowed; a new corner/elevation system is not.
 Work, Builds, Blog and homepage previews share a square 2px outline, hard shadow, separated visual band and paper reading body. Body padding is 24px (20px mobile); headings are 23px; supporting copy is 14px/1.7; metadata is 11px. Actions sit at the bottom above a divider with a 44px minimum row. Work case previews reuse CasePreviewCard in both collections. Work build previews use the same BuildDiagram and card classes as Builds. Explicit indexed tones prevent nested Blog links all receiving the first tone. Illustrations and evidence vary according to the content.
 
 ### Navigation, invitations and booking
-The navigation stays 68px high on desktop and 64px on mobile; mobile menus expand in a separate panel. Amber identifies the active route and selected world. Inactive hover uses muted blue, not amber. Homepage actions run from conversation on the left to work on the right. Testimonial controls align right and disable at scroll boundaries.
+The navigation stays 68px high on desktop and 64px on mobile; mobile menus expand in a separate panel. Amber identifies the active route. Inactive hover uses muted blue, not amber. Homepage actions run from conversation on the left to work on the right. Testimonial controls align right and disable at scroll boundaries.
 
 Contact uses a conversation illustration, booking invitation and icon-led profile links. About uses a layered portrait, manually selected company contexts, independent product links and a compact education/learning foundation. These use the established square borders, muted palette and hard elevation.
 

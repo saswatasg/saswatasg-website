@@ -52,18 +52,17 @@ describe("portfolio guide boundaries", () => {
       }).history,
     ).toHaveLength(8);
   });
-  it("grounds the client scope and keeps personal invitations explicit", () => {
+  it("grounds the client scope and points personal questions to About", () => {
     const work = contextFor("What did Saswata do at Upcore Technologies?");
     expect(work.system).toContain("23+");
     expect(work.system).toContain("not Saswata himself");
     expect(work.links.every((l) => l.url.startsWith("/"))).toBe(true);
     expect(work.personal).toBe(false);
-    expect(contextFor("What films and books does he like?").system).toContain(
-      "Satyajit Ray",
-    );
-    expect(contextFor("What films and books does he like?").links[0].url).toBe(
-      "/adda",
-    );
+    const personal = contextFor("What does he do outside work?");
+    expect(personal.personal).toBe(true);
+    expect(personal.system).toContain("freelance photographer");
+    expect(personal.links[0].url).toBe("/about");
+    expect(JSON.stringify(personal)).not.toMatch(/\/adda|আড্ডা/);
   });
   it("limits repeated requests and restores allowance after the window", () => {
     const now = Date.now() + 100000;
@@ -102,10 +101,10 @@ describe("portfolio guide boundaries", () => {
     });
     vi.stubGlobal("fetch", fetch);
     const res = response();
-    await handler(request({ message: "What movies does he like?" }), res);
+    await handler(request({ message: "What are his hobbies?" }), res);
     expect(res.code).toBe(200);
-    expect(res.body.suggestAdda).toBe(true);
-    expect(res.body.links[0].url).toBe("/adda");
+    expect(res.body).not.toHaveProperty("suggestAdda");
+    expect(res.body.links[0].url).toBe("/about");
     expect(JSON.stringify(res.body)).not.toContain("test-server-secret");
     expect(fetch.mock.calls[0][1].headers.Authorization).toBe(
       "Bearer test-server-secret",

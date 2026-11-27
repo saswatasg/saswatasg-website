@@ -1,59 +1,12 @@
+import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import PageHeader, { PageEnd } from "@/components/workbench/PageHeader";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
+import PageHeader, { PageEnd } from "@/components/workbench/PageHeader";
 import PageMeta from "@/components/PageMeta";
 import BuildDiagram from "@/components/workbench/BuildDiagram";
-import Home from "@/pages/Home";
 import { openSourceProjects } from "@/data/projectsData";
-export function SectionLabel({ number, children }) {
-  return (
-    <div className="section-label">
-      <span>{number} /</span>
-      <h2>{children}</h2>
-    </div>
-  );
-}
-export function BuildsList({ limit }) {
-  return (
-    <div className="build-list grid gap-6 mt-8">
-      {openSourceProjects.slice(0, limit).map((p, i) => (
-        <article
-          key={p.name}
-          className="bg-white border-2 border-black rounded-2xl p-6 shadow-[4px_4px_0_#E85D3A] grid gap-3"
-          id={p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
-        >
-          <span className="build-number">{String(i + 1).padStart(2, "0")}</span>
-          <div>
-            <h3>{p.name}</h3>
-            <p className="build-description">{p.description}</p>
-            <div className="build-links">
-              {p.links.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {l.label} ↗
-                </a>
-              ))}
-              {p.code && (
-                <a href={p.code} target="_blank" rel="noopener noreferrer">
-                  Source ↗
-                </a>
-              )}
-            </div>
-          </div>
-          <span className="project-status">{p.status}</span>
-        </article>
-      ))}
-    </div>
-  );
-}
-export default function Workbench() {
-  return <Home />;
-}
-export function Builds() {
+
+export default function Builds() {
   const [searchParams, setSearchParams] = useSearchParams();
   const location = useLocation();
   const requestedFilter = [

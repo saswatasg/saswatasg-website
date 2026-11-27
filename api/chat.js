@@ -85,7 +85,6 @@ export default async function handler(req, res) {
       .json({
         reply: reply.slice(0, 4000),
         links: context.links,
-        suggestAdda: context.personal,
       });
   } catch {
     return res

@@ -12,6 +12,7 @@ import {
 import PageMeta from "@/components/PageMeta";
 import { PageEnd } from "@/components/workbench/PageHeader";
 import CredentialsSection from "@/components/workbench/CredentialsSection";
+import FishDivider from "@/components/FishDivider";
 const chapters = [
   {
     company: "Understand the actual problem",
@@ -65,7 +66,7 @@ export default function About() {
         <header className="wb-about-intro">
           <div>
             <nav className="wb-breadcrumb" aria-label="Breadcrumb">
-              <Link to="/workbench">Workbench</Link>
+              <Link to="/">Home</Link>
               <span>/ About</span>
             </nav>
             <span className="wb-label">THE PERSON BEHIND THE WORK</span>
@@ -114,7 +115,7 @@ export default function About() {
                 ONE MORE QUESTION ↗
               </span>
               <img
-                src="/assets/worlds/portrait-workbench.png"
+                src="/assets/portrait.png"
                 width="1254"
                 height="1254"
                 alt="Saswata wearing round glasses and a black shirt"
@@ -252,20 +253,26 @@ export default function About() {
           </div>
         </section>
         <CredentialsSection />
-        <section className="wb-about-personal">
-          <span className="wb-label">THERE’S A PERSONAL SIDE, TOO</span>
-          <h2>
+        <FishDivider />
+        <section
+          className="wb-about-personal"
+          aria-labelledby="about-outside-work"
+        >
+          <span className="wb-label">OUTSIDE WORK</span>
+          <h2 id="about-outside-work">
             Curiosity doesn’t
             <br />
             clock out.
           </h2>
           <p>
-            Stories, films and everyday observations. Adda is where that side of
-            me lives.
+            Kolkata is home. Away from product work, I cook and still make
+            photographs.
           </p>
-          <Link to="/adda" className="wb-page-button">
-            Step into Adda <ArrowUpRight size={17} />
-          </Link>
+          <p>
+            Before product management, I worked as a freelance photographer
+            from September 2019 to June 2021, completing more than 58 event
+            and commercial projects and leading a six-person creative team.
+          </p>
         </section>
         <PageEnd title="What question are you working on?" />
       </div>
