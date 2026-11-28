@@ -1,4 +1,4 @@
-import React from "react";
+import React, { startTransition } from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "@/App";
@@ -25,7 +25,11 @@ const requestedRoute = window.location.pathname;
 if (staticRoute && staticRoute !== requestedRoute) container.replaceChildren();
 document.documentElement.classList.remove("route-bootstrap");
 if (container.hasChildNodes()) {
-  ReactDOM.hydrateRoot(container, app);
+  // The page is already readable, so hydration can run as a transition:
+  // React works through it in small slices instead of one long task.
+  startTransition(() => {
+    ReactDOM.hydrateRoot(container, app);
+  });
 } else {
   ReactDOM.createRoot(container).render(app);
 }
