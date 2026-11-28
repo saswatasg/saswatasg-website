@@ -84,7 +84,7 @@ const LiveKeepingComplianceGap = () => {
               <div className={`font-display font-black text-2xl sm:text-3xl ${m.color}`}>
                 {m.value}
               </div>
-              <p className="text-xs font-bold text-white/80 mt-1">{m.label}</p>
+              <p className="text-xs font-bold text-white/80 mt-1 min-h-8 md:min-h-0">{m.label}</p>
               <p className="text-[11px] text-white/70 mt-0.5">{m.sub}</p>
             </div>
           ))}

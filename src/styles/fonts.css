@@ -57,6 +57,7 @@
 }
 @font-face {
   font-family: "Inter Fallback";
+  font-weight: 100 549;
   src:
     local("Arial"),
     local("ArialMT"),
@@ -69,6 +70,60 @@
   size-adjust: 107.31%;
   ascent-override: 90.27%;
   descent-override: 22.48%;
+  line-gap-override: 0%;
+}
+/* Inter 550–649 over Arial Bold, so bold labels wrap like Inter. */
+@font-face {
+  font-family: "Inter Fallback";
+  font-weight: 550 649;
+  src:
+    local("Arial Bold"),
+    local("Arial-BoldMT"),
+    local("Liberation Sans Bold"),
+    local("LiberationSans-Bold"),
+    local("Arimo Bold"),
+    local("Arimo-Bold"),
+    local("Roboto Bold"),
+    local("Roboto-Bold");
+  size-adjust: 100.97%;
+  ascent-override: 95.95%;
+  descent-override: 23.89%;
+  line-gap-override: 0%;
+}
+/* Inter 650–749 over Arial Bold, so bold labels wrap like Inter. */
+@font-face {
+  font-family: "Inter Fallback";
+  font-weight: 650 749;
+  src:
+    local("Arial Bold"),
+    local("Arial-BoldMT"),
+    local("Liberation Sans Bold"),
+    local("LiberationSans-Bold"),
+    local("Arimo Bold"),
+    local("Arimo-Bold"),
+    local("Roboto Bold"),
+    local("Roboto-Bold");
+  size-adjust: 101.81%;
+  ascent-override: 95.15%;
+  descent-override: 23.69%;
+  line-gap-override: 0%;
+}
+/* Inter 750–900 over Arial Bold, so bold labels wrap like Inter. */
+@font-face {
+  font-family: "Inter Fallback";
+  font-weight: 750 900;
+  src:
+    local("Arial Bold"),
+    local("Arial-BoldMT"),
+    local("Liberation Sans Bold"),
+    local("LiberationSans-Bold"),
+    local("Arimo Bold"),
+    local("Arimo-Bold"),
+    local("Roboto Bold"),
+    local("Roboto-Bold");
+  size-adjust: 102.85%;
+  ascent-override: 94.19%;
+  descent-override: 23.45%;
   line-gap-override: 0%;
 }
 :root {
