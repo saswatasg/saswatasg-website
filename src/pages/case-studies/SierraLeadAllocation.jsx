@@ -30,7 +30,7 @@ const SierraLeadAllocation = () => {
       {/* HERO */}
       <motion.div
         variants={itemVariants}
-        className="bg-blush border-2 border-black rounded-2xl p-10 md:p-16"
+        className="bg-blush border-2 border-black rounded-2xl p-6 sm:p-10 md:p-16"
         style={{ boxShadow: '12px 12px 0px 0px #0A0A0A' }}
       >
         <ContextBar company="Sierra Living Concepts · Sales Operations" period="Q3–Q4 2024" tags={['30-Day Pilot', 'Full Rollout']} />
@@ -48,7 +48,7 @@ const SierraLeadAllocation = () => {
             { value: '5.2 → 3.5', label: 'Days to Close', sub: 'Target after routing fix' },
           ].map((m, i) => (
             <div key={i} className="bg-ink/10 border border-ink/20 rounded-xl p-4">
-              <div className="font-display font-black text-3xl text-ink">{m.value}</div>
+              <div className="font-display font-black text-2xl sm:text-3xl text-ink">{m.value}</div>
               <p className="text-xs font-bold text-ink/80 mt-1">{m.label}</p>
               <p className="text-[11px] text-ink/80 mt-0.5">{m.sub}</p>
             </div>
@@ -219,7 +219,7 @@ const SierraLeadAllocation = () => {
           ].map((k, i) => (
             <motion.div key={i} variants={itemVariants} className={`${k.bg} border-2 border-black rounded-2xl p-6 text-center`}>
               <p className="text-xs font-black text-ink/60 uppercase">{k.label}</p>
-              <p className="font-display font-black text-3xl text-ink mt-2">{k.value}</p>
+              <p className="font-display font-black text-2xl sm:text-3xl text-ink mt-2">{k.value}</p>
             </motion.div>
           ))}
         </motion.div>

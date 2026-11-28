@@ -33,7 +33,7 @@ const LiveKeepingSendGreetings = () => {
       {/* HERO */}
       <motion.div
         variants={itemVariants}
-        className="bg-lemon border-2 border-black rounded-2xl p-10 md:p-16"
+        className="bg-lemon border-2 border-black rounded-2xl p-6 sm:p-10 md:p-16"
         style={{ boxShadow: "12px 12px 0px 0px #625BF6" }}
       >
         <ContextBar
@@ -76,7 +76,7 @@ const LiveKeepingSendGreetings = () => {
               key={i}
               className="bg-ink/10 border border-black/20 rounded-xl p-4"
             >
-              <div className="font-display font-black text-3xl text-ink">
+              <div className="font-display font-black text-xl sm:text-3xl text-ink">
                 {m.value}
               </div>
               <p className="text-xs font-bold text-ink/80 mt-1">{m.label}</p>

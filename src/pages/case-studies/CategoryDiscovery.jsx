@@ -30,7 +30,7 @@ const CategoryDiscovery = () => {
       {/* HERO */}
       <motion.div
         variants={itemVariants}
-        className="bg-sky border-2 border-black rounded-2xl p-10 md:p-16"
+        className="bg-sky border-2 border-black rounded-2xl p-6 sm:p-10 md:p-16"
         style={{ boxShadow: '12px 12px 0px 0px #625BF6' }}
       >
         <ContextBar company="Sierra Living Concepts" period="2024" tags={['D2C', 'UX']} />
@@ -48,7 +48,7 @@ const CategoryDiscovery = () => {
             { value: '+27%', label: 'Add-to-Cart Rate', sub: 'Downstream conversion lift', color: 'text-ink' },
           ].map((m, i) => (
             <div key={i} className="bg-purple/20 border border-ink/20 rounded-xl p-4">
-              <div className={`font-display font-black text-3xl ${m.color}`}>{m.value}</div>
+              <div className={`font-display font-black text-2xl sm:text-3xl ${m.color}`}>{m.value}</div>
               <p className="text-xs font-bold text-ink/80 mt-1">{m.label}</p>
               <p className="text-[11px] text-ink/80 mt-0.5">{m.sub}</p>
             </div>
@@ -164,7 +164,7 @@ const CategoryDiscovery = () => {
           ].map((k, i) => (
             <motion.div key={i} variants={itemVariants} className={`${k.bg} border-2 border-black rounded-2xl p-6 text-center`}>
               <p className="text-xs font-black text-ink/60 uppercase">{k.label}</p>
-              <p className="font-display font-black text-3xl text-ink mt-2">{k.value}</p>
+              <p className="font-display font-black text-2xl sm:text-3xl text-ink mt-2">{k.value}</p>
             </motion.div>
           ))}
         </motion.div>

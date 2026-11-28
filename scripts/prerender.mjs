@@ -110,7 +110,7 @@ function deferAppAssets(html) {
   const sheet = html.match(/<link rel="stylesheet" href="([^"]+)" media="print" onload="this.media='all'">\s*/);
   if (!sheet) throw new Error("[prerender] async stylesheet link not found");
   for (const match of [entry, sheet, ...chunks]) html = html.replace(match[0], "");
-  const head = `<style>${fallbackFaces}</style>
+  const head = `<style>${fallbackFaces}html.wb-system-type{--font-text:"Inter Fallback",system-ui,sans-serif;--font-display:"Satoshi Fallback","Inter Fallback",system-ui,sans-serif}</style>
 <script>
 (function () {
   try {
@@ -149,11 +149,29 @@ function deferAppAssets(html) {
     modules.forEach(function (href) { add("link", { rel: "modulepreload", crossOrigin: "", href: href }); });
     var link = document.getElementById("wb-sheet");
     if (link && link.sheet) return start();
-    if (!link) link = add("link", { rel: "stylesheet", href: sheet, id: "wb-sheet" });
-    link.addEventListener("load", start, { once: true });
-    link.addEventListener("error", start, { once: true });
     // Never leave the page without its app if the stylesheet stalls.
     setTimeout(start, 3000);
+    if (link) return waitFor(link);
+    fallbacksMatch(function (matched) {
+      // Without a metric-matched fallback, swapping in the web fonts now would
+      // rewrap the text the visitor is reading; keep the system font here.
+      if (!matched) document.documentElement.classList.add("wb-system-type");
+      waitFor(add("link", { rel: "stylesheet", href: sheet, id: "wb-sheet" }));
+    });
+  }
+  function waitFor(link) {
+    link.addEventListener("load", start, { once: true });
+    link.addEventListener("error", start, { once: true });
+  }
+  function fallbacksMatch(done) {
+    var faces = [];
+    try {
+      document.fonts.forEach(function (face) {
+        if (/Fallback/.test(face.family)) faces.push(face.load().then(function () { return true; }, function () { return false; }));
+      });
+    } catch (e) {}
+    if (!faces.length) return done(true);
+    Promise.all(faces).then(function (found) { done(found.every(Boolean)); }, function () { done(true); });
   }
   events.forEach(function (e) { addEventListener(e, boot, { capture: true, passive: true }); });
   // Only the page scrolling counts; inner scrollers fire scroll events on load.

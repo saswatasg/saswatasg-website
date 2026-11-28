@@ -2,9 +2,11 @@
    Both are self-hosted. Prerendered pages load them after the first paint, so
    each family swaps in over a fallback scaled to its metrics (the "Fallback"
    faces below, which the prerender also inlines). The scaling is measured on
-   Arial; Liberation Sans (Linux) shares Arial's metrics and Roboto (Android)
-   is within 0.3% of them, so lines keep their length on every platform and
-   the swap does not move the layout. */
+   Arial; Liberation Sans and Arimo (Linux, ChromeOS) share Arial's metrics
+   and Roboto (Android) is within 0.3% of them, so lines keep their length and
+   the swap does not move the layout. Where none of these exist, the landing
+   page keeps the system font and the web fonts arrive with the first in-app
+   navigation (see wb-system-type in scripts/prerender.mjs). */
 @font-face {
   font-family: "Satoshi";
   src: url("../assets/fonts/satoshi-700.woff2") format("woff2");
@@ -26,6 +28,8 @@
     local("Arial-BoldMT"),
     local("Liberation Sans Bold"),
     local("LiberationSans-Bold"),
+    local("Arimo Bold"),
+    local("Arimo-Bold"),
     local("Roboto Bold"),
     local("Roboto-Bold");
   font-weight: 100 799;
@@ -41,6 +45,8 @@
     local("Arial-BoldMT"),
     local("Liberation Sans Bold"),
     local("LiberationSans-Bold"),
+    local("Arimo Bold"),
+    local("Arimo-Bold"),
     local("Roboto Bold"),
     local("Roboto-Bold");
   font-weight: 800 900;
@@ -56,6 +62,8 @@
     local("ArialMT"),
     local("Liberation Sans"),
     local("LiberationSans"),
+    local("Arimo"),
+    local("Arimo-Regular"),
     local("Roboto"),
     local("Roboto-Regular");
   size-adjust: 107.31%;

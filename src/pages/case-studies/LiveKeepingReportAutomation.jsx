@@ -33,7 +33,7 @@ const LiveKeepingReportAutomation = () => {
       {/* HERO */}
       <motion.div
         variants={itemVariants}
-        className="bg-mint border-2 border-black rounded-2xl p-10 md:p-16"
+        className="bg-mint border-2 border-black rounded-2xl p-6 sm:p-10 md:p-16"
         style={{ boxShadow: "12px 12px 0px 0px #0A0A0A" }}
       >
         <ContextBar
@@ -75,7 +75,7 @@ const LiveKeepingReportAutomation = () => {
               key={i}
               className="bg-white/10 border border-white/20 rounded-xl p-4"
             >
-              <div className="font-display font-black text-3xl text-ink">
+              <div className="font-display font-black text-2xl sm:text-3xl text-ink">
                 {m.value}
               </div>
               <p className="text-xs font-bold text-ink/80 mt-1">{m.label}</p>

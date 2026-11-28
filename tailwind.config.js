@@ -59,8 +59,9 @@ module.exports = {
         sm: "calc(var(--radius) - 8px)",
       },
       fontFamily: {
-        display: ['"Satoshi"', '"Satoshi Fallback"', '"Inter Variable"', 'system-ui', 'sans-serif'],
-        sans: ['"Inter Variable"', '"Inter Fallback"', 'system-ui', 'sans-serif'],
+        // Stacks live in src/styles/fonts.css, so one class can switch them.
+        display: ['var(--font-display)'],
+        sans: ['var(--font-text)'],
       },
       keyframes: {
         "accordion-down": {

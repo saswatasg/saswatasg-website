@@ -33,7 +33,7 @@ const LeadForm = () => {
       {/* HERO */}
       <motion.div
         variants={itemVariants}
-        className="bg-mint border-2 border-black rounded-2xl p-10 md:p-16"
+        className="bg-mint border-2 border-black rounded-2xl p-6 sm:p-10 md:p-16"
         style={{ boxShadow: "12px 12px 0px 0px #3DDC91" }}
       >
         <ContextBar
@@ -78,7 +78,7 @@ const LeadForm = () => {
               key={i}
               className="bg-white/50 border border-ink/20 rounded-xl p-4"
             >
-              <div className={`font-display font-black text-3xl ${m.color}`}>
+              <div className={`font-display font-black text-2xl sm:text-3xl ${m.color}`}>
                 {m.value}
               </div>
               <p className="text-xs font-bold text-ink/80 mt-1">{m.label}</p>
@@ -293,7 +293,7 @@ const LeadForm = () => {
               <p className="text-xs font-black text-ink/60 uppercase">
                 {k.label}
               </p>
-              <p className="font-display font-black text-3xl text-ink mt-2">
+              <p className="font-display font-black text-2xl sm:text-3xl text-ink mt-2">
                 {k.value}
               </p>
             </motion.div>

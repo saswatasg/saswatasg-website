@@ -30,7 +30,7 @@ const LiveKeepingNotifications = () => {
       {/* HERO */}
       <motion.div
         variants={itemVariants}
-        className="bg-sky border-2 border-black rounded-2xl p-10 md:p-16"
+        className="bg-sky border-2 border-black rounded-2xl p-6 sm:p-10 md:p-16"
         style={{ boxShadow: '12px 12px 0px 0px #3DDC91' }}
       >
         <ContextBar company="LiveKeeping · Notification Architecture" period="Jan–Mar 2026" tags={['110,000+ users · Latest reported']} />
@@ -48,7 +48,7 @@ const LiveKeepingNotifications = () => {
             { value: 'PRO / PRO+', label: 'Plan-Tier Logic', sub: 'Different triggers per tier' },
           ].map((m, i) => (
             <div key={i} className="bg-ink/10 border border-ink/20 rounded-xl p-4">
-              <div className="font-display font-black text-3xl text-ink">{m.value}</div>
+              <div className="font-display font-black text-2xl sm:text-3xl text-ink">{m.value}</div>
               <p className="text-xs font-bold text-ink/80 mt-1">{m.label}</p>
               <p className="text-[11px] text-ink/80 mt-0.5">{m.sub}</p>
             </div>
