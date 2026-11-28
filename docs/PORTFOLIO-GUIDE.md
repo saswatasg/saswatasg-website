@@ -19,7 +19,7 @@ Before any model call (`server/guardrails.js`):
 - Salary, job-search status and availability, notice period, location or relocation preferences, home address and private life get fixed, polite replies that point to Saswata directly. These never reach the model.
 - Instruction-override and prompt-extraction attempts are refused by pattern, then by Meta's Prompt Guard 2 classifier on Groq (score 0.9 or above). Earlier turns are untrusted: only the last four, shortened, are kept and manipulative turns are dropped.
 
-In the prompt: answer only from PROFILE and SOURCES, copy figures exactly, keep modelled figures and demos labelled, keep Meldstead and DhanPlan separate from employer work, third person, plain text, decline unrelated tasks.
+In the prompt: answer only from PROFILE and SOURCES, copy figures exactly, keep modelled figures and demos labelled, keep Meldstead, DhanPlan and Lintel separate from employer work, third person, plain text, decline unrelated tasks.
 
 After the model answers, every figure, phone number, email and web address must appear in the supplied profile, sources or question, and the guide must not speak as Saswata. A failed check gets one corrective retry; if it still fails, the visitor sees a safe "couldn't verify" reply with links instead of an unverified answer.
 

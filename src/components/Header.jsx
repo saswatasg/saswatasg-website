@@ -6,6 +6,7 @@ import {
   useScroll,
   useSpring,
   useReducedMotion,
+  useMotionValueEvent,
 } from "framer-motion";
 import { Home, Menu, X, ArrowUpRight } from "lucide-react";
 import { openScheduleBooking } from "@/utils/openCalendar";
@@ -21,6 +22,7 @@ const navItems = [
 ];
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const location = useLocation();
   const root = useRef(null),
     toggle = useRef(null);
@@ -29,8 +31,18 @@ export default function Header() {
     setOpen(false);
     openScheduleBooking();
   };
-  const { scrollYProgress } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 100, damping: 28 });
+  // Slide away while reading down; come back on any scroll up, near the top,
+  // while the menu is open or while focus is inside the navigation.
+  useMotionValueEvent(scrollY, "change", (current) => {
+    const previous = scrollY.getPrevious() ?? 0;
+    if (reduced || open || root.current?.contains(document.activeElement))
+      return setHidden(false);
+    if (current < 140 || current < previous - 4) setHidden(false);
+    else if (current > previous + 6) setHidden(true);
+  });
+  useEffect(() => setHidden(false), [location.pathname]);
   useEffect(() => setOpen(false), [location.pathname, location.search]);
   useEffect(() => {
     const desktop = window.matchMedia("(min-width:1000px)");
@@ -88,8 +100,9 @@ export default function Header() {
   return (
     <header
       ref={root}
-      className={`wb-island ${open ? "is-expanded" : ""}`}
+      className={`wb-island ${open ? "is-expanded" : ""} ${hidden && !open ? "is-hidden" : ""}`}
       aria-label="Site navigation"
+      onFocus={() => setHidden(false)}
     >
       <div className="wb-island-row">
         <Link

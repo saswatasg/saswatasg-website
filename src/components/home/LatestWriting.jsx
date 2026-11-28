@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { postsBySlug } from "@/data/blogPosts";
+import AnimatedHeading from "@/components/motion/AnimatedHeading";
 const notes = [
   {
     slug: "discovery-to-roadmap",
@@ -59,7 +60,9 @@ export default function LatestWriting() {
       <div className="wb-closing-conversation">
         <div>
           <span className="wb-label">THE NEXT CONVERSATION</span>
-          <h2 id="wb-closing-title">Let’s compare notes.</h2>
+          <AnimatedHeading id="wb-closing-title">
+            Let’s compare notes.
+          </AnimatedHeading>
           <p>
             On a product challenge, an AI workflow or something worth building.
           </p>

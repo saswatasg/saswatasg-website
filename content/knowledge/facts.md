@@ -152,6 +152,12 @@ Meldstead (meldstead.com) is Saswata's own project workspace, built as solo foun
 
 DhanPlan (dhanplan.in) is Saswata's free, India-first retirement planner, created solo and separate from employer work. It connects contributions, assets and withdrawals in a monthly ledger, with SIP, EPF, PPF, NPS and FIRE calculators, gap-solving, stress scenarios and a published methodology. It has been live since May 2026 with 400+ monthly users and about 220 calculator runs a month (monthly averages excluding the launch month, as of 12 October 2026), with zero marketing spend. He designed and built it solo, end to end, with Lovable and Claude Code.
 
+## Lintel
+
+<!-- id: lintel | url: /builds#lintel | keywords: Lintel, Mac app, macOS, notch, voice typing, dictation, meeting notes, teleprompter, focus, AI usage limits, file shelf, system monitor, App Store, side project -->
+
+Lintel (lintel.saswatasg.com) is Saswata's own Mac app, an independent product separate from employer work. It lives in the Mac's notch and brings together voice typing (English, Hindi and Bengali), meeting notes that capture both sides of a call without a bot, a teleprompter, a focus timer, AI usage limits, a file shelf and a system monitor. It needs macOS 14 Sonoma or later; Hindi and Bengali voice typing need Apple silicon with macOS 27, and AI features need macOS 26 with Apple Intelligence. Lintel is pre-release and in Apple's App Store review; visitors can ask to be notified at launch on its website.
+
 ## Education
 
 <!-- id: education | url: /about | keywords: education, MBA, IIT Jodhpur, B.Tech, mechanical engineering, CGPA, CAT, percentile, college, university, degree -->

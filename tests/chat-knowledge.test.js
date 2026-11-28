@@ -74,6 +74,8 @@ describe("retrieval", () => {
     ["What did he find about E-Way Bill adoption?", "livekeeping-adoption-gap"],
     ["How did the lead form rebuild perform?", "sierra-lead-form"],
     ["What pricing calculators did he ship?", "sierra-pricing"],
+    ["What is Lintel?", "lintel"],
+    ["Has he built a Mac app?", "lintel"],
   ];
   it.each(cases)("%s → %s in the top three", (question, id) => {
     const top = search(index, question).slice(0, 3).map((e) => e.id);

@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 
 import useTimedSlides from "@/hooks/useTimedSlides";
+import AnimatedHeading from "@/components/motion/AnimatedHeading";
 
 const steps = [
   {
@@ -220,11 +221,11 @@ export default function WhatIDoSection() {
       <div className="wb-section-heading wb-process-heading">
         <div>
           <span className="wb-label">HOW I WORK</span>
-          <h2 id="wb-process-title">
+          <AnimatedHeading id="wb-process-title">
             Find the signal.
             <br />
             <em>Build what matters.</em>
-          </h2>
+          </AnimatedHeading>
         </div>
         <p>
           A practical loop from the first question to the next iteration. Here’s

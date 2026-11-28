@@ -3,6 +3,7 @@ import DiagramIllustration from "./DiagramIllustration";
 const variants = {
   DhanPlan: "planning",
   Meldstead: "workspace",
+  Lintel: "voice",
   "Inventory Leveling Agent": "bom",
   BlogHero: "publishing",
   LinkForge: "routing",

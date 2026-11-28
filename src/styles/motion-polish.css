@@ -1,0 +1,371 @@
+/* Scroll and pointer motion: hero sheet morph, build lab bento, word-by-word
+   headings, cursor spotlights and the hide-on-scroll navigation. Built on the
+   editorial neo-brutalist system: ink borders, hard shadows, square corners. */
+
+/* Hero: the dotted paper becomes a sheet that bends as the hero scrolls away,
+   while the build lab slides over it. */
+.workbench-shell .wb-hero {
+  background: #171612;
+  background-image: radial-gradient(#ffffff14 0.8px, transparent 0.8px);
+  background-size: 8px 8px;
+}
+.wb-hero-sheet-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.wb-hero-sheet {
+  position: absolute;
+  inset: 0;
+  background: #f5f2ec;
+  background-image: radial-gradient(#0a0a0a13 0.8px, transparent 0.8px);
+  background-size: 6px 6px;
+  will-change: clip-path;
+}
+.wb-hero .wb-hero-inner {
+  z-index: 1;
+  transform-origin: 50% 0;
+}
+.wb-hero-layers.is-layered > .wb-hero {
+  position: sticky;
+  top: min(0px, calc(100vh - var(--hero-h, 100vh)));
+  z-index: 0;
+}
+@supports (height: 100svh) {
+  .wb-hero-layers.is-layered > .wb-hero {
+    top: min(0px, calc(100svh - var(--hero-h, 100svh)));
+  }
+}
+
+/* Build lab bento */
+.workbench-shell .wb-bento {
+  position: relative;
+  z-index: 2;
+  background: var(--wb-paper);
+  border-top: var(--wb-border);
+  box-shadow: 0 -8px 0 rgba(10, 10, 10, 0.06);
+  padding: 56px 24px 72px;
+}
+.wb-bento-heading {
+  max-width: 1100px;
+  margin: 0 auto 28px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.wb-bento-heading .wb-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wb-bento-heading h2 {
+  margin: 12px 0 0;
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+  font-weight: 900;
+}
+.wb-bento-heading h2 em {
+  color: #ad3923;
+}
+.wb-bento-heading p {
+  margin: 12px 0 0;
+  max-width: 460px;
+  color: #5e5a50;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.wb-bento-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 300px;
+  gap: 22px;
+}
+.wb-bento-wide {
+  grid-column: span 2;
+}
+.workbench-shell .wb-bento-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  border: var(--wb-border);
+  box-shadow: var(--wb-shadow);
+  background: #11110f;
+  color: var(--wb-ink);
+  text-decoration: none;
+  transition: box-shadow 0.2s;
+}
+.workbench-shell .wb-bento-card:hover {
+  box-shadow: var(--wb-shadow-raised);
+}
+.workbench-shell .wb-bento-card:focus-visible,
+.workbench-shell .wb-bento-more a:focus-visible {
+  outline: 3px solid #a5432e;
+  outline-offset: 3px;
+}
+.wb-bento-media {
+  position: absolute;
+  inset: 0 0 104px;
+  background: #e7e0d1;
+}
+.wb-bento-small .wb-bento-media {
+  inset: 0 0 126px;
+}
+.wb-bento-media :is(video, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.6s var(--wb-ease);
+}
+.wb-bento-card:hover .wb-bento-media :is(video, img) {
+  transform: scale(1.035);
+}
+.wb-bento-copy {
+  position: absolute;
+  inset: auto 0 0;
+  min-height: 104px;
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  padding: 13px 18px 15px;
+  background: var(--wb-paper);
+  border-top: var(--wb-border);
+}
+.wb-bento-small .wb-bento-copy {
+  min-height: 126px;
+}
+.wb-bento-copy h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+}
+.wb-bento-copy h3 svg {
+  transition: transform 0.2s var(--wb-ease);
+}
+.wb-bento-card:hover .wb-bento-copy h3 svg {
+  transform: translate(2px, -2px);
+}
+.wb-bento-copy p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #3b382f;
+}
+.wb-bento-metric {
+  position: absolute;
+  top: -17px;
+  right: 16px;
+  padding: 5px 10px;
+  border: var(--wb-border);
+  background: var(--wb-amber);
+  box-shadow: 2px 2px 0 var(--wb-ink);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.wb-bento-metric strong {
+  font-weight: 900;
+}
+.workbench-shell .wb-bento-more {
+  background: #11110f;
+  color: #f5f2ec;
+}
+.wb-bento-more a {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 20px 18px;
+  color: inherit;
+  text-decoration: none;
+}
+.wb-bento-more .wb-label {
+  color: var(--wb-amber);
+}
+.wb-bento-more strong {
+  font-size: clamp(34px, 3.4vw, 44px);
+  line-height: 0.95;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+}
+.wb-bento-more em {
+  color: var(--wb-amber);
+}
+.wb-bento-more-list {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #bdb8ab;
+}
+.wb-bento-more-arrow {
+  align-self: flex-end;
+  color: var(--wb-amber);
+  transition: transform 0.25s var(--wb-ease);
+}
+.wb-bento-more:hover .wb-bento-more-arrow {
+  transform: translate(4px, -4px);
+}
+.wb-bento-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+  background: radial-gradient(
+    280px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    rgba(255, 255, 255, 0.3),
+    transparent 62%
+  );
+}
+.wb-bento-more .wb-bento-glow {
+  background: radial-gradient(
+    260px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    rgba(242, 200, 91, 0.22),
+    transparent 62%
+  );
+}
+.wb-bento-card:hover .wb-bento-glow {
+  opacity: 1;
+}
+@media (max-width: 899px) {
+  .wb-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 290px;
+  }
+}
+@media (max-width: 599px) {
+  .workbench-shell .wb-bento {
+    padding: 40px 16px 52px;
+  }
+  .wb-bento-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .wb-bento-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 280px;
+    gap: 18px;
+  }
+  .wb-bento-wide {
+    grid-column: auto;
+  }
+  .wb-bento-small .wb-bento-media {
+    inset: 0 0 104px;
+  }
+  .wb-bento-small .wb-bento-copy {
+    min-height: 104px;
+  }
+  .wb-bento-more {
+    max-height: 190px;
+  }
+}
+
+/* Selected work cards tilt toward the pointer with the same spotlight. */
+.workbench-shell .wb-work-story {
+  position: relative;
+  isolation: isolate;
+}
+.wb-work-story .wb-bento-glow {
+  background: radial-gradient(
+    300px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    rgba(255, 255, 255, 0.35),
+    transparent 62%
+  );
+}
+.wb-work-story:hover .wb-bento-glow {
+  opacity: 1;
+}
+
+/* Word-by-word headings */
+.wb-animated-heading {
+  perspective: 700px;
+}
+.wb-word {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  backface-visibility: hidden;
+}
+
+/* Cursor spotlight on primary buttons (position set by WorkbenchMotion). */
+.workbench-shell
+  :is(
+    .wb-button,
+    .wb-nav-cta,
+    .wb-shelf-explore,
+    .wb-page-button,
+    .wb-mobile-talk
+  ) {
+  --glow-color: rgba(255, 255, 255, 0.5);
+}
+.workbench-shell :is(.wb-button-paper, .wb-shelf-explore, .wb-nav-cta) {
+  --glow-color: rgba(242, 200, 91, 0.75);
+}
+@media (hover: hover) and (pointer: fine) {
+  .workbench-shell
+    :is(
+      .wb-button,
+      .wb-nav-cta,
+      .wb-shelf-explore,
+      .wb-page-button,
+      .wb-mobile-talk
+    ):hover {
+    background-image: radial-gradient(
+      110px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+      var(--glow-color),
+      transparent 70%
+    );
+  }
+}
+
+/* Navigation slides away while reading down and returns on the way up. */
+.workbench-shell .wb-island {
+  transition:
+    box-shadow 0.2s,
+    transform 0.35s var(--wb-ease),
+    opacity 0.25s;
+}
+.workbench-shell .wb-island.is-hidden {
+  transform: translate(-50%, calc(-100% - 24px));
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wb-bento-media :is(video, img),
+  .wb-bento-more-arrow,
+  .wb-bento-copy h3 svg {
+    transition: none;
+  }
+  .wb-bento-card:hover .wb-bento-media :is(video, img) {
+    transform: none;
+  }
+}
+
+/* Case-study preview cards share the tilt spotlight. */
+.workbench-shell .wb-preview-card {
+  position: relative;
+  isolation: isolate;
+}
+.wb-preview-card .wb-bento-glow {
+  background: radial-gradient(
+    280px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    rgba(255, 255, 255, 0.35),
+    transparent 62%
+  );
+}
+.wb-preview-card:hover .wb-bento-glow {
+  opacity: 1;
+}

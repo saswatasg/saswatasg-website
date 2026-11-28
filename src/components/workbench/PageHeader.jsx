@@ -3,6 +3,7 @@ import PageIllustration from "./PageIllustration";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import AnimatedHeading from "@/components/motion/AnimatedHeading";
 
 export function PageGraphic({ variant = "work" }) {
   return (
@@ -56,7 +57,7 @@ export default function PageHeader({
           <span>/</span>
           <span>{label}</span>
         </nav>
-        <h1>{title}</h1>
+        <AnimatedHeading as="h1">{title}</AnimatedHeading>
         <p>{description}</p>
         {children}
       </div>
@@ -72,7 +73,7 @@ export function PageEnd({
     <section className="wb-page-end">
       <div>
         <span className="wb-label">THE NEXT CONVERSATION</span>
-        <h2>{title}</h2>
+        <AnimatedHeading>{title}</AnimatedHeading>
         <p>{description}</p>
       </div>
       <Link className="wb-page-button" to="/contact">

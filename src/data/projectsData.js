@@ -48,6 +48,25 @@ export const openSourceProjects = [
     code: null,
   },
   {
+    name: "Lintel",
+    tagline: "Your Mac's notch, put to work",
+    description:
+      "A Mac app that lives in the notch: voice typing, meeting notes, a teleprompter, focus, AI usage limits, a file shelf and a system monitor.",
+    implementationNotes:
+      "Designed and built as an independent product. Voice typing in English, Hindi and Bengali; meeting notes capture both sides of a call without a bot. Requires macOS 14 Sonoma or later; Hindi and Bengali need Apple silicon with macOS 27, and AI features need macOS 26 with Apple Intelligence. Pre-release: in Apple's App Store review.",
+    status: "Independent product · In App Store review",
+    group: "independent",
+    tags: ["macOS", "Voice typing", "Meeting notes", "On-device AI"],
+    links: [
+      {
+        label: "lintel.saswatasg.com",
+        href: "https://lintel.saswatasg.com/",
+        external: true,
+      },
+    ],
+    code: null,
+  },
+  {
     name: "Inventory Leveling Agent",
     tagline: "Make procurement dependencies visible",
     description:

@@ -18,7 +18,7 @@ Rules for edits:
 
 1. Copy figures exactly as published (resume, Experience page, case studies).
    Mark modelled or projected figures as modelled.
-2. Keep independent builds (Meldstead, DhanPlan) separate from employer work.
+2. Keep independent builds (Meldstead, DhanPlan, Lintel) separate from employer work.
 3. Never add salary, availability or job-search status, notice period,
    location preferences, home address, family or confidential client details.
    `tests/chat-knowledge.test.js` fails the build-time tests if such terms

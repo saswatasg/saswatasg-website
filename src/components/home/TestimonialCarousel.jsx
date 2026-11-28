@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Linkedin } from "lucide-react";
+import AnimatedHeading from "@/components/motion/AnimatedHeading";
 
 const testimonials = [
   {
@@ -75,7 +76,7 @@ export default function TestimonialCarousel() {
       <div className="wb-section-heading">
         <div>
           <span className="wb-label">PEOPLE I’VE WORKED WITH</span>
-          <h2>Good work is a team sport.</h2>
+          <AnimatedHeading>Good work is a team sport.</AnimatedHeading>
         </div>
         <div className="wb-rail-controls">
           <button

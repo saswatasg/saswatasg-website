@@ -2,6 +2,8 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import AnimatedHeading from "@/components/motion/AnimatedHeading";
+import useTilt from "@/components/motion/useTilt";
 const stories = [
   {
     company: "Upcore Technologies",
@@ -181,6 +183,15 @@ function StoryGraphic({ type, reduced }) {
     </svg>
   );
 }
+function TiltArticle({ children, ...props }) {
+  const tilt = useTilt({ max: 3 });
+  return (
+    <motion.article {...props} {...tilt}>
+      {children}
+      <span className="wb-bento-glow" aria-hidden="true" />
+    </motion.article>
+  );
+}
 export default function ImpactEvidence() {
   const reduced = useReducedMotion();
   return (
@@ -191,16 +202,16 @@ export default function ImpactEvidence() {
       <div className="wb-section-heading">
         <div>
           <span className="wb-label">SELECTED WORK</span>
-          <h2 id="wb-selected-work-title">
+          <AnimatedHeading id="wb-selected-work-title">
             Different products.
             <br />
             <em>Decisions that matter.</em>
-          </h2>
+          </AnimatedHeading>
         </div>
       </div>
       <div className="wb-story-grid">
         {stories.map((story, i) => (
-          <motion.article
+          <TiltArticle
             className="wb-work-story"
             key={story.company}
             initial={reduced ? false : { opacity: 0, y: 18 }}
@@ -236,7 +247,7 @@ export default function ImpactEvidence() {
                 <ArrowUpRight size={16} />
               </Link>
             </div>
-          </motion.article>
+          </TiltArticle>
         ))}
       </div>
       <div className="wb-selected-work-bottom">

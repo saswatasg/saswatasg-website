@@ -20,9 +20,17 @@ export default function WorkbenchMotion() {
   const reading = /^\/(case-studies\/|blog\/)/.test(location.pathname);
   useEffect(() => {
     if (reduced || !matchMedia("(pointer: fine)").matches) return;
+    const glowTargets =
+      ".wb-button, .wb-nav-cta, .wb-shelf-explore, .wb-page-button, .wb-mobile-talk";
     const move = (e) => {
       x.set(e.clientX);
       y.set(e.clientY);
+      const button = e.target.closest?.(glowTargets);
+      if (button) {
+        const rect = button.getBoundingClientRect();
+        button.style.setProperty("--glow-x", `${e.clientX - rect.left}px`);
+        button.style.setProperty("--glow-y", `${e.clientY - rect.top}px`);
+      }
     };
     window.addEventListener("pointermove", move, { passive: true });
     return () => window.removeEventListener("pointermove", move);

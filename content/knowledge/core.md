@@ -8,7 +8,7 @@ Current role: Product Manager (Product Discovery) at Upcore Technologies since A
 
 Earlier roles: Associate Product Manager at LiveKeeping (an IndiaMART company), Noida, Jan 2026 to Mar 2026. Growth Product Manager at Sierra Living Concepts, Jodhpur, May 2024 to Dec 2025. Freelance Product and Growth Consultant for Caffena Coffee and Diwan Plywood, May 2025 to Dec 2025, concurrent with Sierra. Before product management: internships at Mozo Hunt Pvt Ltd (2023) and Rotaract Club, Delhi (2022), and freelance photography (Sep 2019 to Jun 2021).
 
-Independent products, built solo and separate from employer or client work: Meldstead (meldstead.com), a project workspace in pre-launch beta; DhanPlan (dhanplan.in), a free India-first retirement planner, live since May 2026.
+Independent products, built solo and separate from employer or client work: Meldstead (meldstead.com), a project workspace in pre-launch beta; DhanPlan (dhanplan.in), a free India-first retirement planner, live since May 2026; Lintel (lintel.saswatasg.com), a Mac notch app for voice typing and meeting notes, in App Store review.
 
 Education: MBA in Marketing and Analytics, IIT Jodhpur (2022 to 2024). B.Tech in Mechanical Engineering, Jalpaiguri Government Engineering College (2017 to 2021).
 
