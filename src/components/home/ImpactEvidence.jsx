@@ -1,7 +1,5 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { useEntrance } from "@/utils/landing";
 import { ArrowUpRight } from "lucide-react";
 import AnimatedHeading from "@/components/motion/AnimatedHeading";
 const stories = [
@@ -54,139 +52,110 @@ const stories = [
     graphic: "checkout",
   },
 ];
-function StoryGraphic({ type, reduced }) {
-  return (
-    <svg viewBox="0 0 300 100" className="wb-story-graphic" aria-hidden="true">
-      {type === "discovery" ? (
-        <>
+// Each story carries a small "editor's desk" drawing of its own evidence,
+// built from the published figures: a tally of 23 clients, 17 stamped blocks
+// against 1, and a red-pen correction from 73% to 54%. They draw themselves as
+// the card scrolls into view (pure CSS, see .wb-story-graphic); without
+// scroll-driven animation or with reduced motion, they show finished.
+const TALLY = Array.from({ length: 23 }, (_, i) => {
+  const group = Math.floor(i / 5);
+  const inGroup = i % 5;
+  const x = 24 + group * 54;
+  if (inGroup === 4) return { d: `M${x - 6} 70L${x + 34} 34`, i };
+  return { d: `M${x + inGroup * 9} 30V74`, i };
+});
+
+function StoryGraphic({ type }) {
+  if (type === "discovery")
+    return (
+      <svg viewBox="0 0 300 100" className="wb-story-graphic" aria-hidden="true">
+        <text x="20" y="16" className="wb-graphic-label">
+          CLIENTS, DISCOVERY TO DELIVERY
+        </text>
+        {TALLY.map((mark) => (
           <path
-            d="M45 20L150 50M45 50H150M45 80L150 50M150 50H258"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-          {[20, 50, 80].map((y) => (
-            <circle
-              key={y}
-              cx="45"
-              cy={y}
-              r="8"
-              fill="#fff"
-              stroke="currentColor"
-              strokeWidth="2"
-            />
-          ))}
-          <rect
-            x="127"
-            y="28"
-            width="46"
-            height="44"
-            rx="8"
-            fill="#fff"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-          <path
-            d="M140 42H160M140 50H160M140 58H153"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-          <circle cx="258" cy="50" r="16" fill="currentColor" />
-          <path
-            d="M251 50L256 55L265 45"
-            stroke="#fff"
-            strokeWidth="2"
-            fill="none"
-          />
-        </>
-      ) : type === "workflow" ? (
-        <>
-          <rect
-            x="20"
-            y="23"
-            width="85"
-            height="54"
-            rx="9"
-            fill="#fff"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-          <rect
-            x="195"
-            y="23"
-            width="85"
-            height="54"
-            rx="9"
-            fill="#fff"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-          <path
-            d="M106 50H193"
-            stroke="currentColor"
-            strokeDasharray="4 5"
-            strokeWidth="2"
-          />
-          <circle cx="150" cy="50" r="15" fill="currentColor" />
-          <text
-            x="150"
-            y="55"
-            textAnchor="middle"
-            fill="#fff"
-            fontSize="16"
-            fontWeight="900"
-          >
-            ?
-          </text>
-          <text
-            x="62"
-            y="54"
-            textAnchor="middle"
-            fontSize="10"
-            fontWeight="700"
-          >
-            In product
-          </text>
-          <text
-            x="238"
-            y="54"
-            textAnchor="middle"
-            fontSize="10"
-            fontWeight="700"
-          >
-            Elsewhere
-          </text>
-        </>
-      ) : (
-        <>
-          <path d="M18 80H282" stroke="currentColor" opacity=".2" />
-          <motion.path
-            d="M20 23H90L130 40H185L230 75H280"
+            key={mark.i}
+            d={mark.d}
+            pathLength="1"
+            className="wb-pen wb-pen-step"
+            style={{ "--i": mark.i }}
             stroke="currentColor"
             strokeWidth="3"
+            strokeLinecap="round"
             fill="none"
-            initial={{ pathLength: reduced ? 1 : 0 }}
-            whileInView={{ pathLength: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1 }}
           />
-          <circle cx="20" cy="23" r="5" fill="currentColor" />
-          <circle cx="280" cy="75" r="5" fill="currentColor" />
-          <text x="20" y="13" fontSize="10" fontWeight="700">
-            73%
-          </text>
-          <text x="250" y="96" fontSize="10" fontWeight="700">
-            54%
-          </text>
-        </>
-      )}
+        ))}
+        <text x="284" y="96" textAnchor="end" className="wb-graphic-figure wb-graphic-small wb-graphic-correction wb-pen-write">
+          23+
+        </text>
+      </svg>
+    );
+  if (type === "workflow")
+    return (
+      <svg viewBox="0 0 300 100" className="wb-story-graphic" aria-hidden="true">
+        <text x="20" y="16" className="wb-graphic-label">
+          E-WAY BILLS, FOR EVERY ONE IN LIVEKEEPING
+        </text>
+        {Array.from({ length: 17 }, (_, i) => (
+          <rect
+            key={i}
+            x={20 + i * 13}
+            y="38"
+            width="10"
+            height="14"
+            className="wb-stamp"
+            style={{ "--i": i }}
+            fill="currentColor"
+          />
+        ))}
+        <rect x="258" y="38" width="10" height="14" fill="var(--wb-coral, #e85d3a)" className="wb-stamp" style={{ "--i": 17 }} />
+        <path
+          d="M263 29C278 28 284 40 280 50C276 60 252 62 246 51C240 40 250 30 266 31"
+          pathLength="1"
+          className="wb-pen wb-pen-late"
+          stroke="#a5432e"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          fill="none"
+        />
+        <text x="20" y="74" className="wb-graphic-label">TALLY · 17</text>
+        <text x="284" y="74" textAnchor="end" className="wb-graphic-label">LIVEKEEPING · 1</text>
+      </svg>
+    );
+  return (
+    <svg viewBox="0 0 300 100" className="wb-story-graphic" aria-hidden="true">
+      <text x="20" y="16" className="wb-graphic-label">
+        CHECKOUT ABANDONMENT
+      </text>
+      <text x="22" y="72" className="wb-graphic-figure">
+        73%
+      </text>
+      <path
+        d="M16 58C46 52 82 50 118 46"
+        pathLength="1"
+        className="wb-pen"
+        stroke="#a5432e"
+        strokeWidth="5"
+        strokeLinecap="round"
+        fill="none"
+      />
+      <path
+        d="M134 56H168M160 49L168 56L160 63"
+        pathLength="1"
+        className="wb-pen wb-pen-late"
+        stroke="#a5432e"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="none"
+      />
+      <text x="180" y="74" className="wb-graphic-figure wb-graphic-correction wb-pen-write">
+        54%
+      </text>
     </svg>
   );
 }
 export default function ImpactEvidence() {
-  // The impact lines draw in only after an in-app visit; on the landing page
-  // they are already drawn.
-  const drawLines = useEntrance();
   return (
     <section
       className="wb-selected-work"
@@ -218,7 +187,7 @@ export default function ImpactEvidence() {
               </div>
               <strong>{story.company}</strong>
               <span className="wb-story-role">{story.role}</span>
-              <StoryGraphic type={story.graphic} reduced={!drawLines} />
+              <StoryGraphic type={story.graphic} />
             </div>
             <div className="wb-story-body">
               <h3>{story.title}</h3>

@@ -38,7 +38,7 @@ const pageSpecificMeta = {
   "/contact": {
     title: "Contact | Saswata S. Sengupta",
     description:
-      "Start a conversation with Saswata S. Sengupta about a product challenge, a collaboration or an opportunity.",
+      "Start a conversation with Saswata S. Sengupta about a product challenge, an idea to build or a collaboration.",
   },
   "/case-studies/cart-checkout": {
     title: "Checkout abandonment down 26% | Saswata S. Sengupta",
@@ -97,6 +97,23 @@ const pageSpecificMeta = {
   },
 };
 
+// Share images are generated per page by tools/generate-og-images.mjs.
+const OG = "https://saswatasg.com/og/";
+const PAGE_IMAGES = {
+  "/about": "about",
+  "/work": "work",
+  "/experience": "experience",
+  "/builds": "builds",
+  "/contact": "contact",
+  "/blog": "blog",
+};
+const shareImage = (path) => {
+  const clean = path.replace(/\/+$/, "") || "/";
+  if (clean.startsWith("/case-studies/"))
+    return `${OG}case-${clean.split("/")[2]}.png`;
+  return `${OG}${PAGE_IMAGES[clean] || "default"}.png`;
+};
+
 const PageMeta = ({ title, description, noindex = false, image }) => {
   const location = useLocation();
   const currentPath = location.pathname;
@@ -113,7 +130,7 @@ const PageMeta = ({ title, description, noindex = false, image }) => {
       : currentPath.replace(/^\//, "").replace(/\/$/, "");
   const finalUrl = `${siteUrl}${cleanPath || ""}`;
 
-  const ogImage = image || "https://saswatasg.com/og/default.png";
+  const ogImage = image || shareImage(currentPath);
 
   return (
     <Helmet>

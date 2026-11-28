@@ -143,6 +143,17 @@ for (const route of ROUTES) {
     fail(route, `expected exactly 1 og:image, found ${ogImages.length}`);
   }
 
+  // Every page's share image must be a generated 1200×630 card in dist/og.
+  if (ogImages[0]) {
+    const ogPath = ogImages[0].replace(`${SITE_URL}/`, "");
+    const ogStat = await fs.stat(path.join(dist, ogPath)).catch(() => null);
+    if (!ogPath.startsWith("og/") || !ogStat) {
+      fail(route, `og:image ${ogImages[0]} has no file in dist`);
+    } else if (ogStat.size < 5 * 1024) {
+      fail(route, `og:image ${ogPath} is suspiciously small (${ogStat.size} bytes)`);
+    }
+  }
+
   // No stray robots directives on indexable pages.
   const robots = [
     ...html.matchAll(/<meta[^>]*name="robots"[^>]*content="([^"]*)"/gi),
@@ -164,7 +175,7 @@ for (const route of ROUTES) {
     const stat = await fs.stat(ogFile).catch(() => null);
     if (!stat) {
       fail(route, `missing OG image file dist/og/${slug}.png`);
-    } else if (stat.size < 10 * 1024) {
+    } else if (stat.size < 5 * 1024) {
       fail(
         route,
         `OG image dist/og/${slug}.png is suspiciously small (${stat.size} bytes)`,

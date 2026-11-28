@@ -74,11 +74,12 @@ async function readPosts() {
 }
 
 async function writeSitemap(posts) {
-  const today = clampToToday(new Date().toISOString().slice(0, 10));
+  // Pages without a reliable modified date leave out <lastmod>: search engines
+  // ignore it when it simply repeats the build date. Posts carry their real
+  // updated date from front matter.
   const urlTags = STATIC_PAGES.map(
     (page) => `  <url>
     <loc>${SITE_URL}${page.path === '/' ? '/' : page.path}</loc>
-    <lastmod>${today}</lastmod>
     <changefreq>${page.changefreq}</changefreq>
     <priority>${page.priority}</priority>
   </url>`

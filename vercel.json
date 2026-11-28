@@ -65,6 +65,10 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
         }
       ]
     }
@@ -78,6 +82,11 @@
     {
       "source": "/case-studies",
       "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/roadmap",
+      "destination": "/builds",
       "permanent": true
     },
     {

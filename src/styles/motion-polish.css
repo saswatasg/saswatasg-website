@@ -319,3 +319,225 @@
     top: auto;
   }
 }
+
+/* Hero cards: a static positioning card and a proof card whose three results
+   each link to the work behind them. */
+.workbench-shell .wb-position-static {
+  height: auto;
+  min-height: 0;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+.workbench-shell .wb-position-static h2 {
+  font-size: 34px;
+  line-height: 1.04;
+  margin: 16px 0 12px;
+}
+.workbench-shell .wb-position-static p {
+  font-size: 12px;
+  line-height: 1.65;
+  margin: 0;
+}
+.workbench-shell .wb-proof-panel {
+  background: var(--wb-amber);
+  border: var(--wb-border);
+  box-shadow: 5px 5px 0 var(--wb-ink);
+  padding: 20px 20px 8px;
+  transform: rotate(2deg);
+  color: var(--wb-ink);
+}
+.wb-proof-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.wb-proof-list li + li {
+  border-top: 2px solid var(--wb-ink);
+}
+.wb-proof-list a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "value icon"
+    "text icon";
+  align-items: center;
+  column-gap: 8px;
+  padding: 12px 0;
+  color: var(--wb-ink);
+  text-decoration: none;
+}
+.wb-proof-value {
+  grid-area: value;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+.wb-proof-text {
+  grid-area: text;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.wb-proof-text b {
+  display: block;
+  font-weight: 800;
+}
+.wb-proof-list a > svg {
+  grid-area: icon;
+  transition: transform 0.2s var(--wb-ease);
+}
+.wb-proof-list a:hover > svg,
+.wb-proof-list a:focus-visible > svg {
+  transform: translate(2px, -2px);
+}
+.wb-proof-list a:hover .wb-proof-value {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+.wb-proof-mobile {
+  display: none;
+}
+@media (max-width: 599px) {
+  .workbench-shell .wb-proof-mobile {
+    display: block;
+    grid-row: 4;
+    min-width: 0;
+    transform: none;
+    box-shadow: 3px 3px 0 var(--wb-ink);
+    text-align: left;
+  }
+  .workbench-shell .wb-proof-mobile .wb-proof-list a {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "value text icon";
+    column-gap: 12px;
+  }
+  .workbench-shell .wb-proof-mobile .wb-proof-value {
+    font-size: 22px;
+    min-width: 104px;
+  }
+}
+
+/* Selected work is the sheet that slides over the sticky hero. */
+.workbench-shell .wb-work-sheet {
+  position: relative;
+  z-index: 2;
+  background: var(--wb-paper);
+  border-top: var(--wb-border);
+  box-shadow: 0 -8px 0 rgba(10, 10, 10, 0.06);
+}
+
+/* Story evidence drawings: label, figures and the red pen. */
+.wb-story-graphic {
+  view-timeline-name: --story-graphic;
+  overflow: visible;
+}
+.wb-graphic-label {
+  font-family: var(--font-text);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  fill: currentColor;
+  opacity: 0.75;
+}
+.wb-graphic-figure {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  fill: currentColor;
+}
+.wb-graphic-small {
+  font-size: 22px;
+  letter-spacing: -0.5px;
+}
+.wb-graphic-correction {
+  fill: #a5432e;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(-4deg);
+}
+@keyframes wb-pen-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes wb-pen-write {
+  from {
+    opacity: 0;
+    transform: translateY(6px) rotate(-10deg);
+  }
+}
+@keyframes wb-stamp {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .wb-story-graphic .wb-pen {
+      stroke-dasharray: 1 1;
+      animation: wb-pen-draw linear both;
+      animation-timeline: --story-graphic;
+      animation-range: cover 22% cover 34%;
+    }
+    .wb-story-graphic .wb-pen-step {
+      animation-range: cover calc(10% + var(--i, 0) * 1%) cover
+        calc(13% + var(--i, 0) * 1%);
+    }
+    .wb-story-graphic .wb-pen-late {
+      animation-range: cover 30% cover 40%;
+    }
+    .wb-story-graphic .wb-pen-write {
+      animation: wb-pen-write linear both;
+      animation-timeline: --story-graphic;
+      animation-range: cover 34% cover 42%;
+    }
+    .wb-story-graphic .wb-stamp {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: wb-stamp linear both;
+      animation-timeline: --story-graphic;
+      animation-range: cover calc(10% + var(--i, 0) * 1%) cover
+        calc(13% + var(--i, 0) * 1%);
+    }
+  }
+}
+
+/* The home link carries the name, so every page says whose site it is. */
+.workbench-shell .wb-brand {
+  width: auto;
+  padding: 0 12px 0 10px;
+  gap: 8px;
+}
+.workbench-shell .wb-brand > .wb-brand-name {
+  background: none;
+  color: inherit;
+  transform: none;
+  padding: 0;
+  border-radius: 0;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+.workbench-shell .wb-brand:hover > .wb-brand-name {
+  transform: none;
+}
+/* Between tablet and small desktop the links need the room: icon only. */
+@media (min-width: 1000px) and (max-width: 1099px) {
+  .workbench-shell .wb-brand > .wb-brand-name {
+    display: none;
+  }
+  .workbench-shell .wb-brand {
+    width: 44px;
+    padding: 0;
+  }
+}

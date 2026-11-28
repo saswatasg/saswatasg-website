@@ -6,7 +6,7 @@ import {
   Mail,
   Linkedin,
   Github,
-  FileText,
+  AtSign,
   MessageSquare,
   MapPin,
 } from "lucide-react";
@@ -31,10 +31,10 @@ const links = [
     tone: "sage",
   },
   {
-    icon: FileText,
-    label: "Resume",
-    detail: "The journey, in one document",
-    href: "/assets/resume.pdf?v=2026-10-12",
+    icon: AtSign,
+    label: "Follow on X",
+    detail: "Notes on products and building",
+    href: "https://x.com/saswatasg",
     tone: "clay",
   },
 ];
@@ -43,7 +43,7 @@ export default function Contact() {
     <>
       <PageMeta
         title="Contact | Saswata S. Sengupta"
-        description="Start a conversation about a product challenge, an enterprise AI solution, a collaboration or a professional opportunity."
+        description="Start a conversation about a product challenge, an enterprise AI solution, an idea to build or a collaboration."
       />
       <div className="wb-page wb-contact-new">
         <nav className="wb-breadcrumb" aria-label="Breadcrumb">
@@ -59,8 +59,8 @@ export default function Contact() {
               with <em>“what if?”</em>
             </h1>
             <p>
-              A product problem, an idea to build, or a next opportunity. Bring
-              the context. We’ll find the conversation.
+              A product problem, an idea to build or a decision you’re weighing.
+              Bring the context. We’ll find the conversation.
             </p>
             <span className="wb-location">
               <MapPin size={15} /> Kolkata, India · IST

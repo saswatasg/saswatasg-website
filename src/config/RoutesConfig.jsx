@@ -91,6 +91,7 @@ const retiredRoutes = [
   ["/photography/*", "/about"],
   ["/projects", "/work"],
   ["/case-studies", "/work"],
+  ["/roadmap", "/builds"],
 ];
 
 const RoutesConfig = () => {

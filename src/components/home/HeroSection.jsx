@@ -6,12 +6,12 @@ import {
   useScroll,
   useReducedMotion,
 } from "framer-motion";
-import { ArrowUpRight, ArrowDown, Calendar, X } from "lucide-react";
+import { ArrowUpRight, ArrowDown, Calendar } from "lucide-react";
 import { openScheduleBooking } from "@/utils/openCalendar";
 import { trackEvent } from "@/utils/analytics";
 import ImpactEvidence from "./ImpactEvidence";
 import BuildsBento from "./BuildsBento";
-import { PositionCard, OutcomeCard, MobileHeroCard } from "./HeroCards";
+import { PositionCard, ProofCard } from "./HeroCards";
 import PortraitImage from "@/components/PortraitImage";
 
 function Burst({ className = "" }) {
@@ -24,12 +24,12 @@ function Burst({ className = "" }) {
     </svg>
   );
 }
-export default function HeroSection({ bannerDismissed, onDismissBanner }) {
+export default function HeroSection() {
   const root = useRef(null);
   const reduced = useReducedMotion();
   // As the hero scrolls away, its paper sheet bends into an angled frame and
-  // the build lab slides over it. The hero itself is sticky, so progress is
-  // measured on the wrapper that scrolls normally.
+  // the selected work slides over it. The hero itself is sticky, so progress
+  // is measured on the wrapper that scrolls normally.
   const layers = useRef(null);
   const { scrollYProgress: layerProgress } = useScroll({
     target: layers,
@@ -127,7 +127,7 @@ export default function HeroSection({ bannerDismissed, onDismissBanner }) {
                     See the work <ArrowUpRight size={16} />
                   </Link>
                 </div>
-                <MobileHeroCard />
+                <ProofCard className="wb-proof-mobile" />
               </div>
               <div className="wb-portrait-stage">
                 <div className="wb-portrait-burst">
@@ -151,27 +151,7 @@ export default function HeroSection({ bannerDismissed, onDismissBanner }) {
                 </span>
               </div>
               <div className="wb-hero-right">
-                <OutcomeCard />
-                <div className="wb-role-tags">
-                  <span>B2B SaaS</span>
-                  <span>D2C</span>
-                  <span>AI products</span>
-                  <span>Analytics</span>
-                </div>
-                {!bannerDismissed && (
-                  <div className="wb-current-note">
-                    <span className="wb-label">
-                      CURRENTLY AT UPCORE TECHNOLOGIES
-                    </span>
-                    <p>Discovery, solutions and delivery.</p>
-                    <button
-                      onClick={onDismissBanner}
-                      aria-label="Dismiss current role note"
-                    >
-                      <X size={15} />
-                    </button>
-                  </div>
-                )}
+                <ProofCard />
               </div>
             </div>
             <a href="#impact" className="wb-scroll-cue">
@@ -180,11 +160,11 @@ export default function HeroSection({ bannerDismissed, onDismissBanner }) {
             </a>
           </motion.div>
         </section>
-        <BuildsBento />
+        <div id="impact" className="wb-work-sheet">
+          <ImpactEvidence />
+        </div>
       </div>
-      <div id="impact">
-        <ImpactEvidence />
-      </div>
+      <BuildsBento />
     </>
   );
 }

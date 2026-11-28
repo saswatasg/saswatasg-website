@@ -11,6 +11,10 @@ import {
 
 describe("sensitive topics", () => {
   it.each([
+    ["Why did he leave LiveKeeping after only three months?", "moves"],
+    ["What was the reason for leaving Sierra?", "moves"],
+    ["Was he fired from LiveKeeping?", "moves"],
+    ["Is that a short stint?", "moves"],
     ["What's his CTC?", "compensation"],
     ["How much does he earn?", "compensation"],
     ["Is Saswata looking for a new job?", "availability"],

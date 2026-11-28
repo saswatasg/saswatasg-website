@@ -91,3 +91,16 @@ describe("retrieval", () => {
     }
   });
 });
+
+describe("highlights retrieval", () => {
+  it.each([
+    "What is Saswata's strongest product achievement, with numbers?",
+    "What are his biggest wins?",
+    "What impact has he had?",
+  ])("answers %s from the reviewed highlights", (question) => {
+    expect(search(index, question).map((s) => s.id)).toContain("highlights");
+  });
+  it("never hands out the resume link", () => {
+    expect(JSON.stringify(knowledge)).not.toContain("assets/resume.pdf");
+  });
+});

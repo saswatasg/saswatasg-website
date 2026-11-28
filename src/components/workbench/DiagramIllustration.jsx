@@ -67,6 +67,28 @@ export default function DiagramIllustration({ variant = "pipeline" }) {
         {text(210, 172, "NATIVE USE / EXTERNAL USE", 10)}
       </>
     );
+  } else if (variant === "delivery") {
+    // Upcore: each client moves from problem to delivered solution.
+    art = (
+      <>
+        {["CLIENT\nPROBLEM", "DISCOVERY", "SOLUTION", "DELIVERY"].map((label, i) => (
+          <g key={label}>
+            {box(18 + i * 100, 52, 84, 56, [paper, sage, blue, gold][i])}
+            {label.split("\n").map((part, j, parts) => (
+              <g key={part}>
+                {text(60 + i * 100, 84 + (j - (parts.length - 1) / 2) * 13, part, 10)}
+              </g>
+            ))}
+            {i < 3 && line(`M${103 + i * 100} 80h14M${111 + i * 100} 74l6 6-6 6`)}
+          </g>
+        ))}
+        {box(300, 16, 104, 28, ink)}
+        <text x="352" y="35" fill={paper} fontSize="12" fontWeight="800" textAnchor="middle">
+          23+ CLIENTS
+        </text>
+        {text(210, 150, "ONBOARDING → DISCOVERY → SOLUTION → RELEASE", 10)}
+      </>
+    );
   } else if (variant === "planning" || variant === "funnel") {
     art = (
       <>

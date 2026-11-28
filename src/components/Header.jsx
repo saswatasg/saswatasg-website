@@ -109,7 +109,8 @@ export default function Header() {
           aria-label="Saswata S. Sengupta, home"
           aria-current={location.pathname === "/" ? "page" : undefined}
         >
-          <Home size={20} />
+          <Home size={20} aria-hidden="true" />
+          <span className="wb-brand-name">Saswata S. Sengupta</span>
         </Link>
         <nav className="wb-desktop-nav" aria-label="Primary">
           {navigation(false)}

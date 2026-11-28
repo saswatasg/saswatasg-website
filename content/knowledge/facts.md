@@ -8,6 +8,12 @@ sets its id (unique), the page the guide links to, and extra search keywords.
 Write figures exactly as published; mark modelled figures as modelled.
 -->
 
+## Highlights: strongest results
+
+<!-- id: highlights | url: /work | keywords: highlights, strongest, best, biggest, top, standout, proudest, achievement, achievements, accomplishment, accomplishments, impact, results, outcomes, numbers, metrics, wins, best work, track record -->
+
+Saswata's strongest published results: at Sierra Living Concepts he reduced checkout abandonment from 73.1% to 53.9% (a 26% reduction) across 480K sessions, and his lead form rebuild raised submissions 124% in 28 days. At LiveKeeping he quantified a 17:1 E-Way Bill adoption gap and brought it to executive reporting. At Upcore Technologies he owns onboarding, solution design and delivery for 23+ clients. His own products: DhanPlan has 400+ monthly users with zero marketing spend, and Meldstead has 180+ beta users.
+
 ## Upcore Technologies: discovery practice
 
 <!-- id: upcore-discovery-practice | url: /case-studies/upcore-discovery | keywords: research, survey, interviews, opportunities, verticals, prioritisation, evidence -->
@@ -84,7 +90,7 @@ At LiveKeeping, Saswata lifted a dormant Pro+ feature's (Send Greetings) engagem
 
 <!-- id: sierra-role | url: /experience | keywords: Sierra, growth product manager, D2C, furniture, US, Canada, Jodhpur, team, people management, managed, UI/UX designer, revenue -->
 
-Saswata was Growth Product Manager at Sierra Living Concepts in Jodhpur from May 2024 to Dec 2025: a D2C furniture business serving the US and Canada with 2M+ annual visits. He worked in a team of 7, managing a UI/UX designer, and shipped 70+ product changes with design, engineering and sales. Experimentation, pricing, CRM and SEO initiatives delivered a modelled ~$594K a month in added revenue (modelled, not booked revenue). This is the overall figure; the separate modelled figures for individual initiatives (checkout recovery, pricing calculators, lifecycle journeys, SKU pricing tools) are estimates on their own and must not be added together.
+Saswata was Product Manager (Growth) at Sierra Living Concepts in Jodhpur from May 2024 to Dec 2025: a D2C furniture business serving the US and Canada with 2M+ annual visits. He worked in a team of 7, managing a UI/UX designer, and shipped 70+ product changes with design, engineering and sales. Experimentation, pricing, CRM and SEO initiatives delivered a modelled ~$594K a month in added revenue (modelled, not booked revenue). This is the overall figure; the separate modelled figures for individual initiatives (checkout recovery, pricing calculators, lifecycle journeys, SKU pricing tools) are estimates on their own and must not be added together.
 
 ## Sierra Living Concepts: cart and checkout
 
@@ -204,7 +210,7 @@ Marketing and Sales Intern, Mozo Hunt Pvt Ltd (May 2023 to Jul 2023): boosted en
 
 <!-- id: contact | url: /contact | keywords: contact, email, phone, WhatsApp, LinkedIn, GitHub, book a call, meeting, reach, resume, CV, hire -->
 
-Saswata can be reached by email at saswatasg@gmail.com, by phone or WhatsApp at +91-98363-12162, on LinkedIn at linkedin.com/in/saswatasg and on GitHub at github.com/saswatasg. Visitors can book a 30-minute call with the "Let's talk" button on the site, or use the Contact page. His resume is at saswatasg.com/assets/resume.pdf.
+Saswata can be reached by email at saswatasg@gmail.com, by phone or WhatsApp at +91-98363-12162, on LinkedIn at linkedin.com/in/saswatasg and on GitHub at github.com/saswatasg. Visitors can book a 30-minute call with the "Let's talk" button on the site, or use the Contact page. His resume is shared on request: visitors can ask him by email or with the "Let's talk" button.
 
 ## Outside work
 

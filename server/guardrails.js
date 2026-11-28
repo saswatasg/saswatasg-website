@@ -21,6 +21,12 @@ export const SENSITIVE_TOPICS = [
     reply: `Saswata doesn’t publish his job-search status, notice period or availability. ${ASK_DIRECTLY}`,
   },
   {
+    id: "moves",
+    pattern:
+      /\b(why (did|does|would) (he|saswata) (leave|quit|resign|exit|move|switch|change)\w*|(reason|reasons) (for|behind) (leaving|quitting|resigning|the (move|switch|exit))|why (he|saswata) (left|quit|resigned|moved|switched)|(left|leave|quit) (after|within) (only )?(a few|\w+) (weeks?|months?)|(short|brief) (stint|tenure|stay)|only (\w+ )?months? at|job[ -]?hopp\w*|(was he|did he get) (fired|let go|laid off)|(fired|laid off|terminated) from)\b/i,
+    reply: `Saswata doesn’t publish the reasons behind his career moves. His roles and dates are on the Experience page. ${ASK_DIRECTLY}`,
+  },
+  {
     id: "location",
     pattern:
       /\b(relocat\w*|willing to (move|shift)|open to (remote|hybrid|on-?site)|prefers? (remote|hybrid|on-?site|office|working from)|(remote|hybrid|location|work) preferences?|work from home|home address|residential address|(his|your) address|where (exactly )?(does|do) (he|saswata) live|which (area|locality|neighbou?rhood))\b/i,

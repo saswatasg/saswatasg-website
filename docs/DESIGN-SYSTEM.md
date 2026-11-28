@@ -46,9 +46,10 @@ adapted through scoped compatibility rules in the system stylesheet.
 
 - Hero cards, project stories, product cards, testimonials, blog cards, page
   graphics, career surfaces and About panels share the square outline/shadow.
-- Both hero card carousels use identical geometry; each keeps its existing
-  fixed dimensions across content variants. The portrait retains its original
-  layered print framing, rotation and stronger hard shadow.
+- The hero has two static cards: the positioning card (left) and the proof
+  card (right; on phones, below the buttons) with three results that each link
+  to their case study. The portrait retains its original layered print
+  framing, rotation and stronger hard shadow.
 - Controls use compact rectangular geometry, a minimum 44px touch height and
   a hard shadow. Hover lifts slightly; pressing settles into the shadow.
 - Nested data cells use a small corner radius and an outline without another
@@ -65,13 +66,14 @@ The outer floating navigation is rectangular in resting, scrolled and expanded
 mobile states. Its internal
 links, booking button and menu control use 4px corners.
 Carousel dots and circular marks in illustrations remain circular.
-The header uses only a home icon; the footer displays the full name as plain
-text. Builds is a primary navigation destination. A slim “From my build lab”
-strip above Selected Work opens featured products directly and links to Builds.
+The header's home link carries the full name (icon only between 1000 and
+1099px, where the links need the room). Builds is a primary navigation
+destination. The build-lab bento follows Selected Work on the home page.
+The site never links the résumé: it is shared on request, and its file is
+kept out of search results.
 
 ## Motion and responsive behavior
 
-Keep the existing stepped hero transitions, manual controls and pause state.
 Use consistent lift/press feedback on interactive surfaces; never change a
 card's dimensions during a content swap. Preserve scroll reveals, keyboard
 focus and reduced-motion handling. On phones, reduce shadow offsets and stack
@@ -96,7 +98,7 @@ Contact uses a conversation illustration, booking invitation and icon-led profil
 All scheduling entry points open the shared Radix in-page dialog with Google's public appointment iframe. The credentialless attribute isolates the frame from existing Google account cookies; the regular iframe failed in Chrome, while the isolated guest iframe rendered available slots. No separate window opens. Escape dismissal, focus trapping/restoration and an email alternative remain. Browsers without credentialless support use their normal iframe behavior and need separate validation. Opening the calendar never emits a booking-completion event.
 
 ### Homepage Build Lab showcase
-Independent products have one compact showcase immediately before Selected Work. DhanPlan and Meldstead use illustrative miniature interfaces, explicit live/pre-launch states, concise descriptions and direct external product links. Explore Builds opens the full collection. The duplicate Products & Prototypes section is removed. Desktop uses two adjoining panels inside one framed shelf; mobile stacks panels with no nested elevation. Hover straightens the illustrative frames; reduced motion disables animation. Closing writing links include the existing editorial artwork.
+Independent products have one compact showcase immediately after Selected Work. DhanPlan and Meldstead use illustrative miniature interfaces, explicit live/pre-launch states, concise descriptions and direct external product links. Explore Builds opens the full collection. The duplicate Products & Prototypes section is removed. Desktop uses two adjoining panels inside one framed shelf; mobile stacks panels with no nested elevation. Hover straightens the illustrative frames; reduced motion disables animation. Closing writing links include the existing editorial artwork.
 
 ## Final audit polish — 8 October 2026
 
@@ -122,11 +124,15 @@ LiveKeeping's reporting workflow was deployed and used daily. The lead-form resu
 - Accents: coral is the red pen (actions and emphasis); amber is the
   highlighter (the current page, selection, metric stickers). No third accent.
 - Signature: the hard ink shadow under paper cards. Moments: the portrait
-  sheet in the hero, the build-lab recordings and the case-study charts.
+  sheet in the hero, the pen-drawn evidence on the selected stories and the
+  build-lab recordings.
 
 ## Motion
 
-- One signature moment: the hero sheet bends as the build lab slides over it.
+- One signature moment: the hero sheet bends as Selected Work slides over it.
+  Each selected story then draws its own evidence in pen as it scrolls into
+  view (a tally of 23 clients, 17 stamped blocks against 1, a red-pen 73% →
+  54% correction), in pure CSS so nothing is hidden before JavaScript.
   Section titles rise in word by word once. The navigation hides while reading
   down and returns on scroll up.
 - No tilt, cursor glows, parallax, hover zoom or decorative loops. Carousels
@@ -154,6 +160,9 @@ LiveKeeping's reporting workflow was deployed and used daily. The lead-form resu
 - So every page must read and look right before JavaScript runs: no content
   that only appears after hydration above the fold, and no links that need
   JavaScript to work.
+- Every page has its own 1200×630 share image, generated at build time by
+  `tools/generate-og-images.mjs` (pages, case studies, posts) in the site's
+  paper-and-ink style; the build fails if a page's image is missing.
 - Overlays (booking, WhatsApp, case-study popup, AI guide) load on demand.
   Analytics loads after the first interaction.
 - HTML must nest validly (no `<p>` inside `<p>`), or the page fails to

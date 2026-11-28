@@ -92,6 +92,16 @@ const SYNONYMS = {
   hire: ["contact"],
   cv: ["resume", "contact"],
   resume: ["contact"],
+  strongest: ["highlights"],
+  best: ["highlights"],
+  biggest: ["highlights"],
+  proudest: ["highlights"],
+  achievement: ["highlights"],
+  achievements: ["highlights"],
+  accomplishment: ["highlights"],
+  impact: ["highlights"],
+  results: ["highlights"],
+  wins: ["highlights"],
 };
 
 // Reviewed fact sections are curated summaries; prefer them on near ties.

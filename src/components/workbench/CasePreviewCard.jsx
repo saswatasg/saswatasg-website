@@ -20,7 +20,7 @@ export default function CasePreviewCard({ study, index = 0 }) {
           variant={
             {
               "upcore-inventory-leveling": "bom",
-              "upcore-discovery": "matrix",
+              "upcore-discovery": "delivery",
               "upcore-lead-scoring": "matrix",
               "livekeeping-compliance-gap": "gap",
               "cart-checkout": "funnel",

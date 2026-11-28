@@ -17,6 +17,8 @@ const ContactForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [emailError, setEmailError] = useState("");
   const [deliveryStatus, setDeliveryStatus] = useState("");
+  // Field errors appear once someone tries to send, then update as they type.
+  const [showErrors, setShowErrors] = useState(false);
   const MAX_MESSAGE_LENGTH = 1000;
 
   const validateEmail = (value) => {
@@ -43,16 +45,32 @@ const ContactForm = () => {
     if (e.target.value.length <= MAX_MESSAGE_LENGTH) setMessage(e.target.value);
   };
 
-  const isFormValid =
-    name.trim() !== "" &&
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) &&
-    !emailError &&
-    message.trim().length >= 10;
+  const nameProblem = name.trim() ? "" : "Add your name so I know who’s writing.";
+  const emailProblem =
+    emailError ||
+    (!email.trim()
+      ? "Add an email so I can reply."
+      : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
+        ? ""
+        : "That email won’t deliver. Check the domain, for example ana@company.com");
+  const messageProblem =
+    message.trim().length >= 10
+      ? ""
+      : "Add a little context: at least 10 characters.";
+  const isFormValid = !nameProblem && !emailProblem && !messageProblem;
+  const fieldError = (problem) => (showErrors ? problem : "");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (isSubmitting) return;
     if (!isFormValid) {
+      setShowErrors(true);
+      const first = nameProblem
+        ? "contact-name"
+        : emailProblem
+          ? "contact-email"
+          : "contact-message";
+      document.getElementById(first)?.focus();
       trackEvent("contact_form", "validation_failed");
       if (!name.trim()) trackEvent("contact_form", "field_error", "name");
       if (!email.trim() || emailError)
@@ -129,6 +147,7 @@ const ContactForm = () => {
       setPhone("");
       setMessage("");
       setEmailError("");
+      setShowErrors(false);
     }
   };
 
@@ -166,8 +185,18 @@ const ContactForm = () => {
                 onChange={(e) => setName(e.target.value)}
                 required
                 aria-required="true"
-                className="mt-1 rounded-lg border-2 border-black"
+                aria-invalid={!!fieldError(nameProblem)}
+                aria-describedby={fieldError(nameProblem) ? "name-error" : undefined}
+                className={cn(
+                  "mt-1 rounded-lg border-2 border-black",
+                  fieldError(nameProblem) && "border-red-500 focus-visible:ring-red-500",
+                )}
               />
+              {fieldError(nameProblem) && (
+                <p id="name-error" className="text-red-700 text-xs font-bold mt-1">
+                  {nameProblem}
+                </p>
+              )}
             </div>
             <div>
               <label
@@ -189,20 +218,23 @@ const ContactForm = () => {
                 onBlur={handleEmailBlur}
                 required
                 aria-required="true"
-                aria-invalid={!!emailError}
-                aria-describedby={emailError ? "email-error" : "email-hint"}
+                aria-invalid={!!(emailError || fieldError(emailProblem))}
+                aria-describedby={
+                  emailError || fieldError(emailProblem) ? "email-error" : "email-hint"
+                }
                 className={cn(
                   "mt-1 rounded-lg border-2 border-black",
-                  emailError && "border-red-500 focus-visible:ring-red-500",
+                  (emailError || fieldError(emailProblem)) &&
+                    "border-red-500 focus-visible:ring-red-500",
                 )}
               />
-              {emailError ? (
+              {emailError || fieldError(emailProblem) ? (
                 <p
                   id="email-error"
                   role="alert"
-                  className="text-red-600 text-xs font-bold mt-1"
+                  className="text-red-700 text-xs font-bold mt-1"
                 >
-                  {emailError}
+                  {emailError || emailProblem}
                 </p>
               ) : (
                 <p
@@ -247,15 +279,28 @@ const ContactForm = () => {
             </label>
             <Textarea
               id="contact-message"
-              aria-describedby="contact-message-hint"
-              placeholder="Tell me about the project, opportunity or question you have in mind."
+              aria-describedby={
+                fieldError(messageProblem)
+                  ? "contact-message-error contact-message-hint"
+                  : "contact-message-hint"
+              }
+              aria-invalid={!!fieldError(messageProblem)}
+              placeholder="Tell me about the project, problem or question you have in mind."
               rows={5}
               value={message}
               onChange={handleMessageChange}
               required
               aria-required="true"
-              className="mt-1 rounded-xl border-2 border-black"
+              className={cn(
+                "mt-1 rounded-xl border-2 border-black",
+                fieldError(messageProblem) && "border-red-500 focus-visible:ring-red-500",
+              )}
             />
+            {fieldError(messageProblem) && (
+              <p id="contact-message-error" className="text-red-700 text-xs font-bold mt-1">
+                {messageProblem}
+              </p>
+            )}
             <p id="contact-message-hint" className="text-xs text-ink/70 mt-1">
               A little context helps: at least 10 characters.
             </p>
@@ -267,7 +312,7 @@ const ContactForm = () => {
           <div className="flex justify-end pt-4">
               <button
                 type="submit"
-                disabled={isSubmitting || !isFormValid}
+                disabled={isSubmitting}
                 className="wb-page-button wb-contact-submit"
               >
                 {isSubmitting ? (

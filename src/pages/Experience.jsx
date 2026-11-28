@@ -242,6 +242,9 @@ const roles = [
       },
     ],
   },
+];
+
+const earlierRoles = [
   {
     title: "Marketing & Sales Intern",
     company: "Mozo Hunt Pvt Ltd",
@@ -285,9 +288,6 @@ const roles = [
       },
     ],
   },
-];
-
-const earlierRoles = [
   {
     title: "Freelance Photographer",
     company: "Self-Employed",
@@ -330,8 +330,8 @@ function Experience() {
           ))}
         </div>
         <div className="wb-section-title">
-          <h2>Earlier creative work.</h2>
-          <span>A foundation in client delivery</span>
+          <h2>Before product management.</h2>
+          <span>Internships and client work that came first</span>
         </div>
         {earlierRoles.map((role, index) => (
           <RoleCard
@@ -341,7 +341,7 @@ function Experience() {
           />
         ))}
         <PageEnd
-          title="A useful next chapter?"
+          title="Working on something similar?"
           description="I’m always interested in a thoughtful conversation about products, teams and problems worth solving."
         />
       </div>

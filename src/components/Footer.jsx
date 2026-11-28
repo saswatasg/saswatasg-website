@@ -73,7 +73,7 @@ function Footer() {
               {[
                 { href: "https://linkedin.com/in/saswatasg", label: "LinkedIn" },
                 { href: "https://github.com/saswatasg", label: "GitHub" },
-                { href: "https://twitter.com/saswatasg", label: "Twitter" },
+                { href: "https://x.com/saswatasg", label: "X" },
                 {
                   href: "https://wa.me/919836312162",
                   label: "WhatsApp",
@@ -114,7 +114,6 @@ function Footer() {
             </h2>
             <ul className="space-y-2">
               {[
-                { href: "/assets/resume.pdf?v=2026-10-12", label: "Resume" },
                 {
                   href: "mailto:saswatasg@gmail.com",
                   label: "saswatasg@gmail.com",
@@ -156,8 +155,8 @@ function Footer() {
               },
               {
                 icon: XIcon,
-                href: "https://twitter.com/saswatasg",
-                label: "X (Twitter)",
+                href: "https://x.com/saswatasg",
+                label: "X",
               },
             ].map((social) => (
               <a

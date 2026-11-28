@@ -99,7 +99,7 @@ async function assetResolver() {
 // Every page is complete HTML with its own CSS and font faces inlined, so the
 // first paint needs only the HTML, the fonts (preloaded) and the hero image.
 // The full stylesheet and the app bundle wait until the page has painted and
-// loaded, or until the visitor first taps, clicks, scrolls or types; React
+// loaded, or until the visitor first taps, clicks, scrolls, types or focuses a field; React
 // then hydrates the markup in place. Fetching them any earlier would compete
 // with the page's own text and images. Returning visitors have the stylesheet
 // cached, so it is applied straight away.
@@ -126,7 +126,7 @@ function deferAppAssets(html) {
   var sheet = ${JSON.stringify(sheet[1])};
   var app = ${JSON.stringify(entry[1])};
   var modules = ${JSON.stringify([...chunks.map((match) => match[1]), entry[1]])};
-  var events = ["pointerdown", "keydown", "touchstart"];
+  var events = ["pointerdown", "keydown", "touchstart", "focusin"];
   var started = false;
   function add(tag, props) {
     var el = document.createElement(tag);
