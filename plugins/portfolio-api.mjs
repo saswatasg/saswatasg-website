@@ -2,7 +2,7 @@ import { loadEnv } from "vite";
 import chat from "../api/chat.js";
 export default function portfolioApi() {
   const env = loadEnv("development", process.cwd(), "");
-  for (const key of ["GROQ_API_KEY", "GROQ_MODEL"])
+  for (const key of ["GROQ_API_KEY", "GROQ_MODEL", "GROQ_FALLBACK_MODEL"])
     if (env[key] && !process.env[key]) process.env[key] = env[key];
   const mount = (server) => {
     server.middlewares.use("/api/chat", async (req, res, next) => {

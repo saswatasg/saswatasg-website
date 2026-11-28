@@ -49,5 +49,5 @@ export default [
 		},
 	},
 	{ files: ['tools/**/*.js', 'tailwind.config.js', 'vite.config.js', 'tests/**/*.js', 'playwright.config.js'], languageOptions: { globals: { ...globals.node, __dirname: 'readonly', Buffer: 'readonly', process: 'readonly' } } },
-	{ files: ['api/**/*.js'], languageOptions: { globals: globals.node } },
+	{ files: ['api/**/*.js', 'server/**/*.js', 'scripts/**/*.js'], languageOptions: { globals: globals.node } },
 ];

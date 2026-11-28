@@ -1,111 +1,123 @@
+// Builds server/portfolio-knowledge.json for the AI guide: the reviewed core
+// profile, the reviewed fact sections and the site's public content, split
+// into small chunks for retrieval. Run by `npm run build`.
 import { promises as fs } from "node:fs";
 import matter from "gray-matter";
 import caseStudies from "../src/data/caseStudies.js";
 import { openSourceProjects, allProjects } from "../src/data/projectsData.js";
-import { careerChapters } from "../src/data/careerChapters.js";
 import { upcoreStudies } from "../src/data/upcoreStudies.js";
 import { credentials } from "../src/data/credentials.js";
+import { academicProjects } from "../src/data/professionalProfile.js";
 import {
-  academicProjects,
-  productEvidence,
-} from "../src/data/professionalProfile.js";
-const entries = [
-  ...careerChapters.map((p) => ({
-    title: p.company,
-    text: `${p.date}. ${p.role}. ${p.context}. ${p.headline} ${p.description}`,
-    url: "/experience",
-    kind: "career",
-  })),
-  ...caseStudies.map((p) => ({
-    title: p.title,
-    text: `${p.company}. ${p.year}. ${p.description} Evidence: ${p.stats.map((s) => `${s.value} ${s.label}`).join("; ")}. Topics: ${p.tags.join(", ")}`,
-    url: `/case-studies/${p.slug}`,
-    kind: "case study",
-  })),
-  ...openSourceProjects.map((p) => ({
-    title: p.name,
-    text: `${p.description} Status: ${p.status}. ${p.implementationNotes || ""} ${p.evidence ? p.evidence.metrics.map(([value, label]) => `${value} ${label}`).join("; ") : ""} Tags: ${p.tags.join(", ")}`,
-    url: `/builds#${p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
-    kind: "build",
-  })),
-  ...allProjects.map((p) => ({
-    title: p.title,
-    text: `${p.companyName}. ${p.description} ${p.result || ""}`,
-    url: p.caseStudyLink || "/work",
-    kind: "product work",
-  })),
-  ...Object.entries(upcoreStudies).map(([key, p]) => ({
-    title: p.title,
-    text: `${p.intro} ${p.result} ${p.sections.map((s) => `${s.title}: ${s.body}`).join(" ")}`,
-    url: `/case-studies/${key === "qualification" ? "upcore-lead-scoring" : key === "inventory" ? "upcore-inventory-leveling" : "upcore-discovery"}`,
-    kind: "case study detail",
-  })),
-  ...credentials.map((p) => ({
-    title: p.title,
-    text: `${p.issuer}. ${p.kind}. Issued ${p.issued}.${p.expires ? ` Valid to ${p.expires}.` : ""}`,
-    url: "/about#credentials",
-    kind: "credential",
-  })),
-  ...academicProjects.map((p) => ({
-    title: p.title,
-    text: `${p.label}. ${p.metric}. ${p.description} ${p.output}`,
-    url: "/about",
-    kind: "academic",
-  })),
-  {
-    title: "Personal product usage definitions",
-    text: `${productEvidence.meldstead.note} ${productEvidence.dhanplan.note}`,
-    url: "/builds",
-    kind: "build",
-  },
-  {
-    title: "Outside work",
-    text: "Kolkata is home. Away from product work, Saswata cooks and still makes photographs. Before product management he worked as a freelance photographer from September 2019 to June 2021, completing more than 58 event and commercial projects and leading a six-person creative team. No photo gallery is published on the site.",
-    url: "/about",
-    kind: "personal",
-  },
-  {
-    title: "Education and learning",
-    text: "MBA, Marketing & Analytics, IIT Jodhpur, 2022–2024. B.Tech, Mechanical Engineering, Jalpaiguri Government Engineering College, 2017–2021. Anthropic Academy coursework; Google Skillshop credentials; Zoho CRM administrator training. MBA CGPA 7.17/10, B.Tech CGPA 7.72/10. Joint Secretary, Encore, SME IIT Jodhpur. Tata Imagination Challenge 2023 semifinalist. Informally mentors 5–6 early-career professionals.",
-    url: "/about",
-    kind: "about",
-  },
-  {
-    title: "Consulting and earlier experience",
-    text: "Independent consulting alongside Sierra Living Concepts, May–Dec 2025: Caffena Coffee, Delhi, acquisition funnel, monthly revenue ₹1.62L to ₹5.78L (+257%) over three months; Diwan Plywood, Jaipur, lead generation, 478–523 qualified leads/month, ₹277–293 CPL. Mozo Hunt Pvt Ltd Marketing & Sales Intern, May–July 2023. Rotaract Club, Delhi, Marketing Intern, December 2022. Freelance photography September 2019–June 2021, 58+ projects and a six-person creative team.",
-    url: "/experience",
-    kind: "career",
-  },
-];
+  chunkText,
+  clean,
+  parseCore,
+  parseFacts,
+  slug,
+} from "./knowledge-parse.mjs";
+
+const siteEntries = [];
+const add = (id, title, url, kind, text, keywords = "") => {
+  const parts = chunkText(clean(text));
+  parts.forEach((part, i) =>
+    siteEntries.push({
+      id: parts.length > 1 ? `${id}-${i + 1}` : id,
+      title,
+      url,
+      kind,
+      keywords,
+      text: part,
+    }),
+  );
+};
+
+for (const p of caseStudies)
+  add(
+    `case-${p.slug}`,
+    `${p.company}: ${p.title}`,
+    `/case-studies/${p.slug}`,
+    "case study",
+    `${p.year}. ${p.description} Evidence: ${p.stats.map((s) => `${s.value} ${s.label}`).join("; ")}.`,
+    p.tags.join(", "),
+  );
+for (const [key, p] of Object.entries(upcoreStudies))
+  add(
+    `upcore-study-${key}`,
+    `Upcore Technologies: ${p.title}`,
+    `/case-studies/${key === "qualification" ? "upcore-lead-scoring" : key === "inventory" ? "upcore-inventory-leveling" : "upcore-discovery"}`,
+    "case study detail",
+    `${p.intro} ${p.result} ${p.sections.map((s) => `${s.title}: ${s.body}`).join(" ")}`,
+  );
+for (const p of openSourceProjects)
+  add(
+    `build-${slug(p.name)}`,
+    `Build: ${p.name}`,
+    `/builds#${slug(p.name)}`,
+    "build",
+    `${p.name}: ${p.description} Status: ${p.status}. ${p.implementationNotes || ""} ${p.evidence ? p.evidence.metrics.map(([value, label]) => `${value} ${label}`).join("; ") : ""}`,
+    p.tags.join(", "),
+  );
+for (const p of allProjects)
+  add(
+    `work-${slug(`${p.companyName} ${p.title}`)}`,
+    `${p.companyName}: ${p.title}`,
+    p.caseStudyLink || "/work",
+    "product work",
+    `${p.description} ${p.result || ""}`,
+    (p.tags || []).join(", "),
+  );
+for (const p of credentials)
+  add(
+    `credential-${slug(p.title)}`,
+    `Credential: ${p.title}`,
+    "/about#credentials",
+    "credential",
+    `${p.title}. ${p.issuer}. ${p.kind}. Issued ${p.issued}.${p.expires ? ` Valid to ${p.expires}.` : ""}`,
+  );
+for (const p of academicProjects)
+  add(
+    `academic-${slug(p.title)}`,
+    `MBA project: ${p.title}`,
+    "/about",
+    "academic",
+    `${p.label}. ${p.metric}. ${p.description} ${p.output}`,
+  );
 for (const name of (await fs.readdir("content/blog")).filter((n) =>
   n.endsWith(".mdx"),
 )) {
   const { data, content } = matter(
     await fs.readFile(`content/blog/${name}`, "utf8"),
   );
-  entries.push({
-    title: data.title,
-    text: `${data.description || ""}\n${content
-      .replace(/^import .*$/gm, "")
-      .replace(/<[^>]+>/g, "")
-      .slice(0, 2200)}`,
-    url: `/blog/${name.replace(/\.mdx$/, "")}`,
-    kind: "article",
-  });
+  const parts = chunkText(clean(`${data.description || ""} ${content}`)).slice(
+    0,
+    4,
+  );
+  parts.forEach((part, i) =>
+    siteEntries.push({
+      id: `article-${name.replace(/\.mdx$/, "")}-${i + 1}`,
+      title: `Article: ${data.title}`,
+      url: `/blog/${name.replace(/\.mdx$/, "")}`,
+      kind: "article",
+      keywords: (data.tags || []).join(", "),
+      text: part,
+    }),
+  );
+}
+
+const core = parseCore(await fs.readFile("content/knowledge/core.md", "utf8"));
+const facts = parseFacts(
+  await fs.readFile("content/knowledge/facts.md", "utf8"),
+);
+const entries = [...facts, ...siteEntries];
+const ids = new Set();
+for (const entry of entries) {
+  if (ids.has(entry.id)) throw new Error(`Duplicate knowledge id: ${entry.id}`);
+  ids.add(entry.id);
 }
 await fs.writeFile(
   "server/portfolio-knowledge.json",
-  JSON.stringify(
-    {
-      updated: "2026-10-12",
-      identity:
-        "Saswata Subhra Sengupta, product manager based in Kolkata, India. Product discovery, solution design, end-to-end delivery, analytics, AI and growth. Contact: saswatasg@gmail.com. LinkedIn: https://linkedin.com/in/saswatasg. GitHub: https://github.com/saswatasg. Resume: /assets/resume.pdf?v=2026-10-12. Full-time since May 2024. Current public role: Product Manager; official designation Product Discovery Manager. Upcore Technologies, from 13 April 2026, hybrid Mohali; reports to the CEO. Derived solutions and managed end-to-end delivery for 23+ clients. Six developers coordinated. DhanPlan is live; Meldstead is pre-launch, in beta testing at meldstead.com/app. Do not present prototypes, mock-data demos or backtests as realised business impact.",
-      entries,
-    },
-    null,
-    2,
-  ) + "\n",
+  JSON.stringify({ updated: "2026-11-27", core, entries }, null, 2) + "\n",
 );
 console.log(
-  `[chat-knowledge] ${entries.length} public portfolio entries generated`,
+  `[chat-knowledge] core profile + ${facts.length} reviewed facts + ${siteEntries.length} site chunks`,
 );
