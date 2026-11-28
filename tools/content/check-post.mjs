@@ -172,7 +172,26 @@ if (longParas.length) errors.push(`${longParas.length} paragraph(s) over 110 wor
 
 // ---------- 8. first publication ----------
 if (isNew) {
-  if (words.length < 1100) errors.push(`${words.length} words (a new article needs 1,100+ of substance)`);
+  if (words.length < 1400) errors.push(`${words.length} words (a new article needs 1,400+ of substance)`);
+
+  // Snippet-ready structure: headings phrased as the questions people search.
+  const questionH2 = h2s.filter((h) => h.endsWith('?') || /^(how|what|why|when|which|who|is|are|do|does|can|should)\b/.test(h));
+  if (questionH2.length < 2) errors.push(`only ${questionH2.length} H2s phrased as questions (need 2+)`);
+
+  // A reusable tool: a table or a numbered method.
+  const hasTable = /^\|.+\|\s*\n\|[\s:|-]+\|/m.test(content);
+  const hasSteps = (content.match(/^\d+\.\s/gm) || []).length >= 3;
+  if (!hasTable && !hasSteps) errors.push('no table and no numbered method (3+ steps): give the reader a tool');
+
+  // Sources from more than one site.
+  const domains = new Set(external.map((u) => new URL(u).host.replace(/^www\./, '')));
+  if (domains.size < 2) errors.push(`external sources come from ${domains.size} site(s) (need 2+ different sites)`);
+
+  // FAQ questions are unique across the blog and do not repeat a heading.
+  const ownQuestions = (fm.faq || []).map((f) => lower(f.q).trim());
+  for (const q of ownQuestions) {
+    if (h2s.includes(q)) errors.push(`FAQ question repeats an H2: "${q}"`);
+  }
   const today = new Date().toLocaleDateString('en-CA');
   const iso = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d).slice(0, 10));
   if (iso(fm.date) !== today) errors.push(`date is ${iso(fm.date)}, expected today (${today})`);
@@ -183,6 +202,9 @@ if (isNew) {
     .map((f) => matter(readFileSync(resolve(BLOG, f), 'utf8')).data);
   const tokens = (s) => new Set(lower(s).split(/[^a-z0-9]+/).filter((t) => t.length > 2));
   for (const o of others) {
+    for (const f of o.faq || []) {
+      if (ownQuestions.includes(lower(f.q).trim())) errors.push(`FAQ question already used by /blog/${o.slug}: "${f.q}"`);
+    }
     const theirs = [o.targetKeyword, ...(o.secondaryKeywords || [])].map(lower);
     if (theirs.includes(kw)) errors.push(`keyword overlap: "${fm.targetKeyword}" is already targeted by /blog/${o.slug}; refresh that post instead`);
     const a = tokens(fm.title);

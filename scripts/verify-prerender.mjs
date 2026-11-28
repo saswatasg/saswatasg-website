@@ -216,6 +216,47 @@ for (const route of ROUTES) {
     }
   }
 
+  // Every article and topic hub carries an FAQ that search and AI answers can
+  // quote. Google requires the FAQPage data to match the visible text, so
+  // every question and answer in the data must appear on the page.
+  if (route.startsWith("/blog/")) {
+    const faqLd = [
+      ...html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi),
+    ]
+      .map((m) => {
+        try {
+          return JSON.parse(m[1]);
+        } catch {
+          return null;
+        }
+      })
+      .find((d) => d && d["@type"] === "FAQPage");
+    const minQuestions = route.startsWith("/blog/topic/") ? 3 : 5;
+    if (!faqLd) {
+      fail(route, "FAQPage JSON-LD missing or unparsable");
+    } else if (!Array.isArray(faqLd.mainEntity) || faqLd.mainEntity.length < minQuestions) {
+      fail(route, `FAQPage has ${faqLd.mainEntity?.length || 0} questions (need ${minQuestions}+)`);
+    } else {
+      const visible = html
+        .replace(/<script[\s\S]*?<\/script>/gi, " ")
+        .replace(/<[^>]+>/g, " ")
+        .replace(/&#x27;|&#39;/g, "'")
+        .replace(/&quot;/g, '"')
+        .replace(/&amp;/g, "&")
+        .replace(/\s+/g, " ");
+      for (const q of faqLd.mainEntity) {
+        const answer = q.acceptedAnswer?.text || "";
+        if (q["@type"] !== "Question" || !q.name || !answer) {
+          fail(route, "FAQPage entry missing a question or an answer");
+          continue;
+        }
+        if (!visible.includes(q.name)) fail(route, `FAQ question not visible on the page: "${q.name}"`);
+        if (!visible.includes(answer)) fail(route, `FAQ answer not visible on the page for "${q.name}"`);
+      }
+      if (!/<h2[^>]*id="faq"/.test(html)) fail(route, 'FAQ section has no <h2 id="faq">');
+    }
+  }
+
   if (route === "/blog" && !html.includes('"ItemList"')) {
     fail(route, "blog index missing ItemList JSON-LD");
   }

@@ -86,7 +86,7 @@ const BlogLayout = ({ post, children }) => {
           })}
         </script>
       </Helmet>
-      <FAQJsonLd items={post.faq} url={postUrl} />
+      <FAQJsonLd items={post.faq} url={postUrl} name={post.title} />
 
       <div className="wb-article max-w-3xl mx-auto px-4 md:px-6 py-12 md:py-16">
         <nav aria-label="Breadcrumb" className="text-xs font-bold text-ink/60 mb-6 flex items-center gap-2 min-w-0">

@@ -47,7 +47,7 @@ One page owns each keyword. Before writing, check `targetKeyword` and `secondary
 - **Winnability (0-20)**: 16-20 when the results page is forums, thin listicles or outdated posts; 10-15 when mixed; under 8 when big brands, tool vendors or government own it. Navigational brand queries ("jira product discovery") score 0.
 - **Timeliness (0-15)**: 12-15 when it ties to a launch, update or debate in the last 14 days; 8 for evergreen; 3 when interest is falling.
 
-Draft at 65 or above (engine.json `minScoreToDraft`). Reject below 45 or whenever fit is under 10.
+Draft at 68 or above (engine.json `minScoreToDraft`). Up to 5 articles a week, Monday to Friday, never at the expense of the quality bar in writing-guide.md. Reject below 45 or whenever fit is under 10.
 
 ## Never write
 

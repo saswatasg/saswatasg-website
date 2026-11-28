@@ -34,6 +34,10 @@
       {
         "id": "a-checklist-before-you-publish",
         "text": "A checklist before you publish"
+      },
+      {
+        "id": "faq",
+        "text": "Frequently asked questions"
       }
     ]
   },
@@ -72,6 +76,10 @@
       {
         "id": "where-the-role-is-still-unsettled",
         "text": "Where the role is still unsettled"
+      },
+      {
+        "id": "faq",
+        "text": "Frequently asked questions"
       }
     ]
   },
@@ -94,6 +102,10 @@
       {
         "id": "measure-the-right-kind-of-result",
         "text": "Measure the right kind of result"
+      },
+      {
+        "id": "faq",
+        "text": "Frequently asked questions"
       }
     ]
   },
@@ -120,6 +132,10 @@
       {
         "id": "the-evidence-that-would-close-the-loop",
         "text": "The evidence that would close the loop"
+      },
+      {
+        "id": "faq",
+        "text": "Frequently asked questions"
       }
     ]
   },
@@ -150,6 +166,10 @@
       {
         "id": "the-cart-measure-is-a-separate-result",
         "text": "The cart measure is a separate result"
+      },
+      {
+        "id": "faq",
+        "text": "Frequently asked questions"
       }
     ]
   },
@@ -180,6 +200,10 @@
       {
         "id": "built-solo-used-beyond-the-prototype",
         "text": "Built solo, used beyond the prototype"
+      },
+      {
+        "id": "faq",
+        "text": "Frequently asked questions"
       }
     ]
   },
@@ -206,6 +230,10 @@
       {
         "id": "the-next-useful-evidence",
         "text": "The next useful evidence"
+      },
+      {
+        "id": "faq",
+        "text": "Frequently asked questions"
       }
     ]
   },
@@ -232,6 +260,10 @@
       {
         "id": "what-is-and-is-not-measured",
         "text": "What is and is not measured"
+      },
+      {
+        "id": "faq",
+        "text": "Frequently asked questions"
       }
     ]
   },
@@ -258,6 +290,10 @@
       {
         "id": "leave-the-team-with-an-actionable-record",
         "text": "Leave the team with an actionable record"
+      },
+      {
+        "id": "faq",
+        "text": "Frequently asked questions"
       }
     ]
   },
@@ -284,6 +320,10 @@
       {
         "id": "what-i-would-measure-next",
         "text": "What I would measure next"
+      },
+      {
+        "id": "faq",
+        "text": "Frequently asked questions"
       }
     ]
   },
@@ -310,6 +350,10 @@
       {
         "id": "what-the-public-case-establishes",
         "text": "What the public case establishes"
+      },
+      {
+        "id": "faq",
+        "text": "Frequently asked questions"
       }
     ]
   },
@@ -336,6 +380,10 @@
       {
         "id": "the-next-useful-evidence",
         "text": "The next useful evidence"
+      },
+      {
+        "id": "faq",
+        "text": "Frequently asked questions"
       }
     ]
   },
@@ -362,6 +410,10 @@
       {
         "id": "the-useful-takeaway",
         "text": "The useful takeaway"
+      },
+      {
+        "id": "faq",
+        "text": "Frequently asked questions"
       }
     ]
   },
@@ -388,6 +440,10 @@
       {
         "id": "what-i-would-require-before-expanding-it",
         "text": "What I would require before expanding it"
+      },
+      {
+        "id": "faq",
+        "text": "Frequently asked questions"
       }
     ]
   },
@@ -414,6 +470,10 @@
       {
         "id": "what-would-make-the-evidence-stronger",
         "text": "What would make the evidence stronger"
+      },
+      {
+        "id": "faq",
+        "text": "Frequently asked questions"
       }
     ]
   },
@@ -436,6 +496,10 @@
       {
         "id": "what-i-would-make-inspectable-next",
         "text": "What I would make inspectable next"
+      },
+      {
+        "id": "faq",
+        "text": "Frequently asked questions"
       }
     ]
   },
@@ -462,6 +526,10 @@
       {
         "id": "use-the-loop-without-promising-the-outcome",
         "text": "Use the loop without promising the outcome"
+      },
+      {
+        "id": "faq",
+        "text": "Frequently asked questions"
       }
     ]
   }

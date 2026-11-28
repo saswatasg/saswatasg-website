@@ -34,6 +34,10 @@
       {
         "q": "How long should a PM case study be?",
         "a": "Long enough to show the decision, usually a few hundred words and one diagram. Put the result first so a skimmer gets it in seconds."
+      },
+      {
+        "q": "What makes a good product manager portfolio website?",
+        "a": "One page per case study with its own URL, fast pages that load as finished HTML, a short answer at the top of each page, and results that link to their evidence. The site itself shows how its owner thinks about a product."
       }
     ]
   },
@@ -73,6 +77,10 @@
       {
         "q": "How do you become an AI product manager?",
         "a": "Ship one small AI feature end to end, measure it with a written test set, and publish what you learned, including what failed."
+      },
+      {
+        "q": "What skills does an AI product manager need?",
+        "a": "Autonomy design, evaluation, failure design, product measurement and prototyping. Prompt writing helps, but deciding what the AI may do alone and writing test cases before launch matter more to whether the product works."
       }
     ]
   },
@@ -104,6 +112,14 @@
       {
         "q": "What does end-to-end delivery ownership mean here?",
         "a": "I derived solutions and managed their delivery for 23+ clients. Individual engagements vary in scope and stage."
+      },
+      {
+        "q": "What are the steps in a product discovery process?",
+        "a": "Frame the problem, talk to the people who have it, test the pattern at scale, rank opportunities by importance, expected value and feasibility, then hand a ranked brief to delivery. At Upcore this meant 20+ structured conversations and a 500+ respondent survey."
+      },
+      {
+        "q": "Which questions work best in discovery interviews?",
+        "a": "Questions about past behaviour: what the person did the last time the problem happened, what it cost them and what they tried. Past behaviour is better evidence than asking people what they would want."
       }
     ]
   },
@@ -135,6 +151,14 @@
       {
         "q": "Does lead routing lower days-to-close?",
         "a": "The design targeted 5.2 to 3.5 days to close; the public case does not supply a measured post-rollout result."
+      },
+      {
+        "q": "What is lead routing?",
+        "a": "Lead routing is the set of rules that decides which person or system handles each new lead, and how fast. Good rules weigh the lead’s source and intent, the team’s capacity and when a lead should be escalated."
+      },
+      {
+        "q": "How fast should sales respond to a new lead?",
+        "a": "As fast as the team can respond well. Research published in Harvard Business Review found that companies contacting online leads within an hour were far more likely to qualify them than companies that waited longer."
       }
     ]
   },
@@ -157,7 +181,7 @@
     "faq": [
       {
         "q": "What does 73.1% to 53.9% mean?",
-        "a": "It is a reported 19.2 percentage-point change in abandonment, approximately 26% relative reduction."
+        "a": "Checkout abandonment fell from 73.1% to 53.9%: a 19.2 percentage-point change, or approximately a 26% relative reduction."
       },
       {
         "q": "Are cart and checkout abandonment interchangeable?",
@@ -166,6 +190,14 @@
       {
         "q": "Does a before-and-after improvement prove causality?",
         "a": "Not by itself. Traffic mix, seasonality and other changes must be considered alongside the intervention."
+      },
+      {
+        "q": "How do you reduce checkout abandonment?",
+        "a": "Find the exact step where people leave, watch session recordings to learn why, then fix that friction first: unclear costs, strict validation or failed payments. At Sierra Living Concepts this approach moved checkout abandonment from 73.1% to 53.9%."
+      },
+      {
+        "q": "Is a high checkout abandonment rate normal?",
+        "a": "Yes. Baymard Institute's research finds that most online carts are abandoned, so a high rate alone is not alarming. Compare the rate with the store's own history and fix the steps that lose the most people."
       }
     ]
   },
@@ -194,6 +226,14 @@
       {
         "q": "Where are the current rules and limits documented?",
         "a": "DhanPlan publishes its versioned methodology, rules review date and known limitations on the product website."
+      },
+      {
+        "q": "How does a retirement calculator for India work?",
+        "a": "A retirement calculator projects savings, returns and withdrawals over time to estimate whether money lasts through retirement. DhanPlan connects SIP, EPF, PPF and NPS contributions with assets and withdrawals in one monthly ledger."
+      },
+      {
+        "q": "Is DhanPlan free to use?",
+        "a": "Yes. DhanPlan is a free, India-first retirement planner built solo by Saswata S. Sengupta. It has 400+ monthly users with zero marketing spend, and its methodology is published on dhanplan.in."
       }
     ]
   },
@@ -221,7 +261,15 @@
       },
       {
         "q": "Are calendar and email integrations delivered?",
-        "a": "Those integrations are described as planned in the repository, not completed capabilities."
+        "a": "Topshe’s calendar and email integrations are described as planned in the repository, not as completed capabilities."
+      },
+      {
+        "q": "Can a language model run in the browser?",
+        "a": "Yes. Smaller language models can run inference inside the browser, which keeps prompts on the device. Topshe is a personal assistant experiment built that way, with the limits of its speech features and integrations stated separately."
+      },
+      {
+        "q": "What are the limits of running AI locally in a browser?",
+        "a": "Model size, device memory and browser support all set limits. Topshe runs language-model inference in the browser, but that does not make every speech feature offline or every browser supported."
       }
     ]
   },
@@ -250,6 +298,14 @@
       {
         "q": "How is this project presented?",
         "a": "As an archived automation experiment with workflow-engineering value and platform constraints."
+      },
+      {
+        "q": "What does an outreach automation workflow need?",
+        "a": "Campaign tasks, a state for each prospect and follow-up rules that read that state. TGB Hunt, a self-hosted Django and Playwright experiment, is built around those three parts, with its sending behaviour stated plainly."
+      },
+      {
+        "q": "Should outreach automation send messages without review?",
+        "a": "Only within clear limits, and the behaviour should be described honestly. TGB Hunt’s implementation can send automatically, so it is described that way rather than as a system where a person approves every message."
       }
     ]
   },
@@ -280,6 +336,14 @@
       {
         "q": "What should the analysis deliver?",
         "a": "A bounded recommendation with an owner, success measure, alternative explanations and unresolved questions."
+      },
+      {
+        "q": "How do you do a product analytics deep dive?",
+        "a": "Define the decision the analysis must inform, check that the tracking is correct, follow the journey in funnels and session recordings, compare competing explanations, and end with the next test to run."
+      },
+      {
+        "q": "Which tools help with a product analytics deep dive?",
+        "a": "A funnel tool such as GA4, session replay such as Microsoft Clarity and a warehouse such as BigQuery cover most questions. The tools matter less than checking the instrumentation before trusting any number."
       }
     ]
   },
@@ -310,6 +374,14 @@
       {
         "q": "How was feature engagement measured?",
         "a": "The record reports +168% feature engagement. Its event definition, cohort and measurement window are not reproduced publicly."
+      },
+      {
+        "q": "How do you increase engagement with an AI feature?",
+        "a": "Trigger it at the moment the user needs it, keep the output relevant to their context, and measure use of the feature itself. Send Greetings at LiveKeeping combined behaviour-triggered notifications, image AI and a festival calendar, and engagement rose 168% in 6 weeks."
+      },
+      {
+        "q": "Does higher AI feature engagement mean higher retention?",
+        "a": "Not by itself. Feature engagement shows that people used the feature more often. Retention and revenue need their own measurement over a longer window, and the Send Greetings result reports engagement only."
       }
     ]
   },
@@ -340,6 +412,14 @@
       {
         "q": "What changed after the 17:1 diagnosis?",
         "a": "The executive narrative showed ecosystem gravity and a roadmap that could be redirected. One study found gaps of 17:1 and 19:1."
+      },
+      {
+        "q": "How do you measure a feature adoption gap?",
+        "a": "Compare how many eligible users complete the job in the native feature with how many complete it elsewhere. At LiveKeeping, joining activation data, event logs and Tally API volumes showed a 17:1 E-Way Bill gap and a 19:1 E-Invoice gap."
+      },
+      {
+        "q": "Why do users ignore a feature they already pay for?",
+        "a": "Usually because another tool fits their workflow better. At LiveKeeping the native E-Way Bill flow had 4 more steps than Tally and no auto-population, so users kept doing the job where it already lived."
       }
     ]
   },
@@ -370,6 +450,14 @@
       {
         "q": "What makes a consolidated report trustworthy?",
         "a": "Stable row definitions, source freshness, reconciliation and visible partial failures."
+      },
+      {
+        "q": "How do you automate a daily business report?",
+        "a": "Map every metric to one source of truth, pull the sources into one sheet on a schedule and add checks for missing data. At LiveKeeping, a Google Apps Script report combined Kibana, MongoDB and GA4 and saved 16+ hours a week of manual pulls."
+      },
+      {
+        "q": "Can a team automate reporting without a data team?",
+        "a": "Often, yes. Google Apps Script, scheduled queries and existing analytics exports cover a lot. The LiveKeeping report used Apps Script to join Kibana, MongoDB and GA4 data into one daily view the team relied on."
       }
     ]
   },
@@ -400,6 +488,14 @@
       {
         "q": "What should be measured beyond opens?",
         "a": "Eligible users, suppression, successful actions and disengagement over a defined cohort and period."
+      },
+      {
+        "q": "What is a push notification strategy?",
+        "a": "A push notification strategy is the set of rules for which message goes to whom, when and how often, so messages do not compete for the same attention. At LiveKeeping it covered 27+ triggers, P0 to P3 priority tiers and a three-slot daily cap."
+      },
+      {
+        "q": "How many push notifications a day is too many?",
+        "a": "The right number depends on the product, so set a cap and test it. The LiveKeeping design used a three-slot daily cap with priority tiers, so a renewal reminder could outrank a lower-value message instead of adding to the noise."
       }
     ]
   },
@@ -428,6 +524,14 @@
       {
         "q": "Is this a validated investment tool?",
         "a": "No. It is a research experiment; the backtest and data limitations are central to the story."
+      },
+      {
+        "q": "How do you evaluate a prediction model honestly?",
+        "a": "Compare it with simple baselines on data it has not seen, report the result even when the model loses, and describe the project by what the evaluation shows. FilmRisk.AI did not show a useful predictive advantage, so it is presented as an experiment."
+      },
+      {
+        "q": "Can public data predict a film’s commercial risk?",
+        "a": "FilmRisk.AI tested that idea with public film data and did not find a useful predictive advantage. It is presented as an evaluation experiment, not as an investment or greenlight tool."
       }
     ]
   },
@@ -458,6 +562,14 @@
       {
         "q": "Does a qualified-lead improvement establish revenue growth?",
         "a": "No. Revenue needs its own measurement and attribution. A lead metric should not be relabelled as a revenue outcome."
+      },
+      {
+        "q": "How do you optimise an ecommerce category page?",
+        "a": "Start from behaviour data rather than a redesign brief: find where visitors hesitate, then add the trust and choice cues they need. At Sierra Living Concepts, 1.1M BigQuery events and 376 in-session intercepts shaped trust-led category journeys."
+      },
+      {
+        "q": "Which metrics show that a category page is working?",
+        "a": "Qualified leads, bounce rate and add-to-cart rate, read together. The Sierra Living Concepts category work reported qualified leads up 34%, bounce down 16% and add-to-cart up 27%. One metric alone can hide a trade-off."
       }
     ]
   },
@@ -488,6 +600,14 @@
       {
         "q": "How would you assess lead quality?",
         "a": "Define a qualified enquiry and compare that measure alongside submission volume over an explicit period."
+      },
+      {
+        "q": "How do you increase lead form conversions?",
+        "a": "Find the field where people give up, fix the validation and guidance there, and ask only what the sales team uses. At Sierra Living Concepts, category-specific form modules raised submissions 124% in 28 days and cut mobile completion time by 41%."
+      },
+      {
+        "q": "What makes people abandon a lead form?",
+        "a": "Strict input rules, unclear errors and irrelevant fields are common causes. At Sierra Living Concepts, a restrictive phone-number format check contributed to abandonment, and rage clicks fell 68% after the redesign."
       }
     ]
   },
@@ -518,6 +638,14 @@
       {
         "q": "What should happen after a null result?",
         "a": "Record the result and what it rules out. Use that learning to choose the next decision rather than hide the experiment."
+      },
+      {
+        "q": "How do you run ecommerce conversion optimisation week to week?",
+        "a": "Pick one hypothesis, change one thing, measure it against a guardrail metric and write down the result, including null results. At Sierra Living Concepts, 20+ A/B tests raised the add-to-cart rate from 2.82% to 3.63%."
+      },
+      {
+        "q": "What should you test first in ecommerce CRO?",
+        "a": "Test the step that loses the most people for the clearest reason, usually checkout, a key form or the category page. Funnel data and session recordings together show where to start."
       }
     ]
   }

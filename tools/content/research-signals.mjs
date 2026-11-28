@@ -1,4 +1,5 @@
 // Daily demand and trend signals for the content engine. Free sources only:
+//   - Recent posts from the blogs this audience reads (engine.json trendFeeds).
 //   - Google autocomplete for every cluster seed (US and India), with
 //     question modifiers: what people type around a topic.
 //   - Hacker News stories from the last 7 days that match the clusters.
@@ -67,7 +68,49 @@ const reddit = redditData.error
   ? { error: redditData.error }
   : (redditData.data?.children || []).map((c) => ({ title: c.data.title, score: c.data.score, comments: c.data.num_comments }));
 
-const out = { date: today, autocomplete, hackerNews: hnTop, reddit };
+// Trending posts from the blogs this audience reads (engine.json trendFeeds),
+// last 14 days only. Used to spot what people are discussing and as candidate
+// sources to open and cite; never to copy wording or structure.
+const decode = (t) =>
+  String(t || '')
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&')
+    .replace(/&#8217;|&rsquo;|&#x27;|&#39;/g, "'")
+    .replace(/&#8220;|&#8221;|&quot;/g, '"')
+    .replace(/&#8211;|&#8212;/g, '-')
+    .trim();
+const pick = (block, tag) => decode((block.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`)) || [])[1]);
+const since = Date.now() - 14 * 86400000;
+// Distinctive terms per cluster (engine.json clusters.*.terms), matched as
+// whole words so generic words like "product" do not tag everything.
+const escape = (t) => t.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
+const clusterTerms = Object.entries(engine.clusters).map(([id, def]) => [
+  id,
+  new RegExp(`\\b(${(def.terms || def.seeds).map(escape).join('|')})\\b`, 'i'),
+]);
+const trending = [];
+for (const [source, url] of Object.entries(engine.trendFeeds || {})) {
+  try {
+    const res = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(15000) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const xml = await res.text();
+    const blocks = [...xml.matchAll(/<(item|entry)[\s>][\s\S]*?<\/\1>/g)].map((m) => m[0]).slice(0, 40);
+    for (const b of blocks) {
+      const title = pick(b, 'title');
+      const link = pick(b, 'link') || (b.match(/<link[^>]*href="([^"]+)"/) || [])[1] || '';
+      const when = new Date(pick(b, 'pubDate') || pick(b, 'published') || pick(b, 'updated') || pick(b, 'dc:date'));
+      if (!title || Number.isNaN(when.getTime()) || when.getTime() < since) continue;
+      const text = `${title} ${pick(b, 'description').slice(0, 400)}`.toLowerCase();
+      const clusters = clusterTerms.filter(([, re]) => re.test(text)).map(([id]) => id);
+      trending.push({ source, title, link, date: when.toISOString().slice(0, 10), clusters });
+    }
+  } catch (e) {
+    trending.push({ source, error: String(e.message || e) });
+  }
+}
+
+const out = { date: today, autocomplete, hackerNews: hnTop, reddit, trending };
 mkdirSync(resolve(root, '.content-engine/signals'), { recursive: true });
 const path = resolve(root, `.content-engine/signals/${today}.json`);
 writeFileSync(path, JSON.stringify(out, null, 2));
@@ -81,5 +124,10 @@ for (const [cluster, phrases] of Object.entries(autocomplete)) {
 }
 console.log('\n## Hacker News, last 7 days');
 console.log(hnTop.slice(0, 12).map((h) => `- (${h.points}) ${h.title}`).join('\n') || '- none');
+console.log('\n## Trending posts from tracked blogs, last 14 days (cluster matches first)');
+const fresh = trending.filter((t) => !t.error).sort((a, b) => b.clusters.length - a.clusters.length || b.date.localeCompare(a.date));
+console.log(fresh.slice(0, 30).map((t) => `- [${t.date}] ${t.source}: ${t.title}${t.clusters.length ? ` (${t.clusters.join(', ')})` : ''} ${t.link}`).join('\n') || '- none');
+const failed = trending.filter((t) => t.error);
+if (failed.length) console.log(`- unavailable: ${failed.map((t) => `${t.source} (${t.error})`).join('; ')}`);
 console.log('\n## r/ProductManagement, top this week');
 console.log(Array.isArray(reddit) ? reddit.slice(0, 12).map((r) => `- (${r.score}) ${r.title}`).join('\n') : `- unavailable (${reddit.error})`);

@@ -21,6 +21,44 @@ Every article publishes under Saswata's name without a human read. It has to be 
 6. No advice on tax, law, health or investments.
 7. Nothing about job seeking, relocation or availability.
 
+## The quality bar
+
+A post ships only if it would be one of the three most useful pages on the internet for its query. Search engines and AI answers reward pages that add something the others lack. Every article must have all of these:
+
+1. **A direct answer first.** The first sentence of the AnswerBox answers the query on its own, in under 30 words.
+2. **First-hand evidence.** At least one worked example from his record, with the real numbers and their labels, that no other page can offer.
+3. **One original point of view.** Something specific he would argue against common advice ("most advice says X; in practice Y, because..."), backed by the evidence.
+4. **A reusable tool.** A decision rule, checklist, scoring table, template or step-by-step method the reader can apply tomorrow.
+5. **Limits.** A section on where the approach breaks or what the result does not prove.
+6. **Current context.** When a trending post, launch or debate from the research note is relevant, engage with it and link it (opened in this run), adding what his experience shows.
+7. **Snippet-ready structure.** At least two H2s phrased as the questions people search. The first one or two sentences under each H2 answer that heading directly, then the detail follows.
+8. **Sources that earn trust.** 2 to 4 authoritative external links from different sites, ideally primary research or official documentation from the last two years.
+
+### Gap analysis before writing
+
+Search the keyword and open the top results, including any AI Overview or "People also ask" questions shown. Write down in the research note what they all cover, what they miss and which of his evidence fills the gap. The outline must be built around that gap, not around the competitors' structure.
+
+### Self-review before publishing
+
+Score the draft from 1 to 5 on each line. Anything under 4 means rewrite that part, then score again. Record the final scores in the day's research note.
+
+| Criterion | 5 means |
+|---|---|
+| Answer quality | The AnswerBox fully answers the query; a reader could stop there |
+| Evidence | Every claim is traceable; the worked example uses his real numbers |
+| Originality | It says something useful that the top results do not |
+| Usefulness | A senior PM could apply the tool or method tomorrow |
+| Clarity | Short sentences, plain words, no filler, nothing repeated |
+| Honesty | Limits and labels (modelled, pilot, demo, small set) are stated plainly |
+
+### FAQ rules (quoted by Google and AI answers)
+
+- 5 or 6 questions, each phrased the way people actually search ("How do you...", "What is...", "Is it normal to...").
+- Each answer is 40 to 320 characters, ideally 2 or 3 sentences, and complete on its own: it names its subject and never starts with "It", "This", "That" or "They".
+- The first sentence answers the question directly. Add one fact from his record where it genuinely helps.
+- No question repeats an H2 word for word, and no two posts share a question.
+- The FAQ text is rendered on the page exactly as written, and the build checks that the FAQPage data matches it.
+
 ## Structure (MDX)
 
 ```mdx
@@ -39,9 +77,9 @@ anchorProject: <case-study slug or project id>
 cover:
   caption: "Six words that frame the idea"
   type: checkout | discovery | research | finance | film | voice | outreach | form | category | routing | notifications | greeting | report | invoice | weekly
-faq:
-  - q: "A question people actually ask"
-    a: "A complete answer in 155 characters or fewer."
+faq:                    # 5-6 items, see FAQ rules
+  - q: "A question people actually ask?"
+    a: "A complete, self-contained answer of 40 to 320 characters."
 ---
 
 import AnswerBox from "@/components/blog/AnswerBox";
@@ -65,7 +103,7 @@ import Figure from "@/components/blog/Figure";
 <FAQ items={frontmatter.faq} />
 ```
 
-- 1,100 to 2,000 words of substance. Depth beats length: a checklist, a decision rule or a worked example in every article.
+- 1,400 to 2,400 words of substance. Depth beats length: every paragraph must earn its place.
 - Tables for comparisons, numbered lists for steps. Bold sparingly.
 - Internal links: at least 3, including the anchoring case study, one related post and one hub or /work. Use descriptive anchor text, never "click here".
 - External links: at least 2 authoritative sources.

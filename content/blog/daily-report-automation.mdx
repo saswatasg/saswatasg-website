@@ -19,6 +19,10 @@ faq:
     a: "No. Time-driven Apps Script triggers can run within a scheduled window. Show collection time and completion status."
   - q: "What makes a consolidated report trustworthy?"
     a: "Stable row definitions, source freshness, reconciliation and visible partial failures."
+  - q: "How do you automate a daily business report?"
+    a: "Map every metric to one source of truth, pull the sources into one sheet on a schedule and add checks for missing data. At LiveKeeping, a Google Apps Script report combined Kibana, MongoDB and GA4 and saved 16+ hours a week of manual pulls."
+  - q: "Can a team automate reporting without a data team?"
+    a: "Often, yes. Google Apps Script, scheduled queries and existing analytics exports cover a lot. The LiveKeeping report used Apps Script to join Kibana, MongoDB and GA4 data into one daily view the team relied on."
 ---
 
 import AnswerBox from "@/components/blog/AnswerBox";

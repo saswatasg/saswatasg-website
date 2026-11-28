@@ -10,6 +10,13 @@ const INDEXNOW_KEY =
     .map((f) => f.match(/^([a-f0-9]{32})\.txt$/))
     .find(Boolean)?.[1];
 const BING_HOST = 'www.bing.com';
+const ENGINES = [
+  'https://www.bing.com/indexnow',
+  'https://yandex.com/indexnow',
+  'https://search.seznam.cz/indexnow',
+  'https://searchadvisor.naver.com/indexnow',
+  'https://indexnow.yep.com/indexnow',
+];
 
 async function collectUrls() {
   const sitemapPath = resolve(process.cwd(), 'public/sitemap.xml');
@@ -39,22 +46,47 @@ async function main() {
     process.exit(1);
   }
 
+  // The key file is already published in public/; only create it if missing.
   const keyFile = resolve(process.cwd(), 'public', `${INDEXNOW_KEY}.txt`);
-  writeFileSync(keyFile, INDEXNOW_KEY);
-  console.log(`[indexnow] wrote ${INDEXNOW_KEY}.txt to public/`);
+  if (!existsSync(keyFile)) {
+    writeFileSync(keyFile, INDEXNOW_KEY);
+    console.log(`[indexnow] wrote ${INDEXNOW_KEY}.txt to public/ (deploy it before pinging)`);
+  }
 
-  const res = await fetch(`https://${BING_HOST}/indexnow`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json; charset=utf-8' },
-    body: JSON.stringify({ host: SITE.replace('https://', ''), key: INDEXNOW_KEY, keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`, urlList: urls }),
+  // IndexNow engines share every accepted submission with each other, so one
+  // acceptance reaches Bing too. Bing's own endpoint refuses sites that are
+  // not verified in Bing Webmaster Tools, so it is tried but not required.
+  const body = JSON.stringify({
+    host: SITE.replace('https://', ''),
+    key: INDEXNOW_KEY,
+    keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`,
+    urlList: urls,
   });
-
-  if (!res.ok && res.status !== 200) {
-    const text = await res.text();
-    console.error(`[indexnow] Bing returned ${res.status}: ${text}`);
+  const results = await Promise.all(
+    ENGINES.map(async (endpoint) => {
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json; charset=utf-8' },
+          body,
+          signal: AbortSignal.timeout(20000),
+        });
+        const text = res.ok ? '' : (await res.text()).slice(0, 140);
+        return { endpoint, status: res.status, ok: res.status === 200 || res.status === 202, text };
+      } catch (e) {
+        return { endpoint, status: 0, ok: false, text: String(e.message || e) };
+      }
+    }),
+  );
+  for (const r of results) {
+    console.log(`[indexnow] ${r.ok ? 'accepted' : 'refused '} ${r.status} ${new URL(r.endpoint).host}${r.text ? ` — ${r.text}` : ''}`);
+  }
+  const accepted = results.filter((r) => r.ok).length;
+  if (!accepted) {
+    console.error('[indexnow] no engine accepted the submission');
     process.exit(1);
   }
-  console.log(`[indexnow] OK — submitted ${urls.length} URL(s) to Bing IndexNow (status ${res.status}).`);
+  console.log(`[indexnow] OK — ${urls.length} URL(s) accepted by ${accepted}/${ENGINES.length} engines (shared across IndexNow).`);
 }
 
 main();

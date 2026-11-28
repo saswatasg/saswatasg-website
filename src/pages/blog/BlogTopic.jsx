@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
 import PageHeader, { PageEnd } from "@/components/workbench/PageHeader";
 import BlogCard from "@/components/blog/BlogCard";
+import FAQ, { FAQJsonLd } from "@/components/blog/FAQ";
 import NotFound from "@/pages/NotFound";
 import { posts } from "@/data/blogPosts";
 import { TOPICS } from "@/data/blogTopics";
@@ -24,6 +25,7 @@ export default function BlogTopic() {
   return (
     <>
       <PageMeta title={topic.title} description={topic.description} image={`${SITE_URL}/og/blog.png`} />
+      <FAQJsonLd items={topic.faq} url={url} name={topic.label} />
       <Helmet>
         <script type="application/ld+json">
           {JSON.stringify({
@@ -100,6 +102,9 @@ export default function BlogTopic() {
               <BlogCard post={post} index={i} HeadingTag="h3" />
             </div>
           ))}
+        </div>
+        <div className="wb-topic-faq">
+          <FAQ items={topic.faq} />
         </div>
         <PageEnd title="An idea worth discussing?" />
       </div>

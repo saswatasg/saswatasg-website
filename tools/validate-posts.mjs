@@ -90,18 +90,29 @@ for (const { file, data, content } of parsed) {
     errors.push(`${file}: anchorProject "${data.anchorProject}" is neither a case-study slug nor a known project id`);
   }
 
+  // FAQs are quoted by search and AI answers, and the FAQPage data must match
+  // the visible text, so each answer has to stand on its own.
   const faq = data.faq;
   if (faq !== undefined) {
-    if (!Array.isArray(faq) || faq.length < 3 || faq.length > 5) {
-      errors.push(`${file}: faq must be an array of 3-5 items (got ${Array.isArray(faq) ? faq.length : typeof faq})`);
+    if (!Array.isArray(faq) || faq.length < 5 || faq.length > 6) {
+      errors.push(`${file}: faq must be an array of 5-6 items (got ${Array.isArray(faq) ? faq.length : typeof faq})`);
     } else {
+      const seenQ = new Set();
       faq.forEach((item, i) => {
         if (!item || typeof item.q !== 'string' || !item.q.trim() || typeof item.a !== 'string' || !item.a.trim()) {
           errors.push(`${file}: faq item ${i + 1} must have non-empty "q" and "a"`);
+          return;
         }
-        if (item.a && item.a.length > 155) {
-          errors.push(`${file}: faq item ${i + 1} answer is ${item.a.length} chars (max 155)`);
+        if (!item.q.trim().endsWith('?')) errors.push(`${file}: faq question ${i + 1} must end with "?"`);
+        if (item.a.length < 40 || item.a.length > 320) {
+          errors.push(`${file}: faq answer ${i + 1} is ${item.a.length} chars (40-320)`);
         }
+        if (/^(it|this|that|they|these|those)\b/i.test(item.a.trim())) {
+          errors.push(`${file}: faq answer ${i + 1} starts with "${item.a.split(' ')[0]}"; name the subject so it stands alone`);
+        }
+        const key = item.q.trim().toLowerCase();
+        if (seenQ.has(key)) errors.push(`${file}: faq question ${i + 1} is duplicated`);
+        seenQ.add(key);
       });
     }
   }

@@ -1,32 +1,35 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
+import { headingSlug } from '../../../plugins/heading-slug.mjs';
 
-const FAQ = ({ items }) => {
+// Questions and answers, all visible: each question is a heading with its own
+// link, each answer a short, self-contained paragraph. Search engines and AI
+// answers quote these, and Google requires the FAQPage data below to match
+// the visible text exactly, so both are built from the same items.
+const FAQ = ({ items, title = 'Frequently asked questions' }) => {
   if (!items || !items.length) return null;
 
   return (
-    <section className="my-10">
-      <h2 className="text-2xl font-display font-black text-ink mb-5">Frequently asked questions</h2>
-      <div className="space-y-3">
-        {items.map((item, i) => (
-          <details
-            key={i}
-            className="group border-2 border-black rounded-xl bg-white overflow-hidden"
-            open={i === 0}
-          >
-            <summary className="cursor-pointer list-none px-4 md:px-5 py-3.5 flex items-center justify-between gap-3 font-bold text-sm md:text-base text-ink">
-              {item.q}
-              <span className="text-coral transition-transform duration-200 group-open:rotate-45 text-xl leading-none">+</span>
-            </summary>
-            <div className="px-4 md:px-5 pb-4 text-sm md:text-base text-ink/70 leading-relaxed">{item.a}</div>
-          </details>
-        ))}
-      </div>
+    <section className="wb-faq" aria-labelledby="faq">
+      <h2 id="faq">{title}</h2>
+      <ol className="wb-faq-list">
+        {items.map((item) => {
+          const id = `faq-${headingSlug(item.q)}`;
+          return (
+            <li key={id} className="wb-faq-item">
+              <h3 id={id}>
+                <a href={`#${id}`}>{item.q}</a>
+              </h3>
+              <p>{item.a}</p>
+            </li>
+          );
+        })}
+      </ol>
     </section>
   );
 };
 
-export function FAQJsonLd({ items, url }) {
+export function FAQJsonLd({ items, url, name }) {
   if (!items || !items.length) return null;
   return (
     <Helmet>
@@ -34,9 +37,16 @@ export function FAQJsonLd({ items, url }) {
         {JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'FAQPage',
+          '@id': `${url}#faq`,
+          url: `${url}#faq`,
+          name: name ? `${name}: frequently asked questions` : 'Frequently asked questions',
+          inLanguage: 'en-US',
+          isPartOf: { '@id': url },
+          author: { '@type': 'Person', '@id': 'https://saswatasg.com/#person', name: 'Saswata S. Sengupta' },
           mainEntity: items.map((item) => ({
             '@type': 'Question',
             name: item.q,
+            url: `${url}#faq-${headingSlug(item.q)}`,
             acceptedAnswer: { '@type': 'Answer', text: item.a },
           })),
         })}

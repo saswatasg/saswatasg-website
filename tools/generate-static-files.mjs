@@ -69,6 +69,7 @@ async function readPosts() {
       date: clampToToday(toIsoDate(data.date)),
       updated: clampToToday(toIsoDate(data.updated || data.date)),
       pillar: data.pillar || 'pm',
+      faqCount: Array.isArray(data.faq) ? data.faq.length : 0,
       file: file.replace(/\.mdx$/, ''),
       frontmatter: data,
       content,
@@ -207,6 +208,8 @@ async function writePostStats(posts) {
       const id = slug(text);
       if (level === '##') headings.push({ id, text });
     }
+    // The FAQ section closes every article; list it in the contents too.
+    if (post.faqCount) headings.push({ id: 'faq', text: 'Frequently asked questions' });
     stats[post.slug] = {
       wordCount: words,
       readingMinutes: Math.max(1, Math.round(words / 220)),
