@@ -1,13 +1,7 @@
 import React from "react";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useMotionValue,
-  useTransform,
-} from "framer-motion";
+import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { Link } from "react-router-dom";
+import { useChangeEntrance } from "@/utils/landing";
 import {
   ArrowUpRight,
   Search,
@@ -196,7 +190,7 @@ function WorkingGraphic({ index, reduced }) {
   );
 }
 export default function WhatIDoSection() {
-  const timer = useTimedSlides(steps.length, 4500);
+  const timer = useTimedSlides(steps.length, 4500, { initialPaused: true });
   const { index: active } = timer;
   const root = timer.ref;
   const reduced = useReducedMotion();
@@ -205,9 +199,9 @@ export default function WhatIDoSection() {
     offset: ["start end", "end start"],
   });
   const progress = useSpring(scrollYProgress, { stiffness: 80, damping: 24 });
-  const pointer = useMotionValue(0);
-  const tilt = useSpring(pointer, { stiffness: 120, damping: 24 });
-  const angle = useTransform(tilt, [-1, 1], [-1.5, 1.5]);
+  // Step art and copy animate when the visitor changes step, not on load.
+  const stepChanged = useChangeEntrance(active);
+  const still = reduced || !stepChanged;
   const step = steps[active];
   const Icon = step.icon;
   return (
@@ -291,17 +285,7 @@ export default function WhatIDoSection() {
         <motion.div
           id="wb-process-detail"
           className="wb-process-detail"
-          style={{
-            backgroundColor: step.color,
-            rotateY: reduced ? 0 : angle,
-            transformPerspective: 1000,
-          }}
-          onPointerMove={(event) => {
-            if (reduced || event.pointerType !== "mouse") return;
-            const rect = event.currentTarget.getBoundingClientRect();
-            pointer.set(((event.clientX - rect.left) / rect.width) * 2 - 1);
-          }}
-          onPointerLeave={() => pointer.set(0)}
+          style={{ backgroundColor: step.color }}
         >
           <div
             className="wb-slide-progress wb-process-countdown"
@@ -312,7 +296,7 @@ export default function WhatIDoSection() {
           <motion.div
             key={active}
             className="wb-process-detail-inner"
-            initial={reduced ? false : { opacity: 0, y: 8 }}
+            initial={still ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.25 }}
           >
@@ -324,7 +308,7 @@ export default function WhatIDoSection() {
             </div>
             <h3>{step.question}</h3>
             <p className="wb-process-description">{step.description}</p>
-            <WorkingGraphic index={active} reduced={reduced} />
+            <WorkingGraphic index={active} reduced={still} />
             <div className="wb-process-output">
               <span className="wb-label">WHAT COMES OUT</span>
               <strong>{step.output}</strong>

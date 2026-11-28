@@ -141,7 +141,7 @@ export default function CareerTimeline({ roles }) {
         aria-labelledby={`career-tab-${selected}`}
         className={`wb-career-feature wb-tone-${tone}`}
       >
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={selected}
             initial={reduced ? false : { opacity: 0, y: 10 }}

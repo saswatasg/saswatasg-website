@@ -13,6 +13,7 @@ import PageMeta from "@/components/PageMeta";
 import { PageEnd } from "@/components/workbench/PageHeader";
 import CredentialsSection from "@/components/workbench/CredentialsSection";
 import FishDivider from "@/components/FishDivider";
+import PortraitImage from "@/components/PortraitImage";
 const chapters = [
   {
     company: "Understand the actual problem",
@@ -87,8 +88,8 @@ export default function About() {
             </p>
             <p>
               Across enterprise AI, SaaS and commerce, I stay with the
-              question—from understanding the workflow to delivering what comes
-              next.
+              question, from understanding the workflow to delivering what
+              comes next.
             </p>
             <div className="wb-role-links">
               <Link to="/experience">
@@ -102,10 +103,8 @@ export default function About() {
               </a>
             </div>
           </div>
-          <motion.figure
+          <figure
             className="wb-about-person"
-            initial={reduced ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
           >
             <div className="wb-about-person-art">
               <span className="wb-about-orbit" />
@@ -114,18 +113,17 @@ export default function About() {
                 <br />
                 ONE MORE QUESTION ↗
               </span>
-              <img
-                src="/assets/portrait.png"
-                width="1254"
-                height="1254"
+              <PortraitImage
+                priority
                 alt="Saswata wearing round glasses and a black shirt"
+                sizes="(max-width: 699px) 80vw, 360px"
               />
             </div>
             <figcaption>
               <strong>Saswata S. Sengupta</strong>
               <span>Kolkata, India</span>
             </figcaption>
-          </motion.figure>
+          </figure>
         </header>
         <section className="wb-about-chapters" aria-labelledby="about-contexts">
           <div className="wb-section-title">
@@ -158,7 +156,7 @@ export default function About() {
               id="about-chapter-panel"
               className={`wb-chapter-panel wb-tone-${chapter.tone}`}
             >
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={chapter.company}
                   initial={reduced ? false : { opacity: 0, y: 8 }}

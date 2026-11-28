@@ -10,6 +10,7 @@ import CasePreviewCard from "@/components/workbench/CasePreviewCard";
 import caseStudies from "@/data/caseStudies";
 import { allProjects, FILTERS, softwareSchema } from "@/data/projectsData";
 import { trackEvent } from "@/utils/analytics";
+import { useEntrance } from "@/utils/landing";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -41,6 +42,7 @@ const TABS = [
 ];
 
 const Work = () => {
+  const enter = useEntrance();
   const [activeTab, setActiveTab] = useState("case-studies");
   const [activeFilter, setActiveFilter] = useState("all");
 
@@ -71,7 +73,7 @@ const Work = () => {
       </Helmet>
       <motion.div
         variants={containerVariants}
-        initial="hidden"
+        initial={enter ? "hidden" : false}
         animate="visible"
         className="max-w-[1200px] mx-auto px-4 md:px-6 pt-24 md:pt-32 pb-16"
       >
@@ -79,7 +81,7 @@ const Work = () => {
           label="Work"
           variant="work"
           title="Good problems. Tangible progress."
-          description="How I define problems, make product decisions and work with teams to deliver—in enterprise AI, B2B SaaS and commerce."
+          description="How I define problems, make product decisions and work with teams to deliver, in enterprise AI, B2B SaaS and commerce."
         />
         {/* Featured case studies */}
         <motion.div
@@ -150,7 +152,7 @@ const Work = () => {
                   <Icon className="w-4 h-4" />
                   {tab.label}
                   <span
-                    className={`text-[10px] font-black px-1.5 py-0.5 rounded ${isActive ? "bg-white/20 text-white" : "bg-canvas text-ink/40"}`}
+                    className={`text-[11px] font-black px-1.5 py-0.5 rounded ${isActive ? "bg-white/20 text-white" : "bg-canvas text-ink/40"}`}
                   >
                     {tab.count}
                   </span>
@@ -170,7 +172,7 @@ const Work = () => {
         </div>
 
         {/* Tab panels */}
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={activeTab}
             initial={{ opacity: 0, y: 12 }}

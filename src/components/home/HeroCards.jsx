@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import useTimedSlides from "@/hooks/useTimedSlides";
 import SlideControls from "./SlideControls";
+import { useChangeEntrance } from "@/utils/landing";
 const approaches = [
   {
     label: "PRODUCT MANAGER · AI & GROWTH",
@@ -83,11 +84,18 @@ const outcomes = [
 ];
 
 function Shift({ children, id, reduced, className }) {
+  const enter = useChangeEntrance(id);
   return (
     <motion.div
       key={id}
-      className={`wb-comic-shift ${className || ""}`}
-      initial={reduced ? { opacity: 0 } : { opacity: 0, x: -9, skewX: -4 }}
+      className={`wb-comic-shift ${enter ? "is-shifting" : ""} ${className || ""}`}
+      initial={
+        !enter
+          ? false
+          : reduced
+            ? { opacity: 0 }
+            : { opacity: 0, x: -9, skewX: -4 }
+      }
       animate={
         reduced
           ? { opacity: 1 }
@@ -104,7 +112,7 @@ function Shift({ children, id, reduced, className }) {
   );
 }
 export function PositionCard() {
-  const timer = useTimedSlides(4, 5200);
+  const timer = useTimedSlides(4, 5200, { initialPaused: true });
   const item = approaches[timer.index];
   return (
     <div
@@ -148,7 +156,8 @@ export function PositionCard() {
   );
 }
 export function OutcomeCard() {
-  const timer = useTimedSlides(4, 4600);
+  const timer = useTimedSlides(4, 4600, { initialPaused: true });
+  const drawLine = useChangeEntrance(timer.index);
   const item = outcomes[timer.index];
   return (
     <div
@@ -183,7 +192,7 @@ export function OutcomeCard() {
               fill="none"
               stroke="currentColor"
               strokeWidth="3"
-              initial={{ pathLength: timer.reduced ? 1 : 0 }}
+              initial={{ pathLength: timer.reduced || !drawLine ? 1 : 0 }}
               animate={{ pathLength: 1 }}
               transition={{ duration: 0.7 }}
             />
@@ -231,7 +240,7 @@ const mobileSlides = approaches.flatMap((approach, index) => [
 ]);
 
 export function MobileHeroCard() {
-  const timer = useTimedSlides(mobileSlides.length, 4500);
+  const timer = useTimedSlides(mobileSlides.length, 4500, { initialPaused: true });
   const item = mobileSlides[timer.index];
   return (
     <div

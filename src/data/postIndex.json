@@ -1,0 +1,443 @@
+[
+  {
+    "title": "DhanPlan: monthly planning with visible assumptions",
+    "description": "How DhanPlan connects Indian savings instruments, retirement withdrawals, gap-solving and stress scenarios in a versioned monthly model.",
+    "slug": "dhanplan-retirement-calculator",
+    "date": "2026-07-02",
+    "updated": "2026-10-12",
+    "pillar": "pm",
+    "targetKeyword": "retirement calculator India",
+    "secondaryKeywords": [
+      "product design",
+      "implementation evidence"
+    ],
+    "anchorProject": "dhanplan",
+    "faq": [
+      {
+        "q": "What does the model connect?",
+        "a": "Contributions, assets, maturities and retirement withdrawals in a monthly ledger, with instrument-specific assumptions."
+      },
+      {
+        "q": "Does a projection guarantee a retirement outcome?",
+        "a": "No. Results depend on assumptions, taxes, returns and cash flows; stress scenarios do not guarantee future outcomes."
+      },
+      {
+        "q": "Where are the current rules and limits documented?",
+        "a": "DhanPlan publishes its versioned methodology, rules review date and known limitations on the product website."
+      }
+    ]
+  },
+  {
+    "title": "Building Topshe: a voice assistant in the browser",
+    "description": "An experiment in browser-local language models, voice interaction and practical integration choices.",
+    "slug": "topshe-browser-voice-ai",
+    "date": "2026-07-28",
+    "updated": "2026-10-07",
+    "pillar": "agents",
+    "targetKeyword": "browser local language model",
+    "secondaryKeywords": [
+      "product design",
+      "implementation evidence"
+    ],
+    "anchorProject": "topshe",
+    "faq": [
+      {
+        "q": "Does the language model run locally?",
+        "a": "The documented implementation runs a quantised Qwen model through wllama and WebAssembly in the browser."
+      },
+      {
+        "q": "Is all voice processing offline?",
+        "a": "No. Browser speech recognition may use a remote service; local model inference does not establish voice privacy."
+      },
+      {
+        "q": "Are calendar and email integrations delivered?",
+        "a": "Those integrations are described as planned in the repository, not completed capabilities."
+      }
+    ]
+  },
+  {
+    "title": "TGB Hunt: orchestrating a self-hosted outreach workflow",
+    "description": "Task orchestration, campaign state and lessons from building a self-hosted outreach experiment.",
+    "slug": "tgb-hunt-linkedin-outreach-agent",
+    "date": "2026-07-14",
+    "updated": "2026-10-07",
+    "pillar": "agents",
+    "targetKeyword": "outreach workflow automation",
+    "secondaryKeywords": [
+      "product design",
+      "implementation evidence"
+    ],
+    "anchorProject": "tgb-hunt",
+    "faq": [
+      {
+        "q": "Does every message require approval?",
+        "a": "A mandatory per-message approval gate is not established. The connection-task implementation can send automatically."
+      },
+      {
+        "q": "Are reply or meeting improvements measured?",
+        "a": "No traceable outcome dataset is published here, so this case does not claim a reply-rate or meeting uplift."
+      },
+      {
+        "q": "How is this project presented?",
+        "a": "As an archived automation experiment with workflow-engineering value and platform constraints."
+      }
+    ]
+  },
+  {
+    "title": "A data deep-dive that ends in a product decision",
+    "description": "A practical method for connecting metric definitions, funnel evidence and user workflows to a testable product decision.",
+    "slug": "data-deep-dive-method",
+    "date": "2026-06-30",
+    "updated": "2026-10-07",
+    "pillar": "pm",
+    "persona": "career-pm",
+    "targetKeyword": "product analytics deep dive",
+    "secondaryKeywords": [
+      "GA4 funnel analysis",
+      "data driven product decisions",
+      "product analytics framework"
+    ],
+    "anchorProject": "cart-checkout",
+    "faq": [
+      {
+        "q": "Where should a product analysis begin?",
+        "a": "With the decision to be made and the evidence that could change it, followed by explicit metric definitions."
+      },
+      {
+        "q": "Why inspect both funnels and sessions?",
+        "a": "A funnel locates measured friction; sessions help explain individual experiences. Each provides different evidence."
+      },
+      {
+        "q": "What should the analysis deliver?",
+        "a": "A bounded recommendation with an owner, success measure, alternative explanations and unresolved questions."
+      }
+    ]
+  },
+  {
+    "title": "AI greetings: relevance, creation and reported engagement",
+    "description": "AI image generation and a 27-occasion regional calendar for LiveKeeping’s Send Greetings feature, with a reported 168% engagement increase.",
+    "slug": "ai-send-greetings-168",
+    "date": "2026-06-18",
+    "updated": "2026-10-07",
+    "pillar": "growth",
+    "persona": "cro-operator",
+    "targetKeyword": "AI feature engagement",
+    "secondaryKeywords": [
+      "feature adoption",
+      "Gemini image generation",
+      "India SMB SaaS"
+    ],
+    "anchorProject": "livekeeping-send-greetings",
+    "faq": [
+      {
+        "q": "What makes an AI feature actually used?",
+        "a": "Crawl-through, not novelty: a one-line image generation fused into an existing habit (sending festival wishes) beat a lobby feature."
+      },
+      {
+        "q": "How do you geo-segment festival greetings?",
+        "a": "Five Indian regions each have their own festival calendar; we mapped 27 occasions so nothing sent a one-size national blast."
+      },
+      {
+        "q": "How was feature engagement measured?",
+        "a": "The record reports +168% feature engagement. Its event definition, cohort and measurement window are not reproduced publicly."
+      }
+    ]
+  },
+  {
+    "title": "The 17:1 e-way bill gap: diagnosing B2B adoption",
+    "description": "A workflow investigation at LiveKeeping identified 17:1 and 19:1 adoption gaps and informed executive product discussions.",
+    "slug": "e-invoice-adoption-gap",
+    "date": "2026-05-26",
+    "updated": "2026-10-07",
+    "pillar": "pm",
+    "persona": "career-pm",
+    "targetKeyword": "B2B SaaS adoption diagnosis",
+    "secondaryKeywords": [
+      "product adoption analysis",
+      "user behavior analysis",
+      "B2B product roadmap"
+    ],
+    "anchorProject": "livekeeping-compliance-gap",
+    "faq": [
+      {
+        "q": "What is a product adoption gap diagnosis?",
+        "a": "A structured investigation of why users ignore a core feature, using data, interviews and workflow mapping to find the cause."
+      },
+      {
+        "q": "How do you find why users don't adopt a feature?",
+        "a": "Trace the real workflow users settle on instead, then reconcile it against the built feature with quantifiable drop-off rates."
+      },
+      {
+        "q": "What changed after the 17:1 diagnosis?",
+        "a": "The executive narrative showed ecosystem gravity and a roadmap that could be redirected. One study found gaps of 17:1 and 19:1."
+      }
+    ]
+  },
+  {
+    "title": "Daily reporting: three sources, one dependable view",
+    "description": "A LiveKeeping reporting workflow using Google Apps Script, 88 mapped rows and three data sources, deployed and used daily by the team.",
+    "slug": "daily-report-automation",
+    "date": "2026-05-19",
+    "updated": "2026-10-07",
+    "pillar": "pm",
+    "persona": "career-pm",
+    "targetKeyword": "report automation",
+    "secondaryKeywords": [
+      "Google Apps Script",
+      "data pipeline automation",
+      "no-code reporting"
+    ],
+    "anchorProject": "livekeeping-report-automation",
+    "faq": [
+      {
+        "q": "What sources did the report combine?",
+        "a": "Kibana, MongoDB and GA4 information in an 88-row Google Apps Script reporting workflow."
+      },
+      {
+        "q": "Does an 11 AM trigger guarantee exact delivery?",
+        "a": "No. Time-driven Apps Script triggers can run within a scheduled window. Show collection time and completion status."
+      },
+      {
+        "q": "What makes a consolidated report trustworthy?",
+        "a": "Stable row definitions, source freshness, reconciliation and visible partial failures."
+      }
+    ]
+  },
+  {
+    "title": "Discovery that continues into solution delivery",
+    "description": "Building discovery at Upcore Technologies: structured research, opportunity prioritization and end-to-end solution delivery ownership for 23+ clients.",
+    "slug": "discovery-to-roadmap",
+    "date": "2026-05-06",
+    "updated": "2026-10-07",
+    "pillar": "pm",
+    "persona": "career-pm",
+    "targetKeyword": "enterprise product discovery",
+    "secondaryKeywords": [
+      "solution delivery",
+      "opportunity prioritization"
+    ],
+    "anchorProject": "upcore-discovery",
+    "faq": [
+      {
+        "q": "What did the Upcore discovery work include?",
+        "a": "Structured client conversations, a survey with 500+ responses, an evidence framework and a top-three opportunity brief."
+      },
+      {
+        "q": "Does a prioritized opportunity mean a launched product?",
+        "a": "No. Research outputs, client demos and production deployments represent different stages."
+      },
+      {
+        "q": "What does end-to-end delivery ownership mean here?",
+        "a": "I derived solutions and managed their delivery for 23+ clients. Individual engagements vary in scope and stage."
+      }
+    ]
+  },
+  {
+    "title": "Notification design: priority, relevance and restraint",
+    "description": "A lifecycle-messaging architecture for LiveKeeping: 27+ triggers, priority tiers, regional relevance and a three-slot daily cap.",
+    "slug": "push-notification-architecture",
+    "date": "2026-05-06",
+    "updated": "2026-10-07",
+    "pillar": "pm",
+    "persona": "career-pm",
+    "targetKeyword": "push notification strategy",
+    "secondaryKeywords": [
+      "notification architecture",
+      "mobile push best practices",
+      "lifecycle messaging"
+    ],
+    "anchorProject": "livekeeping-notifications",
+    "faq": [
+      {
+        "q": "How should notifications compete for attention?",
+        "a": "Define priority, relevance, expiry and suppression before delivery. A trigger list alone cannot resolve competing messages."
+      },
+      {
+        "q": "What was the architecture scope?",
+        "a": "27+ triggers, P0–P3 tiers, a three-slot daily cap and five regional groupings at LiveKeeping."
+      },
+      {
+        "q": "What should be measured beyond opens?",
+        "a": "Eligible users, suppression, successful actions and disengagement over a defined cohort and period."
+      }
+    ]
+  },
+  {
+    "title": "FilmRisk.AI: what a weak backtest changed",
+    "description": "A film-risk experiment with temporal validation, weak baseline comparisons and explicit data limits. What the evaluation changed.",
+    "slug": "film-risk-engine",
+    "date": "2026-04-15",
+    "updated": "2026-10-07",
+    "pillar": "agents",
+    "targetKeyword": "film risk model evaluation",
+    "secondaryKeywords": [
+      "product design",
+      "implementation evidence"
+    ],
+    "anchorProject": "filmrisk",
+    "faq": [
+      {
+        "q": "Did the model beat its baselines?",
+        "a": "The published temporal evaluation did not establish an advantage over simple baselines."
+      },
+      {
+        "q": "How much financial data was available?",
+        "a": "The repository lists 2,454 films, with 729 financially trainable records. Missing financial reporting limits coverage."
+      },
+      {
+        "q": "Is this a validated investment tool?",
+        "a": "No. It is a research experiment; the backtest and data limitations are central to the story."
+      }
+    ]
+  },
+  {
+    "title": "Category pages: help customers make the next choice",
+    "description": "A Sierra Living Concepts category-page redesign using analytics and session evidence, with reported lead outcomes kept within their measurement scope.",
+    "slug": "category-page-redesign-plus34",
+    "date": "2026-04-09",
+    "updated": "2026-10-07",
+    "pillar": "growth",
+    "persona": "cro-operator",
+    "targetKeyword": "category page optimization",
+    "secondaryKeywords": [
+      "landing page UX",
+      "ecommerce category pages",
+      "session to product detail click"
+    ],
+    "anchorProject": "category-discovery",
+    "faq": [
+      {
+        "q": "What was the analysis scope?",
+        "a": "The Sierra Living Concepts work record describes four weeks and approximately 1.1 million events."
+      },
+      {
+        "q": "What did the category-page initiative report?",
+        "a": "+17% product-detail clicks, +34% qualified leads, −16% bounce and +27% add-to-cart. These are separate measures."
+      },
+      {
+        "q": "Does a qualified-lead improvement establish revenue growth?",
+        "a": "No. Revenue needs its own measurement and attribution. A lead metric should not be relabelled as a revenue outcome."
+      }
+    ]
+  },
+  {
+    "title": "Lead routing: observed signals and explicit pilot targets",
+    "description": "Designing a tiered lead-allocation system at Sierra Living Concepts, separating observed source performance from pilot targets.",
+    "slug": "lead-routing-gold-silver-bronze",
+    "date": "2026-03-24",
+    "updated": "2026-10-07",
+    "pillar": "pm",
+    "persona": "cro-operator",
+    "targetKeyword": "sales lead routing",
+    "secondaryKeywords": [
+      "lead management system",
+      "sales lead qualification",
+      "lead response time"
+    ],
+    "anchorProject": "sierra-lead-allocation",
+    "faq": [
+      {
+        "q": "What is a gold-silver-bronze lead scoring system?",
+        "a": "A tiered routing model: highest-intent leads (gold) reach the strongest human rep, mid (silver) take a queue, low (bronze) go to automation."
+      },
+      {
+        "q": "Which lead sources are the most valuable?",
+        "a": "Ours: inbound calls 71.4% CVR and web forms 63.5%, versus cart abandonment at 0.4%. Source masks are not buyer intent."
+      },
+      {
+        "q": "Does lead routing lower days-to-close?",
+        "a": "The design targeted 5.2 to 3.5 days to close; the public case does not supply a measured post-rollout result."
+      }
+    ]
+  },
+  {
+    "title": "Lead forms: diagnose the field, improve the journey",
+    "description": "A Sierra Living Concepts form redesign: field-level diagnosis, inline validation and category-specific modules, with reported results in context.",
+    "slug": "lead-form-overhaul-124",
+    "date": "2026-03-12",
+    "updated": "2026-10-07",
+    "pillar": "growth",
+    "persona": "cro-operator",
+    "targetKeyword": "lead form conversion optimization",
+    "secondaryKeywords": [
+      "contact form CRO",
+      "form abandonment",
+      "increase lead submissions"
+    ],
+    "anchorProject": "lead-form",
+    "faq": [
+      {
+        "q": "Should a lead form always be shorter?",
+        "a": "No. Identify the actual friction first: relevance, validation, initialization and field count are different problems."
+      },
+      {
+        "q": "What results were reported?",
+        "a": "Reported: +124% submission volume, -41% mobile completion time and -68% rage clicks. The separate +105% role-level metric has a different scope."
+      },
+      {
+        "q": "How would you assess lead quality?",
+        "a": "Define a qualified enquiry and compare that measure alongside submission volume over an explicit period."
+      }
+    ]
+  },
+  {
+    "title": "One useful change at a time: a growth learning loop",
+    "description": "A practical framework for choosing, shipping and evaluating focused growth improvements without turning activity into a success metric.",
+    "slug": "one-fix-a-week-cro",
+    "date": "2026-02-18",
+    "updated": "2026-10-07",
+    "pillar": "growth",
+    "persona": "cro-operator",
+    "targetKeyword": "ecommerce conversion optimization",
+    "secondaryKeywords": [
+      "ecommerce CRO",
+      "website optimization",
+      "a/b test ecommerce"
+    ],
+    "anchorProject": "cart-checkout",
+    "faq": [
+      {
+        "q": "Does every experiment need a one-week evaluation?",
+        "a": "No. Evaluation duration depends on traffic, expected effect, seasonality and the measurement design."
+      },
+      {
+        "q": "What is a useful guardrail for lead-form changes?",
+        "a": "Qualified-lead quality, completion errors and support burden should accompany submission volume."
+      },
+      {
+        "q": "What should happen after a null result?",
+        "a": "Record the result and what it rules out. Use that learning to choose the next decision rather than hide the experiment."
+      }
+    ]
+  },
+  {
+    "title": "Checkout friction: from one metric to specific fixes",
+    "description": "A Sierra Living Concepts checkout investigation across 480K sessions, with reported abandonment moving from 73.1% to 53.9%.",
+    "slug": "checkout-abandonment-73-to-54",
+    "date": "2026-01-27",
+    "updated": "2026-10-07",
+    "pillar": "growth",
+    "persona": "cro-operator",
+    "targetKeyword": "checkout optimization",
+    "secondaryKeywords": [
+      "checkout abandonment",
+      "checkout UX",
+      "reduce checkout abandonment"
+    ],
+    "anchorProject": "cart-checkout",
+    "faq": [
+      {
+        "q": "What does 73.1% to 53.9% mean?",
+        "a": "It is a reported 19.2 percentage-point change in abandonment, approximately 26% relative reduction."
+      },
+      {
+        "q": "Are cart and checkout abandonment interchangeable?",
+        "a": "No. They can use different entry events and populations; define the denominator before comparing rates."
+      },
+      {
+        "q": "Does a before-and-after improvement prove causality?",
+        "a": "Not by itself. Traffic mix, seasonality and other changes must be considered alongside the intervention."
+      }
+    ]
+  }
+]

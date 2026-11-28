@@ -64,6 +64,8 @@ async function readPosts() {
       date: clampToToday(toIsoDate(data.date)),
       updated: clampToToday(toIsoDate(data.updated || data.date)),
       pillar: data.pillar || 'pm',
+      file: file.replace(/\.mdx$/, ''),
+      frontmatter: data,
       content,
     });
   }
@@ -197,6 +199,24 @@ async function writePostStats(posts) {
   console.log('[generate-static-files] wrote src/data/postStats.json');
 }
 
+// Post metadata for listings, related posts and page meta. Pages import this
+// small index instead of every article's compiled content; each article page
+// still loads its own MDX on demand.
+async function writePostIndex(posts) {
+  const plain = (value) =>
+    value instanceof Date
+      ? value.toISOString().slice(0, 10)
+      : Array.isArray(value)
+        ? value.map(plain)
+        : value && typeof value === 'object'
+          ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, plain(v)]))
+          : value;
+  const index = posts.map((post) => ({ ...plain(post.frontmatter), slug: post.file }));
+  const out = path.join(root, 'src', 'data', 'postIndex.json');
+  await fs.writeFile(out, `${JSON.stringify(index, null, 2)}\n`, 'utf-8');
+  console.log('[generate-static-files] wrote src/data/postIndex.json');
+}
+
 async function writeLlmsFull(posts) {
   const lines = [`# Saswata S. Sengupta — full content (llms-full.txt)`, ``, `> Source: ${SITE_URL}`, ``];
   for (const post of posts) {
@@ -212,3 +232,4 @@ await writeFeed(posts);
 await writeLlmsTxt(posts);
 await writeLlmsFull(posts);
 await writePostStats(posts);
+await writePostIndex(posts);

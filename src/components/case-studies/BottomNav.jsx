@@ -19,7 +19,6 @@ const BottomNav = ({ prev, next }) => {
     { slug: 'livekeeping-report-automation', label: 'Report Automation' },
   ];
 
-  const currentIndex = pages.findIndex((p) => p.slug === prev || p.slug === next);
   const prevPage = prev ? pages.find((p) => p.slug === prev) : null;
   const nextPage = next ? pages.find((p) => p.slug === next) : null;
 
@@ -28,7 +27,7 @@ const BottomNav = ({ prev, next }) => {
       {prevPage ? (
         <Link
           to={`/case-studies/${prevPage.slug}`}
-          className="inline-flex items-center gap-1.5 text-sm font-bold text-ink/50 hover:text-ink transition-colors group"
+          className="inline-flex items-center gap-1.5 text-sm font-bold text-ink/60 hover:text-ink transition-colors group"
         >
           <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
           {prevPage.label}
@@ -38,14 +37,14 @@ const BottomNav = ({ prev, next }) => {
       )}
       <Link
         to="/work"
-        className="inline-flex items-center gap-1.5 text-sm font-bold text-ink/50 hover:text-ink transition-colors group"
+        className="inline-flex items-center gap-1.5 text-sm font-bold text-ink/60 hover:text-ink transition-colors group"
       >
         All Case Studies
       </Link>
       {nextPage ? (
         <Link
           to={`/case-studies/${nextPage.slug}`}
-          className="inline-flex items-center gap-1.5 text-sm font-bold text-ink/50 hover:text-ink transition-colors group"
+          className="inline-flex items-center gap-1.5 text-sm font-bold text-ink/60 hover:text-ink transition-colors group"
         >
           {nextPage.label}
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

@@ -5,7 +5,14 @@ import PageMeta from '@/components/PageMeta';
 import { postsBySlug } from '@/data/blogPosts';
 import { trackEvent } from '@/utils/analytics';
 
-const postModules = import.meta.glob('/content/blog/*.mdx');
+// One lazy component per article, created once: a component made during render
+// changes identity on every re-render and breaks hydration of the article.
+const postContent = Object.fromEntries(
+  Object.entries(import.meta.glob('/content/blog/*.mdx')).map(([file, load]) => [
+    file.split('/').pop().replace(/\.mdx$/, ''),
+    React.lazy(load),
+  ]),
+);
 
 const BlogPost = () => {
   const { slug } = useParams();
@@ -32,7 +39,7 @@ const BlogPost = () => {
     );
   }
 
-  const PostContent = React.lazy(postModules[`/content/blog/${slug}.mdx`]);
+  const PostContent = postContent[slug];
 
   return (
     <BlogLayout post={post}>

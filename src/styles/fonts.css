@@ -1,0 +1,50 @@
+/* Type: Satoshi for display, Inter (variable, every weight real) for text.
+   Both are self-hosted. Prerendered pages load them after the first paint, so
+   each family swaps in over an Arial fallback scaled to its metrics (the
+   "Fallback" faces below, which the prerender also inlines). Lines keep the
+   same length, so the swap does not move the layout. */
+@font-face {
+  font-family: "Satoshi";
+  src: url("../assets/fonts/satoshi-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Satoshi";
+  src: url("../assets/fonts/satoshi-900.woff2") format("woff2");
+  font-weight: 800 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Satoshi Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 100 799;
+  size-adjust: 97.34%;
+  ascent-override: 103.76%;
+  descent-override: 24.66%;
+  line-gap-override: 10.27%;
+}
+@font-face {
+  font-family: "Satoshi Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 800 900;
+  size-adjust: 100.75%;
+  ascent-override: 100.25%;
+  descent-override: 23.82%;
+  line-gap-override: 9.93%;
+}
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 107.31%;
+  ascent-override: 90.27%;
+  descent-override: 22.48%;
+  line-gap-override: 0%;
+}
+:root {
+  --font-text: "Inter Variable", "Inter Fallback", system-ui, sans-serif;
+  --font-display: "Satoshi", "Satoshi Fallback", "Inter Variable", system-ui,
+    sans-serif;
+}

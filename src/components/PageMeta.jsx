@@ -21,79 +21,79 @@ const pageSpecificMeta = {
       "Product discovery and end-to-end solution delivery for 23+ Upcore Technologies clients. B2B SaaS and commerce product work. IIT Jodhpur MBA.",
   },
   "/about": {
-    title: "About Me | Saswata S. Sengupta — Product Manager",
+    title: "About | Saswata S. Sengupta",
     description:
-      "PM across B2B SaaS, D2C, and e-commerce. B.Tech (Mech, 77.2%) + IIT Jodhpur MBA (71.7%, CAT 97.69). Discovery, growth, analytics.",
+      "Product manager across enterprise AI, B2B SaaS and D2C commerce. MBA, IIT Jodhpur (CGPA 7.17, CAT 97.69 percentile); B.Tech in Mechanical Engineering.",
   },
   "/experience": {
-    title: "Professional Background | Saswata S. Sengupta",
+    title: "Experience | Saswata S. Sengupta",
     description:
-      "PM experience across Upcore (AI agents), Sierra Living (D2C), LiveKeeping (B2B SaaS), and freelance growth consulting.",
+      "Product roles at Upcore Technologies (enterprise AI), LiveKeeping (B2B SaaS) and Sierra Living Concepts (D2C), plus freelance growth consulting.",
   },
   "/work": {
-    title: "Work | Saswata S. Sengupta — Case Studies & Product Work",
+    title: "Work | Saswata S. Sengupta",
     description:
       "Product cases, client demos and research across Upcore Technologies, LiveKeeping and Sierra Living Concepts, alongside independent builds.",
   },
   "/contact": {
     title: "Contact | Saswata S. Sengupta",
     description:
-      "Get in touch with Saswata S. Sengupta for collaborations, opportunities, or just to say hello.",
+      "Start a conversation with Saswata S. Sengupta about a product challenge, a collaboration or an opportunity.",
   },
   "/case-studies/cart-checkout": {
-    title: "Case Study: Cart & Checkout — –26% | Saswata S. Sengupta",
+    title: "Checkout abandonment down 26% | Saswata S. Sengupta",
     description:
-      "How I reduced cart abandonment from 73.1% to 53.9% through checkout instrumentation and three targeted fixes at Sierra Living Concepts.",
+      "How checkout instrumentation and three targeted fixes reduced checkout abandonment from 73.1% to 53.9% at Sierra Living Concepts.",
   },
   "/case-studies/category-discovery": {
-    title: "Case Study: Category Pages — +17% | Saswata S. Sengupta",
+    title: "Category page redesign: +17% | Saswata S. Sengupta",
     description:
-      "How a 4-week GA4 + Clarity audit fixed 30+ UX issues and lifted session-to-PDP-click conversion by 17% at Sierra Living Concepts.",
+      "A four-week GA4 and Clarity audit at Sierra Living Concepts fixed 30+ UX issues and lifted session-to-product-click conversion by 17%.",
   },
   "/case-studies/upcore-inventory-leveling": {
-    title: "Inventory Leveling Client Demo | Saswata S. Sengupta",
+    title: "Inventory leveling client demo | Saswata S. Sengupta",
     description:
       "An Upcore Technologies procurement demo connecting component demand, inventory and purchase timing, with mock data and 28 reconciliation tests.",
   },
   "/case-studies/upcore-discovery": {
-    title: "Discovery & Solution Delivery | Saswata S. Sengupta",
+    title: "Discovery and solution delivery | Saswata S. Sengupta",
     description:
       "Building discovery at Upcore Technologies: research, solution definition and end-to-end delivery management for 23+ clients.",
   },
   "/case-studies/upcore-lead-scoring": {
-    title: "Lead Qualification Framework | Saswata S. Sengupta",
+    title: "Lead qualification framework | Saswata S. Sengupta",
     description:
       "A five-dimension, 100-point qualification scorecard with Hot, Warm, Educate and Park tiers, applied to Upcore Technologies’ live pipeline.",
   },
   "/case-studies/lead-form": {
-    title: "Case Study: Lead Form Overhaul — +124% | Saswata S. Sengupta",
+    title: "Lead form rebuild: +124% | Saswata S. Sengupta",
     description:
-      "Rebuilt Sierra Living Concepts' lead form with Material 3 — original UX work +105%; full rebuild +124% in 28 days.",
+      "Rebuilding Sierra Living Concepts’ lead form: the original UX work lifted conversion 105%, and the full rebuild raised submissions 124% in 28 days.",
   },
   "/case-studies/sierra-lead-allocation": {
-    title: "Lead Allocation & Routing | Saswata S. Sengupta",
+    title: "Lead allocation and routing | Saswata S. Sengupta",
     description:
-      "How I built Gold/Silver/Bronze lead routing at Sierra Living Concepts — 4 agents, 30-day pilot, 63.5% gold-source conversion.",
+      "Gold, Silver and Bronze lead routing at Sierra Living Concepts: four agents, a 30-day pilot and 63.5% conversion from the Gold source.",
   },
   "/case-studies/livekeeping-compliance-gap": {
-    title: "Compliance Adoption Gap — 17:1 | Saswata S. Sengupta",
+    title: "Compliance adoption gap: 17:1 | Saswata S. Sengupta",
     description:
-      "How I diagnosed a 17:1 gap between Tally and LiveKeeping for PRO+ compliance usage — and built the executive case that changed the roadmap.",
+      "Diagnosing a 17:1 gap between Tally and LiveKeeping in PRO+ compliance usage, and the executive case that changed the roadmap.",
   },
   "/case-studies/livekeeping-send-greetings": {
-    title: "Send Greetings + Nano Banana AI | Saswata S. Sengupta",
+    title: "Send Greetings with image AI | Saswata S. Sengupta",
     description:
-      "How I integrated Nano Banana AI into LiveKeeping's Pro+ Send Greetings — geo-segmented festival calendar, AI greeting cards, +168% engagement.",
+      "Reviving LiveKeeping’s Pro+ Send Greetings with a regional festival calendar and AI greeting cards: engagement up 168% in six weeks.",
   },
   "/case-studies/livekeeping-notifications": {
-    title: "Push Notification Strategy | Saswata S. Sengupta",
+    title: "Push notification strategy | Saswata S. Sengupta",
     description:
-      "Built LiveKeeping's push notification system from scratch — 27+ triggers, P0-P3 priority queue, 3-slot daily cap, 5 Indian regions.",
+      "LiveKeeping’s push notification system, built from scratch: 27+ triggers, a P0–P3 priority queue, a three-slot daily cap and five regions.",
   },
   "/case-studies/livekeeping-report-automation": {
-    title: "Daily Report Automation | Saswata S. Sengupta",
+    title: "Daily report automation | Saswata S. Sengupta",
     description:
-      "Automated LiveKeeping's daily metrics report — Kibana, MongoDB, and GA4 unified into Google Sheets, auto-populated at 11 AM via Apps Script.",
+      "LiveKeeping’s daily metrics report, automated: Kibana, MongoDB and GA4 combined in Google Sheets and filled at 11 AM by Apps Script.",
   },
 };
 
@@ -125,7 +125,7 @@ const PageMeta = ({ title, description, noindex = false, image }) => {
       <link
         rel="alternate"
         type="application/rss+xml"
-        title="Saswata S. Sengupta — Blog"
+        title="Writing by Saswata S. Sengupta"
         href="https://saswatasg.com/feed.xml"
       />
       {noindex && <meta name="robots" content="noindex" />}
@@ -136,7 +136,7 @@ const PageMeta = ({ title, description, noindex = false, image }) => {
       <meta property="og:image" content={ogImage} />
       <meta
         property="og:image:alt"
-        content="Saswata S. Sengupta — Product Manager"
+        content="Saswata S. Sengupta, Product Manager"
       />
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content="Saswata S. Sengupta" />
@@ -148,7 +148,7 @@ const PageMeta = ({ title, description, noindex = false, image }) => {
       <meta name="twitter:image" content={ogImage} />
       <meta
         name="twitter:image:alt"
-        content="Saswata S. Sengupta — Product Manager"
+        content="Saswata S. Sengupta, Product Manager"
       />
       <meta name="twitter:site" content="@saswatasg" />
       <meta name="twitter:creator" content="@saswatasg" />

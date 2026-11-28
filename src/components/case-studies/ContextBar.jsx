@@ -5,9 +5,9 @@ const ContextBar = ({ company, period, tags = [] }) => (
     <span className="inline-flex items-center px-3 py-1 rounded-lg bg-ink text-white text-xs font-bold border-2 border-white/20">
       {company}
     </span>
-    <span className="text-[10px] font-bold text-ink/40 uppercase tracking-wider">{period}</span>
+    <span className="text-[11px] font-bold text-ink/60 uppercase tracking-wider">{period}</span>
     {tags.map((tag, i) => (
-      <span key={i} className="text-[10px] font-bold text-ink/30 uppercase tracking-wider">
+      <span key={i} className="text-[11px] font-bold text-ink/60 uppercase tracking-wider">
         {i > 0 && <span className="mx-1 text-ink/20">·</span>}{tag}
       </span>
     ))}

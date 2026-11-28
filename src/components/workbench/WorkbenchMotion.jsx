@@ -5,7 +5,6 @@ import {
   useScroll,
   useSpring,
   useReducedMotion,
-  useMotionValue,
 } from "framer-motion";
 import { List, ArrowUp } from "lucide-react";
 
@@ -14,27 +13,8 @@ export default function WorkbenchMotion() {
   const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 160, damping: 30 });
-  const x = useMotionValue(0),
-    y = useMotionValue(0);
   const [headings, setHeadings] = useState([]);
   const reading = /^\/(case-studies\/|blog\/)/.test(location.pathname);
-  useEffect(() => {
-    if (reduced || !matchMedia("(pointer: fine)").matches) return;
-    const glowTargets =
-      ".wb-button, .wb-nav-cta, .wb-shelf-explore, .wb-page-button, .wb-mobile-talk";
-    const move = (e) => {
-      x.set(e.clientX);
-      y.set(e.clientY);
-      const button = e.target.closest?.(glowTargets);
-      if (button) {
-        const rect = button.getBoundingClientRect();
-        button.style.setProperty("--glow-x", `${e.clientX - rect.left}px`);
-        button.style.setProperty("--glow-y", `${e.clientY - rect.top}px`);
-      }
-    };
-    window.addEventListener("pointermove", move, { passive: true });
-    return () => window.removeEventListener("pointermove", move);
-  }, [reduced, x, y]);
   useEffect(() => {
     setHeadings([]);
     if (!reading) return;
@@ -64,13 +44,6 @@ export default function WorkbenchMotion() {
         style={{ scaleX: reduced ? scrollYProgress : progress }}
         aria-hidden="true"
       />
-      {!reduced && (
-        <motion.div
-          className="wb-pointer-glow"
-          style={{ x, y }}
-          aria-hidden="true"
-        />
-      )}
       {reading && headings.length > 0 && (
         <details className="wb-page-outline" key={location.pathname}>
           <summary>

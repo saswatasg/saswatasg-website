@@ -1,5 +1,4 @@
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import PageHeader, { PageEnd } from "@/components/workbench/PageHeader";
 import PageMeta from "@/components/PageMeta";
@@ -30,7 +29,6 @@ export default function Builds() {
   const setFilter = (value) => {
     setSearchParams(value === "current" ? {} : { filter: value });
   };
-  const reduced = useReducedMotion();
   const projects = openSourceProjects.filter((p) =>
     filter === "current" ? p.group !== "archive" : p.group === filter,
   );
@@ -45,7 +43,7 @@ export default function Builds() {
           label="Builds"
           variant="builds"
           title="Ideas, made tangible."
-          description="Independent products, open-source tools and client demos. Explore the problem behind each build—and the stage it has reached."
+          description="Independent products, open-source tools and client demos. See the problem behind each build and the stage it has reached."
         />
         <div className="wb-filter-row" role="group" aria-label="Filter builds">
           {[
@@ -66,14 +64,10 @@ export default function Builds() {
         </div>
         <div className="wb-lab-grid">
           {projects.map((p, i) => (
-            <motion.article
+            <article
               id={p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
               className="wb-surface wb-lab-card"
               key={p.name}
-              initial={reduced ? false : { opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: (i % 2) * 0.05 }}
             >
               <div
                 className="wb-lab-card-visual"
@@ -135,7 +129,7 @@ export default function Builds() {
                   )}
                 </div>
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
         <PageEnd />

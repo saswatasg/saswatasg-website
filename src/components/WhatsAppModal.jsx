@@ -2,8 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, MessageSquare, Copy, ExternalLink } from 'lucide-react';
 
-const WhatsAppModal = () => {
-  const [isOpen, setIsOpen] = useState(false);
+// Loaded on first request; `initialOpen` covers the request that loaded it.
+const WhatsAppModal = ({ initialOpen = false }) => {
+  const [isOpen, setIsOpen] = useState(initialOpen);
 
   useEffect(() => {
     const handler = () => setIsOpen(true);

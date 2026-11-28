@@ -4,7 +4,6 @@ import {
   motion,
   AnimatePresence,
   useScroll,
-  useSpring,
   useReducedMotion,
   useMotionValueEvent,
 } from "framer-motion";
@@ -31,8 +30,7 @@ export default function Header() {
     setOpen(false);
     openScheduleBooking();
   };
-  const { scrollY, scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 100, damping: 28 });
+  const { scrollY } = useScroll();
   // Slide away while reading down; come back on any scroll up, near the top,
   // while the menu is open or while focus is inside the navigation.
   useMotionValueEvent(scrollY, "change", (current) => {
@@ -108,7 +106,7 @@ export default function Header() {
         <Link
           to="/"
           className="wb-brand"
-          aria-label="Saswata S. Sengupta — home"
+          aria-label="Saswata S. Sengupta, home"
           aria-current={location.pathname === "/" ? "page" : undefined}
         >
           <Home size={20} />
@@ -159,11 +157,6 @@ export default function Header() {
           </motion.nav>
         )}
       </AnimatePresence>
-      <motion.div
-        className="wb-nav-progress"
-        aria-hidden="true"
-        style={{ scaleX: reduced ? scrollYProgress : progress }}
-      />
     </header>
   );
 }

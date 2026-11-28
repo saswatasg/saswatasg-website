@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { useEntrance } from "@/utils/landing";
 import { ArrowLeft } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
 import {
@@ -12,17 +13,18 @@ import ContextBar from "@/components/case-studies/ContextBar";
 import BottomNav from "@/components/case-studies/BottomNav";
 
 const LiveKeepingReportAutomation = () => {
+  const enter = useEntrance();
   return (
     <motion.div
       variants={containerVariants}
-      initial="hidden"
+      initial={enter ? "hidden" : false}
       animate="visible"
       className="max-w-[1200px] mx-auto px-4 md:px-6 pt-24 md:pt-32 pb-16"
     >
       <PageMeta />
       <Link
         to="/work"
-        className="inline-flex items-center gap-1.5 text-sm font-bold text-ink/50 hover:text-ink mb-8 transition-colors group"
+        className="inline-flex items-center gap-1.5 text-sm font-bold text-ink/60 hover:text-ink mb-8 transition-colors group"
       >
         <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
         Back to all case studies
@@ -77,7 +79,7 @@ const LiveKeepingReportAutomation = () => {
                 {m.value}
               </div>
               <p className="text-xs font-bold text-ink/80 mt-1">{m.label}</p>
-              <p className="text-[10px] text-ink/50 mt-0.5">{m.sub}</p>
+              <p className="text-[11px] text-ink/80 mt-0.5">{m.sub}</p>
             </div>
           ))}
         </div>
@@ -88,7 +90,7 @@ const LiveKeepingReportAutomation = () => {
         className="mt-6 bg-white border-2 border-black rounded-xl p-4 flex flex-col md:flex-row gap-4 text-sm font-medium text-ink/70"
       >
         <span>
-          Role: Associate PM — Identified need, designed architecture, built the
+          Role: Associate PM · Identified need, designed architecture, built the
           workflow and coordinated delivery
         </span>
         <span className="hidden md:block">|</span>
@@ -102,20 +104,20 @@ const LiveKeepingReportAutomation = () => {
 
       {/* SECTION 1: THE PROBLEM */}
       <div className="mt-8">
-        <h2 className="text-xs font-black text-ink/40 uppercase tracking-widest mb-4">
+        <h2 className="text-xs font-black text-ink/60 uppercase tracking-widest mb-4">
           BEFORE STATE
         </h2>
 
         <Card>
           <p className="text-sm md:text-base text-ink/80 font-medium leading-relaxed">
             Every morning, someone on the team was manually pulling numbers from
-            three separate systems — Kibana for compliance event logs, MongoDB
+            three separate systems: Kibana for compliance event logs, MongoDB
             for user tier counts, Google Analytics 4 for feature-level
-            engagement — and entering them column by column into an Excel sheet.
+            engagement, and entering them column by column into an Excel sheet.
             The report had 88 rows across 6 sections and 25 date columns. It
             existed. It had to be filled every day. It took real time,
-            introduced copy-paste errors, and the data was always from yesterday
-            — by the time anyone read it, another 24 hours had passed.
+            introduced copy-paste errors, and the data was always from yesterday:
+            by the time anyone read it, another 24 hours had passed.
           </p>
         </Card>
 
@@ -140,10 +142,9 @@ const LiveKeepingReportAutomation = () => {
             <motion.div
               key={i}
               variants={itemVariants}
-              whileHover={{ scale: 1.005, y: -2 }}
               className="bg-lemon border-2 border-black rounded-2xl p-5"
             >
-              <p className="text-xs font-black text-ink/40 mb-1">{src.name}</p>
+              <p className="text-xs font-black text-ink/60 mb-1">{src.name}</p>
               <p className="text-sm text-ink/80 font-medium leading-relaxed">
                 {src.desc}
               </p>
@@ -153,7 +154,6 @@ const LiveKeepingReportAutomation = () => {
 
         <motion.div
           variants={itemVariants}
-          whileHover={{ scale: 1.005, y: -2 }}
           className="bg-white border-2 border-black rounded-xl p-5 mt-4"
         >
           <p className="text-sm text-ink/80 font-medium leading-relaxed">
@@ -167,13 +167,12 @@ const LiveKeepingReportAutomation = () => {
 
       {/* SECTION 2: THE ARCHITECTURE */}
       <div className="mt-8">
-        <h2 className="text-xs font-black text-ink/40 uppercase tracking-widest mb-4">
+        <h2 className="text-xs font-black text-ink/60 uppercase tracking-widest mb-4">
           WHAT I DESIGNED
         </h2>
 
         <motion.div
           variants={itemVariants}
-          whileHover={{ scale: 1.005, y: -2 }}
           className="bg-ink border-2 border-black rounded-2xl p-6"
         >
           <p className="text-white font-display font-black text-lg mb-4">
@@ -181,7 +180,7 @@ const LiveKeepingReportAutomation = () => {
             column.
           </p>
           <div className="bg-white/10 border border-white/20 rounded-xl p-4 font-mono text-sm text-white/80 leading-relaxed">
-            [Google Apps Script — Time-based trigger: 11 AM daily]
+            [Google Apps Script, time-based trigger: 11 AM daily]
             <br />
             &nbsp;&nbsp;&nbsp;&nbsp;↓
             <br />
@@ -206,7 +205,7 @@ const LiveKeepingReportAutomation = () => {
             <br />
             &nbsp;&nbsp;&nbsp;&nbsp;↓
             <br />
-            [Share updated sheet via email or Slack — optional]
+            [Share updated sheet via email or Slack, optional]
           </div>
         </motion.div>
 
@@ -231,10 +230,9 @@ const LiveKeepingReportAutomation = () => {
             <motion.div
               key={i}
               variants={itemVariants}
-              whileHover={{ scale: 1.005, y: -2 }}
               className="bg-white border-2 border-black rounded-xl p-5"
             >
-              <p className="text-xs font-black text-ink/40 mb-1">{src.name}</p>
+              <p className="text-xs font-black text-ink/60 mb-1">{src.name}</p>
               <p className="text-sm text-ink/70 font-medium leading-relaxed">
                 {src.desc}
               </p>
@@ -245,7 +243,7 @@ const LiveKeepingReportAutomation = () => {
 
       {/* SECTION 3: WHAT I BUILT */}
       <div className="mt-8">
-        <h2 className="text-xs font-black text-ink/40 uppercase tracking-widest mb-4">
+        <h2 className="text-xs font-black text-ink/60 uppercase tracking-widest mb-4">
           BUILD AND DELIVERY
         </h2>
 
@@ -259,10 +257,9 @@ const LiveKeepingReportAutomation = () => {
           </p>
 
           <motion.div
-            whileHover={{ scale: 1.005, y: -2 }}
             className="bg-blush border-2 border-black rounded-xl p-5"
           >
-            <p className="text-xs font-black text-ink/40 mb-2">
+            <p className="text-xs font-black text-ink/60 mb-2">
               Implementation sequencing
             </p>
             <div className="space-y-2">
@@ -285,10 +282,9 @@ const LiveKeepingReportAutomation = () => {
           </motion.div>
 
           <motion.div
-            whileHover={{ scale: 1.005, y: -2 }}
             className="bg-lemon border-2 border-black rounded-xl p-5 mt-4"
           >
-            <p className="text-xs font-black text-ink/40 mb-1">
+            <p className="text-xs font-black text-ink/60 mb-1">
               Why Apps Script not Python
             </p>
             <p className="text-sm text-ink/80 font-medium leading-relaxed">
@@ -305,7 +301,7 @@ const LiveKeepingReportAutomation = () => {
 
       {/* SECTION 4: IMPACT */}
       <div className="mt-8">
-        <h2 className="text-xs font-black text-ink/40 uppercase tracking-widest mb-4">
+        <h2 className="text-xs font-black text-ink/60 uppercase tracking-widest mb-4">
           WHAT THIS CHANGED
         </h2>
 
@@ -334,7 +330,6 @@ const LiveKeepingReportAutomation = () => {
             <motion.div
               key={i}
               variants={itemVariants}
-              whileHover={{ scale: 1.005, y: -2 }}
               className="bg-white border-2 border-black rounded-2xl p-5"
             >
               <p className="font-display font-black text-lg text-ink">
@@ -347,12 +342,11 @@ const LiveKeepingReportAutomation = () => {
 
         <motion.div
           variants={itemVariants}
-          whileHover={{ scale: 1.005, y: -2 }}
           className="bg-ink border-2 border-black rounded-2xl p-6 mt-4"
         >
           <p className="text-white text-sm md:text-base font-medium leading-relaxed">
             Internal tooling is underrated as a PM signal. Fixing a data
-            pipeline doesn&#39;t ship to users — but it gives the team faster,
+            pipeline doesn&#39;t ship to users, but it gives the team faster,
             more accurate information every single day. Compounded across a
             quarter, that&#39;s dozens of better-informed product decisions. I
             prioritised this because I could see how the manual process was
@@ -363,13 +357,12 @@ const LiveKeepingReportAutomation = () => {
 
       {/* SECTION 5: RETROSPECTIVE */}
       <div className="mt-8">
-        <p className="text-xs font-black text-ink/40 uppercase tracking-widest mb-4">
+        <p className="text-xs font-black text-ink/60 uppercase tracking-widest mb-4">
           RETROSPECTIVE
         </p>
 
         <motion.div
           variants={itemVariants}
-          whileHover={{ scale: 1.005, y: -2 }}
           className="bg-mint border-2 border-black rounded-2xl p-7"
         >
           <div className="space-y-4">

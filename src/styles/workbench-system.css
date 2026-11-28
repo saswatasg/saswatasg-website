@@ -148,7 +148,7 @@
   display: block;
 }
 .workbench-shell :is(.wb-section-heading, .wb-process-heading) > p {
-  margin: 14px 0 0;
+  margin: 16px 0 0;
   max-width: 640px;
 }
 .workbench-shell .wb-selected-work-bottom {
@@ -183,7 +183,7 @@
 .workbench-shell .wb-product-strip a {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   font-size: 14px;
   font-weight: 700;
   min-height: 44px;
@@ -244,7 +244,7 @@
   }
   .workbench-shell .wb-product-strip-links {
     flex-wrap: wrap;
-    gap: 4px 18px;
+    gap: 4px 20px;
   }
   .workbench-shell .wb-strip-explore {
     border-left: 0;
@@ -521,7 +521,7 @@
 }
 .workbench-shell .wb-preview-visual strong {
   display: block;
-  font-family: Satoshi, sans-serif;
+  font-family: var(--font-display);
   font-weight: 900;
   font-size: clamp(24px, 3vw, 40px);
   line-height: 1.1;
@@ -532,7 +532,7 @@
   display: block;
   font-size: 11px;
   font-weight: 700;
-  margin-top: 10px;
+  margin-top: 12px;
 }
 .workbench-shell .wb-project-result {
   display: flex;
@@ -553,7 +553,7 @@
   display: flex;
   flex-direction: column;
   flex: 1;
-  gap: 14px;
+  gap: 16px;
   background: var(--wb-paper, #f5f2ec);
 }
 .workbench-shell
@@ -727,8 +727,8 @@
 .workbench-shell .wb-hero-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 22px;
+  gap: 12px;
+  margin-top: 24px;
   grid-column: 1/-1;
 }
 .workbench-shell .wb-hero-actions .wb-button {
@@ -737,7 +737,7 @@
   min-height: 48px;
   width: 100%;
   font-size: 12px;
-  gap: 5px;
+  gap: 4px;
   white-space: nowrap;
 }
 .workbench-shell .wb-testimonials .wb-section-heading {
@@ -790,7 +790,7 @@
   font-size: clamp(42px, 5.5vw, 70px);
   line-height: 1.02;
   letter-spacing: -0.055em;
-  margin: 18px 0 24px;
+  margin: 20px 0 24px;
   font-weight: 900;
 }
 .workbench-shell :is(.wb-connect-hero, .wb-about-new) h1 em {
@@ -808,7 +808,7 @@
   gap: 8px;
   font-size: 12px;
   font-weight: 700;
-  margin-top: 22px;
+  margin-top: 24px;
 }
 .workbench-shell .wb-conversation-art {
   padding: 28px;
@@ -821,11 +821,11 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 24px 18px;
+  padding: 24px 20px;
   background: var(--wb-paper);
   border: var(--wb-border);
   box-shadow: var(--wb-shadow);
-  margin: 24px 22px 0 0;
+  margin: 24px 24px 0 0;
   transform: rotate(-3deg);
 }
 .workbench-shell .wb-art-message strong {
@@ -836,7 +836,7 @@
   background: var(--wb-gold);
   border: var(--wb-border);
   padding: 16px;
-  margin: 22px 0 0 30px;
+  margin: 24px 0 0 32px;
   transform: rotate(2deg);
   display: flex;
   gap: 12px;
@@ -846,7 +846,7 @@
   font-size: 25px;
 }
 .workbench-shell .wb-art-envelope {
-  margin-top: 22px;
+  margin-top: 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -877,7 +877,7 @@
 .workbench-shell .wb-booking-invite h2 {
   font-size: 30px;
   font-weight: 900;
-  margin: 6px 0;
+  margin: 8px 0;
   letter-spacing: -0.04em;
 }
 .workbench-shell .wb-booking-invite p {
@@ -948,7 +948,7 @@
 .workbench-shell .wb-connect-link small {
   display: block;
   font-size: 12px;
-  margin-top: 5px;
+  margin-top: 4px;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -1017,7 +1017,7 @@
   gap: 16px;
   align-items: center;
   text-align: left;
-  padding: 22px;
+  padding: 24px;
   min-height: 106px;
   border: var(--wb-border);
   background: var(--wb-surface);
@@ -1049,7 +1049,7 @@
 .workbench-shell .wb-chapter-tabs small {
   display: block;
   font-size: 12px;
-  margin-top: 6px;
+  margin-top: 8px;
 }
 .workbench-shell .wb-chapter-panel {
   padding: 28px;
@@ -1083,11 +1083,11 @@
 }
 .workbench-shell .wb-chapter-proof {
   border-block: 1px solid #0a0a0a50;
-  padding: 18px 0;
+  padding: 20px 0;
   margin: 24px 0 20px;
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 20px;
 }
 .workbench-shell .wb-chapter-proof strong {
   font-size: 29px;
@@ -1119,7 +1119,7 @@
   margin-bottom: 24px;
 }
 .workbench-shell .wb-builder-stack {
-  padding: 10px;
+  padding: 12px;
 }
 .workbench-shell .wb-builder-stack > a {
   display: block;
@@ -1132,7 +1132,7 @@
 .workbench-shell .wb-builder-stack > a + a {
   background: var(--wb-lilac);
   transform: rotate(2deg);
-  margin: 18px 0 0 24px;
+  margin: 20px 0 0 24px;
 }
 .workbench-shell .wb-builder-stack strong {
   display: block;
@@ -1159,13 +1159,13 @@
   padding: 24px;
 }
 .workbench-shell .wb-foundation-grid .wb-label {
-  margin-top: 22px;
+  margin-top: 24px;
 }
 .workbench-shell .wb-foundation-grid h3 {
   font-size: 20px;
   font-weight: 900;
   line-height: 1.25;
-  margin: 14px 0;
+  margin: 16px 0;
 }
 .workbench-shell .wb-foundation-grid p {
   font-size: 13px;
@@ -1180,7 +1180,7 @@
   display: flex;
   gap: 12px;
   align-items: center;
-  padding: 22px;
+  padding: 24px;
   font-weight: 800;
   cursor: pointer;
 }
@@ -1229,23 +1229,23 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  font-family: Inter, sans-serif;
+  font-family: var(--font-text);
   animation: booking-fade 0.2s ease;
 }
 .booking-heading {
   padding: 20px 24px;
   display: flex;
-  gap: 14px;
+  gap: 16px;
   align-items: center;
   background: #eee3bd;
   border-bottom: 2px solid #0a0a0a;
   flex: none;
 }
 .booking-heading h2 {
-  font-family: Satoshi, sans-serif;
+  font-family: var(--font-display);
   font-size: 25px;
   font-weight: 900;
-  margin: 0 0 5px;
+  margin: 0 0 4px;
 }
 .booking-heading p {
   font-size: 12px;
@@ -1284,7 +1284,7 @@
   top: 20px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   font-size: 13px;
   background: #f5f2ec;
   padding: 12px;
@@ -1305,7 +1305,7 @@
 .booking-footer a {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   font-weight: 800;
   text-decoration: underline;
 }
@@ -1331,7 +1331,7 @@
   .workbench-shell .wb-island,
   .workbench-shell .wb-island.is-expanded {
     height: 64px;
-    padding: 8px 9px;
+    padding: 8px 8px;
   }
   .workbench-shell .wb-island-row {
     height: 44px;
@@ -1349,7 +1349,7 @@
     flex-wrap: wrap;
   }
   .workbench-shell .wb-booking-invite .wb-page-button {
-    margin-left: 90px;
+    margin-left: 92px;
   }
   .workbench-shell .wb-chapter-layout {
     grid-template-columns: 1fr;
@@ -1359,7 +1359,7 @@
     grid-template-columns: repeat(3, 1fr);
   }
   .workbench-shell .wb-chapter-tabs button {
-    padding: 14px;
+    padding: 16px;
     gap: 8px;
   }
   .workbench-shell .wb-chapter-tabs button > span,
@@ -1381,7 +1381,7 @@
     gap: 28px;
   }
   .workbench-shell .wb-connect-hero {
-    margin-bottom: 30px;
+    margin-bottom: 32px;
   }
   .workbench-shell .wb-connect-hero h1,
   .workbench-shell .wb-about-new .wb-about-intro h1 {
@@ -1394,7 +1394,7 @@
     padding: 20px;
   }
   .workbench-shell .wb-art-message {
-    padding: 18px 14px;
+    padding: 20px 16px;
     margin-right: 8px;
   }
   .workbench-shell .wb-art-message strong {
@@ -1405,7 +1405,7 @@
   }
   .workbench-shell .wb-booking-invite {
     padding: 20px;
-    gap: 14px;
+    gap: 16px;
   }
   .workbench-shell .wb-invite-icon {
     width: 48px;
@@ -1416,12 +1416,12 @@
     min-width: 0;
   }
   .workbench-shell .wb-booking-invite .wb-page-button {
-    margin: 6px 0 0;
+    margin: 8px 0 0;
     width: 100%;
     justify-content: center;
   }
   .workbench-shell .wb-contact-main > section > div > div {
-    padding: 22px;
+    padding: 24px;
   }
   .workbench-shell .wb-connect-link {
     padding: 16px;
@@ -1440,7 +1440,7 @@
     margin-bottom: 48px;
   }
   .workbench-shell .wb-about-photo-note {
-    font-size: 9px;
+    font-size: 11px;
   }
   .workbench-shell .wb-chapter-tabs {
     display: flex;
@@ -1454,20 +1454,20 @@
     display: block;
   }
   .workbench-shell .wb-chapter-panel {
-    padding: 22px;
+    padding: 24px;
     min-height: 410px;
   }
   .workbench-shell .wb-chapter-proof {
     flex-direction: column;
     align-items: flex-start;
-    gap: 6px;
+    gap: 8px;
   }
   .workbench-shell .wb-about-builder {
     margin-block: 48px;
   }
   .workbench-shell .wb-foundation-grid {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 20px;
   }
   .workbench-shell .wb-learning-details summary {
     flex-wrap: wrap;
@@ -1485,8 +1485,8 @@
     box-shadow: 3px 3px 0 #0a0a0a;
   }
   .booking-heading {
-    padding: 14px;
-    gap: 10px;
+    padding: 16px;
+    gap: 12px;
   }
   .booking-heading > svg {
     display: none;
@@ -1498,7 +1498,7 @@
     height: 68dvh;
   }
   .booking-footer {
-    padding: 12px 14px;
+    padding: 12px 16px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1549,7 +1549,7 @@
   gap: 8px;
 }
 .workbench-shell .wb-shelf-heading h2 {
-  margin: 9px 0 0;
+  margin: 8px 0 0;
   font-size: 25px;
   line-height: 1.1;
   letter-spacing: -0.04em;
@@ -1560,7 +1560,7 @@
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  padding: 8px 14px;
+  padding: 8px 16px;
   border: var(--wb-border);
   background: var(--wb-gold);
   font-size: 12px;
@@ -1606,8 +1606,8 @@
 .workbench-shell .wb-shelf-status {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 10px;
+  gap: 8px;
+  font-size: 11px;
   font-weight: 700;
 }
 .workbench-shell .wb-shelf-status i {
@@ -1623,7 +1623,7 @@
   font-weight: 900;
   letter-spacing: -0.04em;
   line-height: 1.1;
-  margin: 10px 0;
+  margin: 12px 0;
 }
 .workbench-shell .wb-shelf-product p {
   font-size: 13px;
@@ -1635,7 +1635,7 @@
 .workbench-shell .wb-shelf-open {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   margin-top: 16px;
   font-size: 12px;
   font-weight: 800;
@@ -1676,7 +1676,7 @@
   margin-top: 16px;
   display: grid;
   grid-template-columns: 88px 1fr;
-  column-gap: 18px;
+  column-gap: 20px;
 }
 .workbench-shell .wb-note-preview img {
   grid-row: span 2;
@@ -1705,7 +1705,7 @@
     margin-top: 24px;
   }
   .workbench-shell .wb-shelf-heading {
-    padding: 18px;
+    padding: 20px;
     gap: 12px;
     flex-wrap: wrap;
   }
@@ -1713,18 +1713,18 @@
     font-size: 23px;
   }
   .workbench-shell .wb-shelf-heading .wb-label {
-    font-size: 9px;
+    font-size: 11px;
   }
   .workbench-shell .wb-shelf-explore {
     font-size: 11px;
-    padding-inline: 10px;
+    padding-inline: 12px;
   }
   .workbench-shell .wb-shelf-products {
     grid-template-columns: 1fr;
   }
   .workbench-shell .wb-shelf-product {
     grid-template-columns: 88px 1fr;
-    padding: 20px 18px;
+    padding: 20px 20px;
   }
   .workbench-shell .wb-shelf-product + .wb-shelf-product {
     border-left: 0;
@@ -1740,7 +1740,7 @@
     margin-top: 12px;
   }
   .workbench-shell[data-page-type="home"] .wb-selected-work {
-    padding-top: 42px;
+    padding-top: 44px;
   }
   .workbench-shell[data-page-type="home"] .wb-process {
     padding-top: 32px;
@@ -1776,7 +1776,7 @@
   justify-content: space-between;
   align-items: flex-end;
   gap: 24px;
-  padding: 30px;
+  padding: 32px;
 }
 .workbench-shell .wb-career-map-heading .wb-label {
   display: flex;
@@ -1807,7 +1807,7 @@
   min-height: 44px;
   border: var(--wb-border);
   background: var(--wb-gold);
-  padding: 8px 14px;
+  padding: 8px 16px;
   font-size: 12px;
   font-weight: 800;
 }
@@ -1815,7 +1815,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
-  padding: 16px 30px 28px;
+  padding: 16px 32px 28px;
   position: relative;
   isolation: isolate;
 }
@@ -1869,7 +1869,7 @@
 .workbench-shell .wb-career-year {
   font: 10px monospace;
   letter-spacing: 0.08em;
-  margin: 18px 0 8px;
+  margin: 20px 0 8px;
 }
 .workbench-shell .wb-career-track strong {
   font-size: 13px;
@@ -1877,12 +1877,12 @@
   font-weight: 800;
 }
 .workbench-shell .wb-career-track small {
-  font-size: 10px;
-  margin-top: 6px;
+  font-size: 11px;
+  margin-top: 8px;
 }
 .workbench-shell .wb-career-feature {
   border-top: var(--wb-border);
-  padding: 30px;
+  padding: 32px;
   background: var(--wb-panel-tone);
   min-height: 324px;
 }
@@ -1894,7 +1894,7 @@
 }
 .workbench-shell .wb-career-feature-meta > span:last-child {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   align-items: center;
   font-size: 11px;
 }
@@ -1928,7 +1928,7 @@
   font-size: 32px;
   line-height: 1.1;
   font-weight: 900;
-  margin: 14px 0;
+  margin: 16px 0;
   letter-spacing: -0.04em;
 }
 .workbench-shell .wb-career-proof > span:last-child {
@@ -1945,7 +1945,7 @@
 .workbench-shell .wb-career-map-caption {
   font-size: 11px;
   margin: 0;
-  padding: 16px 30px;
+  padding: 16px 32px;
   border-top: 1px solid #0a0a0a40;
   line-height: 1.6;
 }
@@ -1961,13 +1961,13 @@
   bottom: 22px;
   z-index: 100;
   color: #0a0a0a;
-  font-family: Inter, sans-serif;
+  font-family: var(--font-text);
 }
 .portfolio-guide-avatar {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 7px 13px 7px 7px;
+  gap: 12px;
+  padding: 8px 12px 8px 8px;
   border: 2px solid #0a0a0a;
   box-shadow: 4px 4px 0 #0a0a0a;
   background: #eee3bd;
@@ -1987,7 +1987,7 @@
   box-shadow: 4px 4px 0 #0a0a0a;
 }
 .portfolio-guide-nudge > button:first-child {
-  padding: 18px 28px 16px 16px;
+  padding: 20px 28px 16px 16px;
   font-size: 13px;
   line-height: 1.6;
   text-align: left;
@@ -1995,7 +1995,7 @@
 }
 .portfolio-guide-nudge > button:first-child span {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   align-items: center;
   font-size: 11px;
   font-weight: 800;
@@ -2023,7 +2023,7 @@
   box-shadow: 6px 6px 0 #0a0a0a;
   display: flex;
   flex-direction: column;
-  font-family: Inter, sans-serif;
+  font-family: var(--font-text);
   overflow: hidden;
 }
 .guide-panel-heading {
@@ -2038,7 +2038,7 @@
 .guide-panel-heading h2 {
   font-size: 15px;
   font-weight: 900;
-  margin: 0 0 5px;
+  margin: 0 0 4px;
 }
 .guide-panel-heading p {
   font-size: 11px;
@@ -2056,18 +2056,18 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 14px;
+  padding: 8px 16px;
   border-bottom: 1px solid #0a0a0a30;
   flex: none;
 }
 .guide-panel-tools > span {
-  font-size: 9px;
+  font-size: 11px;
   margin-right: auto;
 }
 .guide-panel-tools button {
   min-height: 32px;
   min-width: 32px;
-  font-size: 9px;
+  font-size: 11px;
   display: grid;
   place-items: center;
 }
@@ -2079,10 +2079,10 @@
   padding: 16px;
 }
 .guide-message {
-  padding: 14px;
+  padding: 16px;
   background: #dfe7ed;
   border: 1px solid #0a0a0a;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 .guide-message.is-user {
   background: #eee3bd;
@@ -2116,7 +2116,7 @@
 }
 .guide-suggestions {
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 .guide-suggestions button {
   display: flex;
@@ -2153,7 +2153,7 @@
   background: #fffdfa;
   border: 1px solid #0a0a0a;
   border-radius: 0;
-  padding: 10px;
+  padding: 12px;
   font-size: 13px;
 }
 .guide-compose button {
@@ -2168,7 +2168,7 @@
   opacity: 0.35;
 }
 .guide-disclosure {
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.5;
   margin: 0;
   padding: 0 12px 12px;
@@ -2190,7 +2190,7 @@
 }
 @media (max-width: 700px) {
   .workbench-shell .wb-career-map-heading {
-    padding: 22px;
+    padding: 24px;
     align-items: flex-start;
     flex-wrap: wrap;
   }
@@ -2203,13 +2203,13 @@
   }
   .workbench-shell .wb-career-map-hint {
     margin: 0;
-    font-size: 10px;
+    font-size: 11px;
   }
   .workbench-shell .wb-career-track {
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x proximity;
-    padding: 16px 22px 22px;
+    padding: 16px 24px 24px;
     gap: 16px;
   }
   .workbench-shell .wb-career-track button {
@@ -2223,7 +2223,7 @@
     left: 38px;
   }
   .workbench-shell .wb-career-feature {
-    padding: 22px;
+    padding: 24px;
     min-height: 490px;
   }
   .workbench-shell .wb-career-feature-main {
@@ -2239,7 +2239,7 @@
     font-size: 28px;
   }
   .workbench-shell .wb-career-map-caption {
-    padding: 14px 22px;
+    padding: 16px 24px;
   }
   .guide-compose input {
     font-size: 16px;
@@ -2250,7 +2250,7 @@
   }
   .portfolio-guide-avatar {
     min-height: 56px;
-    padding: 5px 9px 5px 5px;
+    padding: 4px 8px 4px 4px;
   }
   .guide-avatar-art {
     width: 40px;
@@ -2351,13 +2351,12 @@
   width: 100px;
   height: 108px;
   transition: filter 0.25s;
-  animation: guide-character-float 5s ease-in-out infinite;
   filter: drop-shadow(1px 3px 0 #0a0a0a18);
 }
 .portfolio-guide-avatar:hover .chat-sprite-avatar {
   animation: guide-character-greeting 0.65s ease-in-out 1;
   transform: none;
-  filter: drop-shadow(0 0 7px #e3b44270);
+  filter: drop-shadow(1px 3px 0 #0a0a0a30);
 }
 .guide-avatar-art[data-state="attention"] {
   animation: guide-character-greeting 1.8s ease-in-out infinite;
@@ -2438,7 +2437,7 @@
 }
 .workbench-shell .wb-career-feature {
   min-height: 290px;
-  padding: 24px 30px;
+  padding: 24px 32px;
   border-top: 0;
 }
 .workbench-shell .wb-process-detail {
@@ -2454,29 +2453,29 @@
 .workbench-shell .wb-process-play {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   margin-left: auto;
   min-height: 40px;
-  padding: 8px 10px;
+  padding: 8px 12px;
   border: var(--wb-border);
   background: var(--wb-paper);
   font-size: 11px;
   font-weight: 800;
 }
 .workbench-shell .wb-role-card {
-  padding: 26px;
+  padding: 28px;
   gap: 28px;
 }
 .workbench-shell .wb-role-context {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   font-size: 14px;
   line-height: 1.7;
 }
 .workbench-shell .wb-role-points {
-  gap: 10px;
+  gap: 12px;
 }
 .workbench-shell .wb-role-points li {
-  padding-top: 10px;
+  padding-top: 12px;
   gap: 12px;
 }
 .workbench-shell .wb-role-points p {
@@ -2487,9 +2486,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 20px;
   min-height: 44px;
-  margin-top: 14px;
+  margin-top: 16px;
   border: var(--wb-border);
   background: var(--wb-paper);
   padding: 8px 12px;
@@ -2513,18 +2512,18 @@
   }
   .workbench-shell .wb-role-points li {
     grid-template-columns: 1fr;
-    gap: 6px;
+    gap: 8px;
   }
   .workbench-shell .wb-role-metric {
     width: fit-content;
-    padding: 4px 7px;
+    padding: 4px 8px;
   }
   .workbench-shell .wb-role-meta h2 {
-    margin-top: 10px;
+    margin-top: 12px;
   }
   .workbench-shell .wb-role-links {
     gap: 8px;
-    margin-top: 14px;
+    margin-top: 16px;
   }
 }
 
@@ -2574,7 +2573,7 @@
   }
   .workbench-shell .wb-mobile-hero-intro p {
     max-width: 340px;
-    margin: 9px auto 0;
+    margin: 8px auto 0;
     font-size: 14px;
     line-height: 1.65;
     color: var(--wb-ink);
@@ -2610,7 +2609,7 @@
     grid-row: 4;
     height: 196px;
     min-width: 0;
-    padding: 12px 14px 0;
+    padding: 12px 16px 0;
     border: var(--wb-border);
     box-shadow: 3px 3px 0 var(--wb-ink);
     color: var(--wb-ink);
@@ -2623,12 +2622,12 @@
   }
   .workbench-shell .wb-mobile-hero-slide .wb-label {
     display: block;
-    font-size: 9px;
+    font-size: 11px;
     line-height: 1.5;
     letter-spacing: 0.6px;
   }
   .workbench-shell .wb-mobile-hero-slide h2 {
-    margin: 7px 0 6px;
+    margin: 8px 0 8px;
     font-size: 20px;
     line-height: 1.16;
     letter-spacing: -0.6px;
@@ -2679,7 +2678,7 @@
   .workbench-shell .wb-mobile-hero-deck > .wb-slide-progress {
     flex: none;
     height: 3px;
-    margin: 0 -14px;
+    margin: 0 -16px;
     width: auto;
   }
 }
@@ -2853,7 +2852,7 @@
   flex-wrap: wrap;
   gap: 8px 16px;
   border-block: 1px solid #0a0a0a35;
-  padding: 10px 0;
+  padding: 12px 0;
   font-size: 11px;
   line-height: 1.5;
 }
@@ -2895,7 +2894,7 @@
   line-height: 1.55;
 }
 .workbench-shell .wb-role-card-compact .wb-role-links {
-  margin-top: 14px;
+  margin-top: 16px;
 }
 .workbench-shell .wb-approach-principle strong {
   font-size: 20px;
@@ -2932,17 +2931,17 @@
 }
 @media (max-width: 699px) {
   .workbench-shell .wb-role-card-compact {
-    padding: 18px;
+    padding: 20px;
     gap: 16px;
   }
   .workbench-shell .wb-role-card-compact .wb-role-meta {
-    padding-bottom: 14px;
+    padding-bottom: 16px;
   }
   .workbench-shell .wb-role-card-compact .wb-role-points p {
     font-size: 14px;
   }
   .workbench-shell .wb-role-card-compact .wb-role-points li {
-    padding-bottom: 10px;
+    padding-bottom: 12px;
   }
   .workbench-shell .wb-role-card-compact .wb-role-metric {
     font-size: 11px;
@@ -2950,11 +2949,11 @@
   .workbench-shell .wb-process-detail {
     min-height: 510px;
     height: auto;
-    padding: 22px 18px;
+    padding: 24px 20px;
   }
   .workbench-shell .wb-process-detail h3 {
     font-size: 27px;
-    margin-top: 18px;
+    margin-top: 20px;
   }
   .workbench-shell .wb-process-description {
     font-size: 14px;
@@ -2963,11 +2962,11 @@
   .workbench-shell .wb-process-art {
     height: 120px;
     min-height: 120px;
-    margin-block: 18px;
+    margin-block: 20px;
   }
   .workbench-shell .wb-process-output {
     padding-block: 12px;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
   .workbench-shell .wb-process-output strong {
     font-size: 19px;
@@ -2996,26 +2995,26 @@
 }
 .booking-help button {
   min-height: 36px;
-  padding: 6px 10px;
+  padding: 8px 12px;
   border: 1px solid #0a0a0a;
   background: #eee3bd;
   font-weight: 700;
 }
 .workbench-shell [id] {
-  scroll-margin-top: 110px;
+  scroll-margin-top: 112px;
 }
 .workbench-shell .wb-role-card-compact .wb-role-meta h2 {
   margin-bottom: 8px;
 }
 .workbench-shell .wb-role-card-compact .wb-role-meta h3 {
-  margin-block: 6px;
+  margin-block: 8px;
 }
 @media (max-width: 699px) {
   .workbench-shell .wb-role-card-compact .wb-role-meta h2 {
     font-size: 23px;
   }
   .workbench-shell .wb-role-card-compact .wb-role-points li {
-    padding: 6px 0;
+    padding: 8px 0;
   }
 }
 /* The inner panel owns spacing; avoid nesting two padded card containers. */
@@ -3024,7 +3023,7 @@
 }
 .workbench-shell .wb-process-detail-inner {
   min-height: 560px;
-  padding: 26px;
+  padding: 28px;
 }
 @media (max-width: 699px) {
   .workbench-shell .wb-process-detail {
@@ -3040,7 +3039,7 @@
   .workbench-shell .wb-process-art {
     height: 140px;
     min-height: 140px;
-    margin-block: 14px;
+    margin-block: 16px;
     padding: 12px;
   }
   .workbench-shell .wb-readout-sketch > svg {
@@ -3054,7 +3053,7 @@
     margin-top: 12px;
   }
   .workbench-shell .wb-process-output {
-    padding-block: 10px;
+    padding-block: 12px;
     margin-bottom: 8px;
   }
   .workbench-shell .wb-process-output p {
@@ -3096,9 +3095,9 @@
   height: clamp(64px, 11vw, 150px);
   margin: 0 0 44px;
   background-color: rgba(245, 242, 236, 0.34);
-  -webkit-mask: url("/assets/kolkata-skyline.svg") center bottom / auto 100%
+  -webkit-mask: url("../assets/kolkata-skyline.svg") center bottom / auto 100%
     no-repeat;
-  mask: url("/assets/kolkata-skyline.svg") center bottom / auto 100% no-repeat;
+  mask: url("../assets/kolkata-skyline.svg") center bottom / auto 100% no-repeat;
 }
 
 /* One Bengali fish between two lines of water, above the personal note. */

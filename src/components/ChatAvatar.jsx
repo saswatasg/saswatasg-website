@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
+import poses from "@/assets/img/chat-avatar-poses.webp";
 
 // Animate a background-removed version of the supplied character sheet.
 // Each viewBox isolates one complete pose, including its original shadow.
@@ -17,7 +18,7 @@ export default function ChatAvatar({ state = "idle", className = "" }) {
   const sequence = sequences[state] || sequences.idle;
   useEffect(() => {
     setStep(0);
-    if (reduced || state === "error") return;
+    if (reduced || state === "error" || state === "idle") return;
     const timer = setInterval(
       () => setStep((s) => (s + 1) % sequence.length),
       state === "listening" ? 350 : state === "attention" ? 180 : 240,
@@ -39,9 +40,11 @@ export default function ChatAvatar({ state = "idle", className = "" }) {
         preserveAspectRatio="xMidYMid meet"
       >
         <image
-          href="/assets/chat/avatar-states-transparent.png"
-          width="1536"
-          height="1024"
+          href={poses}
+          x="16"
+          y="528"
+          width="1494"
+          height="464"
         />
       </svg>
     </span>

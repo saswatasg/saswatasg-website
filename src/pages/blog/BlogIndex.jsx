@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
 import PageHeader, { PageEnd } from "@/components/workbench/PageHeader";
@@ -9,7 +8,6 @@ import { posts, PILLAR_META, formatDate, toIsoDate } from "@/data/blogPosts";
 const SITE_URL = "https://saswatasg.com";
 export default function BlogIndex() {
   const [pillar, setPillar] = useState("all");
-  const reduced = useReducedMotion();
   const filtered =
     pillar === "all" ? posts : posts.filter((p) => p.pillar === pillar);
   return (
@@ -25,7 +23,7 @@ export default function BlogIndex() {
             "@context": "https://schema.org",
             "@type": "Blog",
             "@id": `${SITE_URL}/blog`,
-            name: "Saswata S. Sengupta — Blog",
+            name: "Writing by Saswata S. Sengupta",
             description:
               "Product decisions, delivered work, research methods and experiments.",
             url: `${SITE_URL}/blog`,
@@ -70,12 +68,8 @@ export default function BlogIndex() {
         </p>
         <div className="wb-lab-grid">
           {filtered.map((post, i) => (
-            <motion.div
+            <div
               key={post.slug}
-              initial={reduced ? false : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: (i % 2) * 0.05 }}
             >
               <Link
                 className="wb-surface wb-blog-card"
@@ -90,7 +84,10 @@ export default function BlogIndex() {
                     alt=""
                     width="1000"
                     height="600"
-                    loading="lazy"
+                    loading={i < 2 ? "eager" : "lazy"}
+                    // React 18 only forwards the lowercase HTML attribute.
+                    // eslint-disable-next-line react/no-unknown-property
+                    fetchpriority={i === 0 ? "high" : undefined}
                   />
                 </div>
                 <div className="wb-blog-card-copy">
@@ -112,7 +109,7 @@ export default function BlogIndex() {
                   </span>
                 </div>
               </Link>
-            </motion.div>
+            </div>
           ))}
         </div>
         <PageEnd title="An idea worth discussing?" />

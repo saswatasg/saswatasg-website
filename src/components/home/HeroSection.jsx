@@ -2,8 +2,6 @@ import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import {
   motion,
-  useMotionValue,
-  useSpring,
   useTransform,
   useScroll,
   useReducedMotion,
@@ -14,8 +12,8 @@ import { trackEvent } from "@/utils/analytics";
 import ImpactEvidence from "./ImpactEvidence";
 import BuildsBento from "./BuildsBento";
 import { PositionCard, OutcomeCard, MobileHeroCard } from "./HeroCards";
+import PortraitImage from "@/components/PortraitImage";
 
-const ease = [0.22, 1, 0.36, 1];
 function Burst({ className = "" }) {
   return (
     <svg viewBox="0 0 200 200" className={className} aria-hidden="true">
@@ -29,21 +27,6 @@ function Burst({ className = "" }) {
 export default function HeroSection({ bannerDismissed, onDismissBanner }) {
   const root = useRef(null);
   const reduced = useReducedMotion();
-  const pointerX = useMotionValue(0),
-    pointerY = useMotionValue(0);
-  const x = useSpring(pointerX, { stiffness: 100, damping: 22 });
-  const y = useSpring(pointerY, { stiffness: 100, damping: 22 });
-  const rotateX = useTransform(y, [-1, 1], [4, -4]);
-  const rotateY = useTransform(x, [-1, 1], [-5, 5]);
-  const backX = useTransform(x, [-1, 1], [-15, 15]);
-  const backY = useTransform(y, [-1, 1], [-12, 12]);
-  const panelX = useTransform(x, [-1, 1], [5, -5]);
-  const { scrollYProgress } = useScroll({
-    target: root,
-    offset: ["start start", "end start"],
-  });
-  const nameY = useTransform(scrollYProgress, [0, 1], [0, 95]);
-  const portraitY = useTransform(scrollYProgress, [0, 1], [0, -35]);
   // As the hero scrolls away, its paper sheet bends into an angled frame and
   // the build lab slides over it. The hero itself is sticky, so progress is
   // measured on the wrapper that scrolls normally.
@@ -82,33 +65,13 @@ export default function HeroSection({ bannerDismissed, onDismissBanner }) {
     observer.observe(hero);
     return () => observer.disconnect();
   }, []);
-  const move = (event) => {
-    if (reduced || event.pointerType !== "mouse") return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    pointerX.set(((event.clientX - rect.left) / rect.width) * 2 - 1);
-    pointerY.set(((event.clientY - rect.top) / rect.height) * 2 - 1);
-  };
-  const arrive = (delay) => ({
-    initial: reduced ? false : { opacity: 0, y: 24 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.65, delay: reduced ? 0 : delay, ease },
-  });
   return (
     <>
       <div
         ref={layers}
-        className={`wb-hero-layers ${reduced ? "" : "is-layered"}`}
+        className="wb-hero-layers is-layered"
       >
-        <section
-          ref={root}
-          className="wb-hero"
-          onPointerMove={move}
-          onPointerLeave={() => {
-            pointerX.set(0);
-            pointerY.set(0);
-          }}
-          aria-label="Meet Saswata"
-        >
+        <section ref={root} className="wb-hero" aria-label="Meet Saswata">
           <motion.div
             className="wb-hero-sheet-wrap"
             aria-hidden="true"
@@ -123,33 +86,25 @@ export default function HeroSection({ bannerDismissed, onDismissBanner }) {
             className="wb-hero-inner"
             style={reduced ? undefined : { scale: contentScale }}
           >
-            <motion.div {...arrive(0.08)} className="wb-edition">
+            <div className="wb-edition">
               <span>PRODUCT MANAGER</span>
               <span>ENTERPRISE AI / SAAS / COMMERCE</span>
-            </motion.div>
-            <motion.div
-              className="wb-masthead"
-              style={reduced ? {} : { y: nameY }}
-              {...arrive(0.12)}
-            >
+            </div>
+            <div className="wb-masthead">
               <h1>
                 <span>SASWATA</span>
                 <span className="sr-only">
                   {" "}
-                  S. Sengupta — Product Manager, AI &amp; Growth
+                  S. Sengupta, Product Manager, AI &amp; Growth
                 </span>
               </h1>
-            </motion.div>
+            </div>
             <div className="wb-hero-stage">
-              <motion.div
-                className="wb-hero-left"
-                style={reduced ? {} : { x: panelX }}
-                {...arrive(0.35)}
-              >
+              <div className="wb-hero-left">
                 <div className="wb-mobile-hero-intro">
                   <h2>Product Manager</h2>
                   <p>
-                    I turn complex problems into useful products—from discovery
+                    I turn complex problems into useful products, from discovery
                     to delivery.
                   </p>
                 </div>
@@ -173,50 +128,29 @@ export default function HeroSection({ bannerDismissed, onDismissBanner }) {
                   </Link>
                 </div>
                 <MobileHeroCard />
-              </motion.div>
-              <motion.div
-                className="wb-portrait-stage"
-                {...arrive(0.24)}
-                style={reduced ? {} : { y: portraitY }}
-              >
-                <motion.div
-                  className="wb-portrait-burst"
-                  style={reduced ? {} : { x: backX, y: backY }}
-                >
+              </div>
+              <div className="wb-portrait-stage">
+                <div className="wb-portrait-burst">
                   <Burst />
-                </motion.div>
-                <motion.figure
-                  className="wb-editorial-portrait"
-                  style={{
-                    rotate: -2,
-                    ...(reduced ? {} : { rotateX, rotateY }),
-                  }}
-                >
+                </div>
+                <figure className="wb-editorial-portrait">
                   <div className="wb-portrait-photo">
                     <span className="wb-portrait-disc" aria-hidden="true" />
-                    <img
-                      src="/assets/portrait.png"
+                    <PortraitImage
+                      priority
                       alt="Saswata S. Sengupta wearing round glasses and a black shirt"
-                      width="1254"
-                      height="1254"
-                      loading="eager"
-                      fetchPriority="high"
                     />
                   </div>
                   <figcaption>
                     <span>SASWATA S. SENGUPTA</span>
                     <span>BASED IN KOLKATA ↗</span>
                   </figcaption>
-                </motion.figure>
+                </figure>
                 <span className="wb-portrait-tag">
                   Curiosity → clarity → shipped.
                 </span>
-              </motion.div>
-              <motion.div
-                className="wb-hero-right"
-                style={reduced ? {} : { x: panelX }}
-                {...arrive(0.45)}
-              >
+              </div>
+              <div className="wb-hero-right">
                 <OutcomeCard />
                 <div className="wb-role-tags">
                   <span>B2B SaaS</span>
@@ -238,7 +172,7 @@ export default function HeroSection({ bannerDismissed, onDismissBanner }) {
                     </button>
                   </div>
                 )}
-              </motion.div>
+              </div>
             </div>
             <a href="#impact" className="wb-scroll-cue">
               <ArrowDown size={16} />

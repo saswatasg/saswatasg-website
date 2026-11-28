@@ -3,14 +3,16 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { FileQuestion, ArrowLeft, Search } from 'lucide-react';
 import PageMeta from '@/components/PageMeta';
+import { useEntrance } from '@/utils/landing';
 
 const NotFound = () => {
+  const enter = useEntrance();
   return (
     <>
       <PageMeta title="Page not found | Saswata S. Sengupta" description="This page could not be found. Explore the work or return to the homepage." noindex={true} />
       <div className="min-h-[70vh] flex items-center justify-center px-4 py-16">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={enter ? { opacity: 0, y: 20 } : false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="bg-white border-2 border-black rounded-2xl p-10 md:p-14 text-center max-w-lg w-full"

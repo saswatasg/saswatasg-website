@@ -38,9 +38,9 @@ function Footer() {
             </p>
           </div>
           <div>
-            <h4 className="text-sm font-display font-bold text-white mb-3 border-b-2 border-white/20 pb-1">
+            <h2 className="text-sm font-display font-bold text-white mb-3 border-b-2 border-white/20 pb-1">
               Pages
-            </h4>
+            </h2>
             <ul className="space-y-2">
               {[
                 { to: "/", label: "Home" },
@@ -66,9 +66,9 @@ function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="text-sm font-display font-bold text-white mb-3 border-b-2 border-white/20 pb-1">
+            <h2 className="text-sm font-display font-bold text-white mb-3 border-b-2 border-white/20 pb-1">
               Connect
-            </h4>
+            </h2>
             <ul className="space-y-2">
               {[
                 { href: "https://linkedin.com/in/saswatasg", label: "LinkedIn" },
@@ -109,9 +109,9 @@ function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="text-sm font-display font-bold text-white mb-3 border-b-2 border-white/20 pb-1">
+            <h2 className="text-sm font-display font-bold text-white mb-3 border-b-2 border-white/20 pb-1">
               Resources
-            </h4>
+            </h2>
             <ul className="space-y-2">
               {[
                 { href: "/assets/resume.pdf?v=2026-10-12", label: "Resume" },
@@ -139,7 +139,7 @@ function Footer() {
         </div>
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 border-t-2 border-white/10">
-          <p className="text-xs font-bold text-white/40">
+          <p className="text-xs font-bold text-white/70">
             © {currentYear} Saswata S. Sengupta. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
@@ -169,7 +169,7 @@ function Footer() {
                   trackEvent("footer", "social_icon", social.label)
                 }
                 aria-label={`Visit my ${social.label} profile`}
-                className="text-white/40 hover:text-coral transition-colors border-2 border-transparent hover:border-coral rounded-lg p-1.5"
+                className="text-white/70 hover:text-coral transition-colors border-2 border-transparent hover:border-coral rounded-lg p-1.5"
               >
                 <social.icon className="w-4 h-4" />
               </a>

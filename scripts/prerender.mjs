@@ -1,4 +1,5 @@
 import { createServer } from "vite";
+import Beasties from "beasties";
 import { promises as fs } from "node:fs";
 import { Writable } from "node:stream";
 import { createServer as createHttpServer } from "node:http";
@@ -60,7 +61,10 @@ function serializeHelmetTags(helmet) {
   return parts.join("\n");
 }
 
-function collectStream(renderResult) {
+async function collectStream(renderResult) {
+  // Piping before onAllReady would emit Suspense fallbacks and move the real
+  // content to the end of <body>, which shifts the layout on first paint.
+  await renderResult.ready;
   return new Promise((resolve, reject) => {
     let html = "";
     const writable = new Writable({
@@ -75,10 +79,131 @@ function collectStream(renderResult) {
   });
 }
 
+// Pages render from source through Vite's dev server, so imported media
+// arrive as /src/assets/... paths. Point them at the hashed build files.
+async function assetResolver() {
+  const built = await fs.readdir(path.join(dist, "assets"));
+  const byName = new Map();
+  for (const file of built) {
+    const match = file.match(/^(.+)-[0-9a-f]{8}(\.[a-z0-9]+)$/i);
+    if (match) byName.set(`${match[1]}${match[2]}`, `/assets/${file}`);
+  }
+  return (html) =>
+    html.replace(/\/src\/assets\/(?:[\w-]+\/)*([\w.-]+)/g, (source, name) => {
+      const hashed = byName.get(name);
+      if (!hashed) throw new Error(`No built asset for ${source}`);
+      return hashed;
+    });
+}
+
+// Every page is complete HTML with its own CSS inlined, so nothing else is
+// needed for the first paint. The full stylesheet (with the web fonts) and the
+// app bundle wait until the page has painted and loaded, or until the visitor
+// first taps, clicks, scrolls or types; React then hydrates the markup in
+// place. Fetching them any earlier would compete with the page's own text and
+// images. Returning visitors have the stylesheet cached, so it is applied
+// straight away and the fonts never swap.
+function deferAppAssets(html) {
+  const entry = html.match(/<script type="module" crossorigin src="([^"]+)"><\/script>\s*/);
+  if (!entry) throw new Error("[prerender] app entry script not found");
+  const chunks = [...html.matchAll(/<link rel="modulepreload" crossorigin href="([^"]+)">\s*/g)];
+  const sheet = html.match(/<link rel="stylesheet" href="([^"]+)" media="print" onload="this.media='all'">\s*/);
+  if (!sheet) throw new Error("[prerender] async stylesheet link not found");
+  for (const match of [entry, sheet, ...chunks]) html = html.replace(match[0], "");
+  const head = `<style>${fallbackFaces}</style>
+<script>
+(function () {
+  try {
+    if (!localStorage.getItem("wb-assets")) return;
+    var link = document.createElement("link");
+    link.rel = "stylesheet"; link.href = ${JSON.stringify(sheet[1])}; link.id = "wb-sheet";
+    document.head.appendChild(link);
+  } catch (e) {}
+})();
+</script>`;
+  const loader = `<script>
+(function () {
+  var sheet = ${JSON.stringify(sheet[1])};
+  var app = ${JSON.stringify(entry[1])};
+  var modules = ${JSON.stringify([...chunks.map((match) => match[1]), entry[1]])};
+  var events = ["pointerdown", "keydown", "touchstart"];
+  var started = false;
+  function add(tag, props) {
+    var el = document.createElement(tag);
+    for (var key in props) el[key] = props[key];
+    document.head.appendChild(el);
+    return el;
+  }
+  var running = false;
+  function start() {
+    if (running) return;
+    running = true;
+    add("script", { type: "module", crossOrigin: "", src: app });
+    try { localStorage.setItem("wb-assets", "1"); } catch (e) {}
+  }
+  function boot() {
+    if (started) return;
+    started = true;
+    events.forEach(function (e) { removeEventListener(e, boot, true); });
+    removeEventListener("scroll", boot);
+    modules.forEach(function (href) { add("link", { rel: "modulepreload", crossOrigin: "", href: href }); });
+    var link = document.getElementById("wb-sheet");
+    if (link && link.sheet) return start();
+    if (!link) link = add("link", { rel: "stylesheet", href: sheet, id: "wb-sheet" });
+    link.addEventListener("load", start, { once: true });
+    link.addEventListener("error", start, { once: true });
+    // Never leave the page without its app if the stylesheet stalls.
+    setTimeout(start, 3000);
+  }
+  events.forEach(function (e) { addEventListener(e, boot, { capture: true, passive: true }); });
+  // Only the page scrolling counts; inner scrollers fire scroll events on load.
+  addEventListener("scroll", boot, { passive: true });
+  function afterPaint() { requestAnimationFrame(function () { setTimeout(boot, 200); }); }
+  if (document.readyState === "complete") afterPaint();
+  else addEventListener("load", afterPaint, { once: true });
+})();
+</script>`;
+  return html
+    .replace("</head>", `${head}\n</head>`)
+    .replace("</body>", `${loader}\n</body>`);
+}
+
+// A page's priority picture sits below the inlined CSS, so the browser would
+// find it late. Announce its AVIF source from the head instead.
+function preloadPriorityPicture(html) {
+  const picture = html.match(
+    /<picture[^>]*>\s*<source type="image\/avif" srcset="([^"]+)" sizes="([^"]+)">(?:(?!<\/picture>)[\s\S])*?fetchpriority="high"/,
+  );
+  if (!picture) return html;
+  const [, srcset, sizes] = picture;
+  return html.replace(
+    "</title>",
+    `</title>\n<link rel="preload" as="image" type="image/avif" imagesrcset="${srcset}" imagesizes="${sizes}" fetchpriority="high">`,
+  );
+}
+
+// Inline the CSS each page uses, then defer everything else.
+async function finishPage(html) {
+  html = await beasties.process(html);
+  return deferAppAssets(preloadPriorityPicture(html));
+}
+
 async function writeRoute(filePath, html) {
   await fs.mkdir(path.dirname(filePath), { recursive: true });
   await fs.writeFile(filePath, html, "utf-8");
 }
+
+const beasties = new Beasties({
+  path: dist,
+  publicPath: "/",
+  preload: "media",
+  pruneSource: false,
+  inlineFonts: false,
+  preloadFonts: false,
+  logLevel: "warn",
+});
+let resolveAssets = (html) => html;
+let fallbackFaces = "";
 
 // Vite 4 opens a WebSocket port even with hmr:false in middleware mode.
 // Attach it to an unlistened server so prerendering never binds a network port.
@@ -100,6 +225,15 @@ try {
     process.exitCode = 1;
     throw new Error("Stale prerendered template detected");
   }
+
+  resolveAssets = await assetResolver();
+  // The Arial faces scaled to Satoshi's and Inter's metrics, so text set
+  // before the web fonts arrive takes the same space as it will afterwards.
+  const fontsCss = await fs.readFile(path.join(root, "src/styles/fonts.css"), "utf-8");
+  fallbackFaces = (fontsCss.match(/@font-face\s*{[^}]*Fallback[^}]*}/g) || [])
+    .map((rule) => rule.replace(/\s+/g, " ").replace(/\s*([{};:,])\s*/g, "$1"))
+    .join("");
+  if (!fallbackFaces.includes("Inter Fallback")) throw new Error("[prerender] fallback font faces not found");
 
   const { posts: blogPosts } = await vite.ssrLoadModule(
     "/src/data/blogPosts.js",
@@ -141,8 +275,9 @@ try {
     );
     html = html.replace(
       '<div id="root"></div>',
-      `<div id="root">${body}</div>`,
+      `<div id="root">${resolveAssets(body)}</div>`,
     );
+    html = await finishPage(html);
 
     const outPath =
       route === "/"
@@ -169,8 +304,9 @@ try {
     );
     html = html.replace(
       '<div id="root"></div>',
-      `<div id="root">${notFoundBody}</div>`,
+      `<div id="root">${resolveAssets(notFoundBody)}</div>`,
     );
+    html = await finishPage(html);
     await writeRoute(path.join(dist, "404.html"), html);
     console.log("[prerender] wrote 404.html");
   }

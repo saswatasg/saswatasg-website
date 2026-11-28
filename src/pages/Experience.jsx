@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import PageHeader, { PageEnd } from "@/components/workbench/PageHeader";
 import {
@@ -53,12 +53,12 @@ const roles = [
         metric: "20+",
       },
       {
-        text: "Overhauled webinar sales engine — designed full-funnel landing page and email sequence; scaled registrations to 478 sign-ups/month (up 51% from baseline).",
+        text: "Overhauled the webinar sales engine with a full-funnel landing page and email sequence; registrations reached 478 sign-ups a month, up 51% from baseline.",
         icon: <Target className="w-4 h-4" />,
         metric: "+51%",
       },
       {
-        text: "Transitioned enterprise outreach from manual LinkedIn prospecting to data-driven outbounding with lead scoring and capacity planning for 3 BDRs — optimized cost-to-book by 36%.",
+        text: "Transitioned enterprise outreach from manual LinkedIn prospecting to data-driven outbounding with lead scoring and capacity planning for 3 BDRs, cutting cost-to-book by 36%.",
         icon: <DollarSign className="w-4 h-4" />,
         metric: "-36%",
       },
@@ -77,7 +77,7 @@ const roles = [
         icon: <DollarSign className="w-4 h-4" />,
       },
       {
-        text: "Built market intelligence across verticals — tracking agentic AI tooling, competitor positioning, and industry-specific automation trends.",
+        text: "Built market intelligence across verticals, tracking agentic AI tooling, competitor positioning and industry-specific automation trends.",
         icon: <Brain className="w-4 h-4" />,
       },
     ],
@@ -165,11 +165,11 @@ const roles = [
     period: "May 2024 – Dec 2025",
     type: "Full-time",
     context:
-      "Owned the product growth roadmap for a D2C furniture brand serving the US and Canada — from UX optimisation to revenue-driving features.",
+      "Owned the product growth roadmap for a D2C furniture brand serving the US and Canada, from UX optimisation to revenue-driving features.",
     tags: ["D2C", "E-Commerce", "UX", "Analytics", "A/B Testing"],
     achievements: [
       {
-        text: "Redesigned landing flows — bounce rate dropped from 41.04% to 32.54%",
+        text: "Redesigned landing flows: bounce rate dropped from 41.04% to 32.54%",
         icon: <TrendingUp className="w-4 h-4" />,
         metric: "-20.7%",
       },
@@ -194,12 +194,12 @@ const roles = [
         metric: "71.63%",
       },
       {
-        text: "Configured 118 SKU pricing tools — ATC rate up 18.17%, with a modelled $32K/month uplift",
+        text: "Configured pricing tools for 118 SKUs: add-to-cart rate up 18.17%, with a modelled $32K/month uplift",
         icon: <Settings className="w-4 h-4" />,
         metric: "Modelled $32K",
       },
       {
-        text: "Shipped five pricing calculators — custom orders up 34%, with a modelled $152K/month uplift",
+        text: "Shipped five pricing calculators: custom orders up 34%, with a modelled $152K/month uplift",
         icon: <Target className="w-4 h-4" />,
         metric: "Modelled $152K",
       },
@@ -231,12 +231,12 @@ const roles = [
     tags: ["Growth Consulting", "Performance Marketing", "CRO", "Lead Gen"],
     achievements: [
       {
-        text: "Caffena Coffee, Delhi — rebuilt the coffee brand's acquisition funnel: revenue scaled from ₹1.62L to ₹5.78L monthly (+257%) over three months.",
+        text: "Caffena Coffee, Delhi: rebuilt the coffee brand’s acquisition funnel; monthly revenue rose from ₹1.62L to ₹5.78L (+257%) in three months.",
         icon: <TrendingUp className="w-4 h-4" />,
         metric: "+257%",
       },
       {
-        text: "Diwan Plywood, Jaipur — lead-gen engine producing 478–523 qualified leads/month at a ₹277–293 cost-per-lead.",
+        text: "Diwan Plywood, Jaipur: a lead-generation engine producing 478–523 qualified leads a month at ₹277–293 per lead.",
         icon: <Target className="w-4 h-4" />,
         metric: "478–523 leads/mo",
       },
@@ -275,7 +275,7 @@ const roles = [
     tags: ["Meta Ads", "Social Media", "Design"],
     achievements: [
       {
-        text: "Ran Meta campaigns — traffic up 122%, engagement up 158%",
+        text: "Ran Meta campaigns: traffic up 122%, engagement up 158%",
         icon: <TrendingUp className="w-4 h-4" />,
         metric: "122% / 158%",
       },
@@ -318,7 +318,7 @@ function Experience() {
           label="Experience"
           variant="experience"
           title="A journey from questions to outcomes."
-          description="Enterprise AI at Upcore Technologies, B2B SaaS at LiveKeeping, commerce at Sierra Living Concepts—and the consulting and creative work around them."
+          description="Enterprise AI at Upcore Technologies, B2B SaaS at LiveKeeping, commerce at Sierra Living Concepts, and the consulting and creative work around them."
         />
         <CareerTimeline roles={roles} />
         <div className="wb-section-title">
@@ -352,13 +352,9 @@ function RoleCard({ role, index }) {
   const [expanded, setExpanded] = useState(false);
   const reduced = useReducedMotion();
   return (
-    <motion.article
+    <article
       id={`experience-${index}`}
       className={`wb-surface wb-role-card wb-experience-card wb-role-card-compact wb-tone-${["sage", "blue", "clay", "gold", "lilac"][index % 5]}`}
-      initial={reduced ? false : { opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.45, delay: (index % 3) * 0.04 }}
     >
       <header className="wb-role-meta">
         <span className="wb-label">{role.period}</span>
@@ -422,7 +418,7 @@ function RoleCard({ role, index }) {
           </nav>
         )}
       </div>
-    </motion.article>
+    </article>
   );
 }
 export default Experience;

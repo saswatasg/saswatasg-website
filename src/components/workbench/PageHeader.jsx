@@ -1,7 +1,6 @@
 import React from "react";
 import PageIllustration from "./PageIllustration";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import AnimatedHeading from "@/components/motion/AnimatedHeading";
 
@@ -43,26 +42,20 @@ export default function PageHeader({
   variant = "work",
   children,
 }) {
-  const reduced = useReducedMotion();
   return (
-    <motion.header
-      className="wb-page-header"
-      initial={reduced ? false : { opacity: 0, y: 18 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <header className="wb-page-header">
       <div className="wb-page-header-copy">
         <nav aria-label="Breadcrumb" className="wb-breadcrumb">
           <Link to="/">Home</Link>
           <span>/</span>
           <span>{label}</span>
         </nav>
-        <AnimatedHeading as="h1">{title}</AnimatedHeading>
+        <h1>{title}</h1>
         <p>{description}</p>
         {children}
       </div>
       <PageGraphic variant={variant} />
-    </motion.header>
+    </header>
   );
 }
 export function PageEnd({

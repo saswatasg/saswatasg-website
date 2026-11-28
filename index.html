@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <meta charset="UTF-8" />
     <!-- A host's SPA fallback can serve another route's static HTML. Hide that
          content before paint; the client mounts the requested route instead. -->
     <script>
@@ -8,22 +9,24 @@
       if (document.documentElement.dataset.route && document.documentElement.dataset.route !== requestedRoute) document.documentElement.classList.add('route-bootstrap');
     </script>
     <style>.route-bootstrap #root { visibility: hidden; }</style>
-    <link rel="preconnect" href="https://www.googletagmanager.com" />
-    <link rel="preconnect" href="https://www.google-analytics.com" />
-    <!-- Google Tag Manager — deferred to idle to avoid main-thread block -->
+    <!-- Analytics: Tag Manager and GA4 load after the visitor's first scroll,
+         click, tap or key press, so they never compete with the first paint.
+         Events queued before then are sent once gtag loads. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-2SQ7CZPX4H', { send_page_view: false });
-      window.addEventListener('load', () => {
-        (window.requestIdleCallback || function(cb){ setTimeout(cb, 1)})(() => {
+      (function () {
+        var events = ['scroll', 'pointerdown', 'keydown', 'touchstart'];
+        function load() {
+          events.forEach(function (e) { removeEventListener(e, load); });
           (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-K75RNL4B');
-          var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2SQ7CZPX4H';document.head.appendChild(s);
-        });
-      });
+          var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-2SQ7CZPX4H'; document.head.appendChild(s);
+        }
+        events.forEach(function (e) { addEventListener(e, load, { passive: true }); });
+      })();
     </script>
-    <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23E85D3A'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='central' text-anchor='middle' fill='%230A0A0A' font-family='sans-serif' font-weight='900' font-size='18'%3ES%3C/text%3E%3C/svg%3E" />
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23E85D3A'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='central' text-anchor='middle' fill='%230A0A0A' font-family='sans-serif' font-weight='900' font-size='18'%3ES%3C/text%3E%3C/svg%3E" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -45,10 +48,7 @@
     <meta name="twitter:title" content="Saswata S. Sengupta | Product Manager" />
     <meta name="twitter:description" content="PM at Upcore Technologies. Cut checkout abandonment 73.1% to 53.9%. AI agents, B2B SaaS, growth analytics." />
 
-    <link rel="preload" as="image" href="/og/default.png" fetchPriority="high" />
 
-    <link rel="preload" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" /></noscript>
 
     <title>Saswata S. Sengupta | Product Manager</title>
     <meta name="description" content="PM at Upcore Technologies. IIT Jodhpur MBA. Cut checkout abandonment 73.1% to 53.9% (-26%). AI agent discovery, B2B SaaS, growth analytics. Kolkata, India." />

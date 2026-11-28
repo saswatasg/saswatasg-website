@@ -249,7 +249,7 @@ export const allProjects = [
   {
     company: "livekeeping",
     companyName: "LiveKeeping",
-    title: "Compliance AI Opportunities — Product Requirements",
+    title: "Compliance AI opportunities: product requirements",
     description:
       "Documented requirements for pre-submission validation, recurring-field auto-population and clearer error messages for the data science roadmap. These are proposed opportunities, not claimed deployed AI features.",
     tags: ["Product Requirements", "AI Roadmap", "Compliance"],
@@ -268,7 +268,7 @@ export const allProjects = [
   {
     company: "upcore",
     companyName: "Upcore Technologies",
-    title: "Fractional AI Officer — Service Architecture",
+    title: "Fractional AI officer: service architecture",
     description:
       "Designed a five-layer governance and operating framework: Align, Accelerate, Protect, Comply and Optimise, with 19 capabilities. An architecture artifact rather than a claim of certification or production deployment.",
     tags: ["Service Design", "AI Governance", "Strategy"],
@@ -286,7 +286,7 @@ export const allProjects = [
   {
     company: "upcore",
     companyName: "Upcore Technologies",
-    title: "Lead Qualification — A Shared Scorecard",
+    title: "Lead qualification: a shared scorecard",
     description:
       "Built a five-dimension, 100-point qualification framework with Hot, Warm, Educate and Park tiers, applied to the live pipeline.",
     tags: ["B2B GTM", "Qualification", "Enterprise", "Sales Ops"],
@@ -296,7 +296,7 @@ export const allProjects = [
   {
     company: "livekeeping",
     companyName: "LiveKeeping",
-    title: "E-Way Bill Adoption Diagnosis — 17:1 Compliance Gap",
+    title: "E-Way Bill adoption diagnosis: 17:1 compliance gap",
     description:
       "Conducted deep-dive analysis uncovering a massive drop-off where PRO+ users generated E-Way Bills externally via Tally rather than in-app. Presented the findings to leadership to inform roadmap discussions.",
     tags: [
@@ -312,7 +312,7 @@ export const allProjects = [
   {
     company: "sierra",
     companyName: "Sierra Living Concepts",
-    title: "Cart & Checkout Flow Redesign — –26% Abandonment",
+    title: "Cart and checkout redesign: 26% less abandonment",
     description:
       "Ran a friction audit combining GA4 step funnels and Clarity session evidence. Simplified fields, clarified trust signals, and adjusted error/validation UX.",
     tags: ["Checkout UX", "GA4", "Trust Signals", "A/B Testing"],
@@ -322,7 +322,7 @@ export const allProjects = [
   {
     company: "sierra",
     companyName: "Sierra Living Concepts",
-    title: "Category & Landing Page Redesign — +34% Leads",
+    title: "Category and landing page redesign: +34% leads",
     description:
       "Led a 4-week sprint guided by GA4 custom events and Microsoft Clarity heatmaps. Replaced commodity category pages with story-driven, trust-led journeys. 1.1M BigQuery events analyzed.",
     tags: ["Product Management", "GA4", "UX Design", "Shopify"],
@@ -333,7 +333,7 @@ export const allProjects = [
   {
     company: "sierra",
     companyName: "Sierra Living Concepts",
-    title: "Lead Form Conversion Overhaul — +124% in 28 Days",
+    title: "Lead form overhaul: +124% in 28 days",
     description:
       "Diagnosed event funnels and rage-clicks. Rebuilt static form into category-specific modules with Material 3 components, contextual microcopy, and latency fixes.",
     tags: ["Product Management", "UX", "CRO", "Analytics"],
@@ -344,7 +344,7 @@ export const allProjects = [
   {
     company: "sierra",
     companyName: "Sierra Living Concepts",
-    title: "Lead Allocation & Routing — Gold/Silver/Bronze System",
+    title: "Lead allocation and routing: a Gold, Silver, Bronze system",
     description:
       "Built a data-backed lead routing system across 4 agents. Website forms (63.5% CVR) routed differently from chat (4.7% CVR). Designed a 30-day pilot with staged rollout objectives.",
     tags: [
@@ -360,7 +360,7 @@ export const allProjects = [
   {
     company: "livekeeping",
     companyName: "LiveKeeping",
-    title: "Send Greetings + Nano Banana AI Integration — +168% Engagement",
+    title: "Send Greetings with Nano Banana AI: +168% engagement",
     description:
       "Integrated Google Gemini Flash (Nano Banana) image AI into LiveKeeping's dormant Pro+ Send Greetings feature. Built a geo-segmented festival calendar across 5 Indian regions with 27 occasions.",
     tags: ["AI Integration", "Feature PM", "India SMB", "Engagement"],
@@ -371,7 +371,7 @@ export const allProjects = [
     company: "livekeeping",
     companyName: "LiveKeeping",
     title:
-      "Push Notification Architecture — 27 Triggers, Priority Tiers, Geo-Segmented",
+      "Push notification architecture: 27 triggers, priority tiers, regional targeting",
     description:
       "Redesigned the entire lifecycle messaging architecture covering renewals, transactional states, conflict logic, and feature releases across PRO and PRO+ plan segments.",
     tags: [
@@ -386,7 +386,7 @@ export const allProjects = [
   {
     company: "livekeeping",
     companyName: "LiveKeeping",
-    title: "Daily Report Automation — 3 Sources, 88 Rows, 11 AM",
+    title: "Daily report automation: 3 sources, 88 rows, 11 AM",
     description:
       "Deployed a Google Apps Script pipeline combining Kibana, MongoDB and GA4 in one auto-populated report used daily by the team.",
     tags: ["Google Apps Script", "Kibana", "MongoDB", "GA4"],
@@ -398,7 +398,7 @@ export const allProjects = [
     companyName: "Upcore Technologies",
     title: "Webinar Sales Engine Redesign",
     description:
-      "Redesigned the full-funnel webinar experience — landing page, email sequence, and post-session nurture. Mapped drop-off points across registration, attendance, and follow-up before rebuilding each touchpoint from the data up.",
+      "Redesigned the full-funnel webinar experience: landing page, email sequence and post-session nurture. Mapped drop-off points across registration, attendance, and follow-up before rebuilding each touchpoint from the data up.",
     tags: ["Funnel Design", "Email Strategy", "Growth", "Landing Pages"],
     result: "478 sign-ups/month · +51% from baseline",
   },
@@ -442,7 +442,7 @@ export const allProjects = [
   {
     company: "livekeeping",
     companyName: "LiveKeeping",
-    title: "E-Invoice Adoption Diagnosis — 19:1 Gap",
+    title: "E-Invoice adoption diagnosis: 19:1 gap",
     description:
       "Investigated low utilization of the native E-Invoice module, mapping workflow disconnects between LiveKeeping and Tally's default integrations using the same methodology as the E-Way Bill diagnosis.",
     tags: ["Product Discovery", "Gap Analysis", "Fintech"],
@@ -490,7 +490,7 @@ export const allProjects = [
     companyName: "Sierra Living Concepts",
     title: "Customer Self-Service Portal",
     description:
-      "Defined requirements, selected vendor, and designed track-my-order and self-serve flows with instrumentation. Reduced support load and unlocked cross-sell opportunities.",
+      "Defined requirements, selected vendor, and designed track-my-order and self-serve flows with instrumentation. Reduced support load and opened cross-sell opportunities.",
     tags: ["CX", "Product Ops", "API Integration", "Analytics"],
     result: "Support tickets: −40% · NPS: +6 points · Cross-sell revenue: +43%",
   },
@@ -506,18 +506,18 @@ export const allProjects = [
   {
     company: "freelance",
     companyName: "Freelance · Caffena Coffee, Delhi",
-    title: "Acquisition Funnel Rebuild — Coffee D2C",
+    title: "Acquisition funnel rebuild: coffee D2C",
     description:
-      "Rebuilt the coffee brand's full acquisition funnel — landing pages, offer architecture, and paid media creative testing — while working full-time at Sierra Living Concepts.",
+      "Rebuilt the coffee brand’s full acquisition funnel (landing pages, offer architecture and paid-media creative testing) while working full-time at Sierra Living Concepts.",
     tags: ["Growth Consulting", "Performance Marketing", "CRO", "D2C"],
     result: "Revenue: ₹1.62L → ₹5.78L/mo (+257%)",
   },
   {
     company: "freelance",
     companyName: "Freelance · Diwan Plywood, Jaipur",
-    title: "Lead-Gen Engine — Home Interiors",
+    title: "Lead generation engine: home interiors",
     description:
-      "Designed and ran an always-on lead-generation engine for a home interiors brand — offer positioning, landing flow, and qualification filters.",
+      "Designed and ran an always-on lead-generation engine for a home interiors brand: offer positioning, landing flow and qualification filters.",
     tags: ["Lead Gen", "Growth Consulting", "Funnel Design", "India D2C"],
     result: "478–523 qualified leads/mo · CPL: ₹277–293",
   },

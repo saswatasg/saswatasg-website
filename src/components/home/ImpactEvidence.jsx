@@ -1,9 +1,9 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useEntrance } from "@/utils/landing";
 import { ArrowUpRight } from "lucide-react";
 import AnimatedHeading from "@/components/motion/AnimatedHeading";
-import useTilt from "@/components/motion/useTilt";
 const stories = [
   {
     company: "Upcore Technologies",
@@ -183,17 +183,10 @@ function StoryGraphic({ type, reduced }) {
     </svg>
   );
 }
-function TiltArticle({ children, ...props }) {
-  const tilt = useTilt({ max: 3 });
-  return (
-    <motion.article {...props} {...tilt}>
-      {children}
-      <span className="wb-bento-glow" aria-hidden="true" />
-    </motion.article>
-  );
-}
 export default function ImpactEvidence() {
-  const reduced = useReducedMotion();
+  // The impact lines draw in only after an in-app visit; on the landing page
+  // they are already drawn.
+  const drawLines = useEntrance();
   return (
     <section
       className="wb-selected-work"
@@ -211,13 +204,9 @@ export default function ImpactEvidence() {
       </div>
       <div className="wb-story-grid">
         {stories.map((story, i) => (
-          <TiltArticle
+          <article
             className="wb-work-story"
             key={story.company}
-            initial={reduced ? false : { opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.4, delay: i * 0.08 }}
           >
             <div
               className="wb-story-top"
@@ -229,7 +218,7 @@ export default function ImpactEvidence() {
               </div>
               <strong>{story.company}</strong>
               <span className="wb-story-role">{story.role}</span>
-              <StoryGraphic type={story.graphic} reduced={reduced} />
+              <StoryGraphic type={story.graphic} reduced={!drawLines} />
             </div>
             <div className="wb-story-body">
               <h3>{story.title}</h3>
@@ -247,7 +236,7 @@ export default function ImpactEvidence() {
                 <ArrowUpRight size={16} />
               </Link>
             </div>
-          </TiltArticle>
+          </article>
         ))}
       </div>
       <div className="wb-selected-work-bottom">

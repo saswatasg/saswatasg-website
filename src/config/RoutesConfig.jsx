@@ -1,14 +1,13 @@
-import React, { Suspense } from "react";
+import React, { Suspense, useRef } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 
 import Home from "@/pages/Home";
+import { isLanding, leaveLanding } from "@/utils/landing";
 
 const About = React.lazy(() => import("@/pages/About"));
 const Experience = React.lazy(() => import("@/pages/Experience"));
-const Projects = React.lazy(() => import("@/pages/Projects"));
 const Builds = React.lazy(() => import("@/pages/Builds"));
-const CaseStudies = React.lazy(() => import("@/pages/CaseStudies"));
 const Work = React.lazy(() => import("@/pages/Work"));
 const CaseStudyCartCheckout = React.lazy(
   () => import("@/pages/case-studies/CartCheckout"),
@@ -69,10 +68,12 @@ const AnimatedPage = ({ children }) => {
 // Keep navigation independent of descendant exit animations. A page can contain
 // looping graphics or its own presence group; those must not hold the next
 // route behind an AnimatePresence "wait" boundary.
-const RouteTransition = ({ location, reduced, children }) => (
+// The first page paints straight from the prerendered HTML; only in-app
+// navigation fades the next page in.
+const RouteTransition = ({ location, reduced, firstLoad, children }) => (
   <motion.div
     key={location.pathname}
-    initial={{ opacity: 0, y: reduced ? 0 : 12 }}
+    initial={firstLoad ? false : { opacity: 0, y: reduced ? 0 : 12 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: reduced ? 0.12 : 0.38, ease: [0.22, 1, 0.36, 1] }}
   >
@@ -88,13 +89,21 @@ const retiredRoutes = [
   ["/writing", "/about"],
   ["/cinema", "/about"],
   ["/photography/*", "/about"],
+  ["/projects", "/work"],
+  ["/case-studies", "/work"],
 ];
 
 const RoutesConfig = () => {
   const location = useLocation();
   const reduced = useReducedMotion();
+  const landingPath = useRef(location.pathname);
+  if (location.pathname !== landingPath.current) leaveLanding();
   return (
-    <RouteTransition location={location} reduced={reduced}>
+    <RouteTransition
+      location={location}
+      reduced={reduced}
+      firstLoad={isLanding()}
+    >
       <Routes location={location}>
         <Route
           path="/"
@@ -136,22 +145,6 @@ const RoutesConfig = () => {
           element={
             <AnimatedPage>
               <Work />
-            </AnimatedPage>
-          }
-        />
-        <Route
-          path="/projects"
-          element={
-            <AnimatedPage>
-              <Projects />
-            </AnimatedPage>
-          }
-        />
-        <Route
-          path="/case-studies"
-          element={
-            <AnimatedPage>
-              <CaseStudies />
             </AnimatedPage>
           }
         />

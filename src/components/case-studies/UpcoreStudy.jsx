@@ -1,20 +1,21 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowLeft, ArrowUpRight, ArrowRight } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
 import { containerVariants, itemVariants } from "./animations";
 import ContextBar from "./ContextBar";
 import Card from "./Card";
 import { upcoreStudies } from "@/data/upcoreStudies";
+import { useEntrance } from "@/utils/landing";
 
 export default function UpcoreStudy({ study }) {
   const content = upcoreStudies[study];
-  const reduced = useReducedMotion();
+  const enter = useEntrance();
   return (
     <motion.article
       variants={containerVariants}
-      initial={reduced ? false : "hidden"}
+      initial={enter ? "hidden" : false}
       animate="visible"
       className="max-w-[1200px] mx-auto px-4 md:px-6 pt-24 md:pt-32 pb-16 text-ink"
     >

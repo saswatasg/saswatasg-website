@@ -162,7 +162,7 @@ export const upcoreStudies = {
       },
       {
         title: "What I built",
-        body: "I developed a five-dimension qualification framework on a 100-point scale and applied it to the live pipeline. Four tiers—Hot, Warm, Educate and Park—make the score actionable. The framework supports commercial judgment; the score itself is not a measured probability of closing a deal.",
+        body: "I developed a five-dimension qualification framework on a 100-point scale and applied it to the live pipeline. Four tiers (Hot, Warm, Educate and Park) make the score actionable. The framework supports commercial judgment; the score itself is not a measured probability of closing a deal.",
         points: [
           "Hot: priority for a commercial conversation.",
           "Warm: a prospect to develop further.",

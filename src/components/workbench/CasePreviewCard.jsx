@@ -1,24 +1,16 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-import { motion } from "framer-motion";
-import useTilt from "@/components/motion/useTilt";
 import DiagramIllustration from "./DiagramIllustration";
 import { trackEvent } from "@/utils/analytics";
 
 // One preview architecture shared by selected and complete Work collections.
-const MotionLink = motion(Link);
-
 export default function CasePreviewCard({ study, index = 0 }) {
-  const tilt = useTilt({ max: 3 });
   return (
-    <MotionLink
+    <Link
       to={`/case-studies/${study.slug}`}
       className="wb-preview-card"
-      onPointerMove={tilt.onPointerMove}
-      onPointerLeave={tilt.onPointerLeave}
       style={{
-        ...tilt.style,
         "--wb-panel-tone": `var(--wb-${["sage", "clay", "blue", "gold", "lilac"][index % 5]})`,
       }}
       onClick={() => trackEvent("work", "case_study_click", study.title)}
@@ -59,7 +51,6 @@ export default function CasePreviewCard({ study, index = 0 }) {
           Read the case study <ArrowUpRight size={16} />
         </span>
       </div>
-      <span className="wb-bento-glow" aria-hidden="true" />
-    </MotionLink>
+    </Link>
   );
 }

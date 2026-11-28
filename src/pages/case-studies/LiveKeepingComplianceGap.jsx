@@ -1,7 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, Lightbulb } from "lucide-react";
+import { useEntrance } from "@/utils/landing";
+import { ArrowLeft } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
 import {
   containerVariants,
@@ -12,20 +13,21 @@ import ContextBar from "@/components/case-studies/ContextBar";
 import BottomNav from "@/components/case-studies/BottomNav";
 
 const LiveKeepingComplianceGap = () => {
+  const enter = useEntrance();
   return (
     <motion.div
       variants={containerVariants}
-      initial="hidden"
+      initial={enter ? "hidden" : false}
       animate="visible"
       className="max-w-[1200px] mx-auto px-4 md:px-6 pt-24 md:pt-32 pb-16"
     >
       <PageMeta
-        title="Compliance Adoption Gap — 17:1 | Saswata S. Sengupta"
-        description="How I diagnosed a 17:1 gap between Tally and LiveKeeping for PRO+ compliance usage — and built the executive case that changed the product roadmap."
+        title="Compliance adoption gap: 17:1 | Saswata S. Sengupta"
+        description="Diagnosing a 17:1 gap between Tally and LiveKeeping in PRO+ compliance usage, and the executive case that changed the product roadmap."
       />
       <Link
         to="/work"
-        className="inline-flex items-center gap-1.5 text-sm font-bold text-ink/50 hover:text-ink mb-8 transition-colors group"
+        className="inline-flex items-center gap-1.5 text-sm font-bold text-ink/60 hover:text-ink mb-8 transition-colors group"
       >
         <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
         Back to all case studies
@@ -83,7 +85,7 @@ const LiveKeepingComplianceGap = () => {
                 {m.value}
               </div>
               <p className="text-xs font-bold text-white/80 mt-1">{m.label}</p>
-              <p className="text-[10px] text-white/40 mt-0.5">{m.sub}</p>
+              <p className="text-[11px] text-white/70 mt-0.5">{m.sub}</p>
             </div>
           ))}
         </div>
@@ -94,7 +96,7 @@ const LiveKeepingComplianceGap = () => {
         className="mt-6 bg-ink border-2 border-black rounded-xl p-4 flex flex-col md:flex-row gap-4 text-sm font-medium text-white/70"
       >
         <span>
-          Role: Associate PM — Solo diagnosis, executive presentation,
+          Role: Associate PM · Solo diagnosis, executive presentation,
           stakeholder alignment
         </span>
         <span className="hidden md:block">|</span>
@@ -108,14 +110,14 @@ const LiveKeepingComplianceGap = () => {
 
       {/* SECTION 1: THE PROBLEM */}
       <div className="mt-8">
-        <h2 className="text-xs font-black text-ink/40 uppercase tracking-widest mb-4">
+        <h2 className="text-xs font-black text-ink/60 uppercase tracking-widest mb-4">
           BEFORE STATE
         </h2>
 
         <Card>
           <p className="text-sm md:text-base text-ink/80 font-medium leading-relaxed">
             LiveKeeping is a mobile GST compliance and accounting app for Indian
-            SMBs. PRO+ is the highest-value subscriber tier — users who pay for
+            SMBs. PRO+ is the highest-value subscriber tier: users who pay for
             advanced features including native E-Way Bill and E-Invoice
             generation. The product team tracked feature adoption. The number
             looked low. But nobody had asked why.
@@ -124,7 +126,6 @@ const LiveKeepingComplianceGap = () => {
 
         <motion.div
           variants={itemVariants}
-          whileHover={{ scale: 1.005, y: -2 }}
           className="bg-blush border-2 border-black rounded-xl p-5 mt-4"
         >
           <p className="text-sm md:text-base text-ink/80 font-medium leading-relaxed">
@@ -137,7 +138,6 @@ const LiveKeepingComplianceGap = () => {
 
         <motion.div
           variants={itemVariants}
-          whileHover={{ scale: 1.005, y: -2 }}
           className="bg-sky border-2 border-black rounded-xl p-5 mt-4"
         >
           <p className="text-sm md:text-base text-ink/80 font-medium leading-relaxed">
@@ -151,13 +151,12 @@ const LiveKeepingComplianceGap = () => {
 
       {/* SECTION 2: THE DIAGNOSIS */}
       <div className="mt-8">
-        <h2 className="text-xs font-black text-ink/40 uppercase tracking-widest mb-4">
+        <h2 className="text-xs font-black text-ink/60 uppercase tracking-widest mb-4">
           HOW I FOUND IT
         </h2>
 
         <motion.div
           variants={itemVariants}
-          whileHover={{ scale: 1.005, y: -2 }}
           className="bg-lemon border-2 border-black rounded-2xl p-8"
         >
           <p className="text-lg font-display font-black text-ink mb-6">
@@ -165,8 +164,8 @@ const LiveKeepingComplianceGap = () => {
           </p>
 
           {[
-            "Cross-referenced PRO+ plan activation data against module-level event logs. Users who had the E-Way Bill module enabled but showed zero native generation events — across weeks of activity on other features. Not inactive users. Active users avoiding one specific module.",
-            "Pulled Tally API call volumes as a proxy for external usage. Found consistent, high-volume API calls on the same accounts that showed zero native E-Way activity. The calls were going out — just not through us.",
+            "Cross-referenced PRO+ plan activation data against module-level event logs. Users who had the E-Way Bill module enabled but showed zero native generation events, across weeks of activity on other features. Not inactive users. Active users avoiding one specific module.",
+            "Pulled Tally API call volumes as a proxy for external usage. Found consistent, high-volume API calls on the same accounts that showed zero native E-Way activity. The calls were going out, just not through us.",
             "Ran structured discovery calls with zero-activity PRO+ users. Synthesised findings in Excel. Consistent finding: the native E-Way Bill flow had 4 more steps than the equivalent Tally workflow. No auto-population from existing invoice data. Users had learned Tally years ago and had no reason to relearn.",
             "Quantified the ratio: 17:1. For every 1 E-Way Bill generated natively in LiveKeeping across the PRO+ base, 17 were generated via Tally integrations. Replicated the same methodology for E-Invoices. Got 19:1.",
           ].map((step, i) => (
@@ -175,7 +174,6 @@ const LiveKeepingComplianceGap = () => {
                 {i + 1}
               </div>
               <motion.div
-                whileHover={{ scale: 1.01, y: -2 }}
                 className="bg-white border-2 border-black rounded-xl p-4 flex-1"
               >
                 <p className="text-sm md:text-base text-ink/80 font-medium leading-relaxed">
@@ -188,14 +186,13 @@ const LiveKeepingComplianceGap = () => {
 
         <motion.div
           variants={itemVariants}
-          whileHover={{ scale: 1.005, y: -2 }}
           className="bg-ink border-2 border-black rounded-xl p-5 mt-4"
         >
           <p className="text-white text-sm md:text-base font-medium leading-relaxed">
             This changed everything about how the problem was presented.
             &#39;Low feature adoption&#39; sounds like a marketing problem.
             &#39;17:1 gap among paid users who are clearly generating these
-            documents — just not through us&#39; sounds like a product-trust and
+            documents, just not through us&#39; sounds like a product-trust and
             workflow-integration problem. These require completely different
             solutions. Framing mattered.
           </p>
@@ -204,7 +201,7 @@ const LiveKeepingComplianceGap = () => {
 
       {/* SECTION 3: WHAT I PRESENTED */}
       <div className="mt-8">
-        <h2 className="text-xs font-black text-ink/40 uppercase tracking-widest mb-4">
+        <h2 className="text-xs font-black text-ink/60 uppercase tracking-widest mb-4">
           THE DECK
         </h2>
 
@@ -215,16 +212,16 @@ const LiveKeepingComplianceGap = () => {
 
           {[
             "Slide 1: The gap, quantified. 17:1 ratio, rendered visually. One number on a slide. No text.",
-            "Slide 2: What this means in business terms. PRO+ users are paying for a feature they're not using. Tally is capturing usage from our paid segment. This is not adoption failure — it's trust failure.",
+            "Slide 2: What this means in business terms. PRO+ users are paying for a feature they're not using. Tally is capturing usage from our paid segment. This is not adoption failure: it's trust failure.",
             "Slide 3: Why users went to Tally. 4 extra steps. No invoice auto-population. Workflow learned over years. CA community endorses Tally.",
-            "Slide 4: This is not a feature gap. Tally has no competitive advantage here — they just have incumbency and trust. We can close this with product changes, not engineering heroics.",
+            "Slide 4: This is not a feature gap. Tally has no competitive advantage here: they just have incumbency and trust. We can close this with product changes, not engineering heroics.",
             "Slide 5: Recommended path. Two options with tradeoffs. Requesting greenlight to run a deeper investigation sprint before committing to either.",
           ].map((slide, i) => (
             <div
               key={i}
               className="flex items-center gap-3 mb-3 last:mb-0 bg-canvas border-2 border-black rounded-xl p-4"
             >
-              <span className="text-xs font-black text-ink/40 w-8">
+              <span className="text-xs font-black text-ink/60 w-8">
                 {i + 1}.
               </span>
               <p className="text-sm text-ink/80 font-medium leading-relaxed">
@@ -236,14 +233,13 @@ const LiveKeepingComplianceGap = () => {
 
         <motion.div
           variants={itemVariants}
-          whileHover={{ scale: 1.005, y: -2 }}
           className="bg-mint border-2 border-black rounded-xl p-5 mt-4"
         >
           <p className="text-sm md:text-base text-ink/80 font-medium leading-relaxed">
             The presentation went to VP and CEO level. The finding directly
             greenlit a cross-functional product investigation sprint that would
             not have happened without this analysis. The same diagnostic
-            methodology was reused immediately — and found the 19:1 E-Invoice
+            methodology was reused immediately, and found the 19:1 E-Invoice
             gap within two weeks.
           </p>
         </motion.div>
@@ -251,13 +247,12 @@ const LiveKeepingComplianceGap = () => {
 
       {/* SECTION 4: PARALLEL TRACK */}
       <div className="mt-8">
-        <h2 className="text-xs font-black text-ink/40 uppercase tracking-widest mb-4">
+        <h2 className="text-xs font-black text-ink/60 uppercase tracking-widest mb-4">
           PARALLEL TRACK
         </h2>
 
         <motion.div
           variants={itemVariants}
-          whileHover={{ scale: 1.005, y: -2 }}
           className="bg-blush border-2 border-black rounded-2xl p-7"
         >
           <p className="text-lg font-display font-black text-ink mb-4">
@@ -290,7 +285,7 @@ const LiveKeepingComplianceGap = () => {
                 key={i}
                 className="bg-white border-2 border-black rounded-xl p-4"
               >
-                <p className="text-xs font-black text-ink/40 uppercase mb-1">
+                <p className="text-xs font-black text-ink/60 uppercase mb-1">
                   {item.title}
                 </p>
                 <p className="text-sm text-ink/70 font-medium leading-relaxed">
@@ -314,13 +309,12 @@ const LiveKeepingComplianceGap = () => {
 
       {/* SECTION 5: RETROSPECTIVE */}
       <div className="mt-8">
-        <h2 className="text-xs font-black text-ink/40 uppercase tracking-widest mb-4">
+        <h2 className="text-xs font-black text-ink/60 uppercase tracking-widest mb-4">
           RETROSPECTIVE
         </h2>
 
         <motion.div
           variants={itemVariants}
-          whileHover={{ scale: 1.005, y: -2 }}
           className="bg-ink border-2 border-black rounded-2xl p-7"
         >
           <div className="space-y-4">
@@ -344,7 +338,7 @@ const LiveKeepingComplianceGap = () => {
                 Discovery calls were essential but the quantitative analysis had
                 to come first. Walking into a user call without the 17:1 number
                 would have produced anecdotes. Walking in with the number let me
-                ask much more specific questions — and users confirmed exactly
+                ask much more specific questions, and users confirmed exactly
                 what the data predicted.
               </p>
             </div>

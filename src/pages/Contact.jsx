@@ -1,6 +1,5 @@
 import React, { Suspense } from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
   CalendarDays,
@@ -40,7 +39,6 @@ const links = [
   },
 ];
 export default function Contact() {
-  const reduced = useReducedMotion();
   return (
     <>
       <PageMeta
@@ -68,11 +66,9 @@ export default function Contact() {
               <MapPin size={15} /> Kolkata, India · IST
             </span>
           </div>
-          <motion.div
+          <div
             className="wb-conversation-art"
             aria-hidden="true"
-            initial={reduced ? false : { opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
           >
             <span className="wb-label">INCOMING / A NEW POSSIBILITY</span>
             <div className="wb-art-message">
@@ -91,7 +87,7 @@ export default function Contact() {
                 OUR NEXT STEP
               </span>
             </div>
-          </motion.div>
+          </div>
         </header>
         <section
           className="wb-booking-invite"

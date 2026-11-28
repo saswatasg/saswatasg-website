@@ -456,7 +456,7 @@
       "url": "/case-studies/upcore-lead-scoring",
       "kind": "case study detail",
       "keywords": "",
-      "text": "The decision behind the score: Qualification turns prospect information into a consistent basis for deciding where to spend attention. A shared framework makes that decision easier to explain across the team. The output is a priority and a next action, rather than a promise that a prospect will convert. What I built: I developed a five-dimension qualification framework on a 100-point scale and applied it to the live pipeline. Four tiers—Hot, Warm, Educate and Park—make the score actionable. The framework supports commercial judgment; the score itself is not a measured probability of closing a deal."
+      "text": "The decision behind the score: Qualification turns prospect information into a consistent basis for deciding where to spend attention. A shared framework makes that decision easier to explain across the team. The output is a priority and a next action, rather than a promise that a prospect will convert. What I built: I developed a five-dimension qualification framework on a 100-point scale and applied it to the live pipeline. Four tiers (Hot, Warm, Educate and Park) make the score actionable. The framework supports commercial judgment; the score itself is not a measured probability of closing a deal."
     },
     {
       "id": "upcore-study-qualification-3",
@@ -564,7 +564,7 @@
     },
     {
       "id": "work-livekeeping-compliance-ai-opportunities-product-requirements",
-      "title": "LiveKeeping: Compliance AI Opportunities — Product Requirements",
+      "title": "LiveKeeping: Compliance AI opportunities: product requirements",
       "url": "/work",
       "kind": "product work",
       "keywords": "Product Requirements, AI Roadmap, Compliance",
@@ -580,7 +580,7 @@
     },
     {
       "id": "work-upcore-technologies-fractional-ai-officer-service-architecture",
-      "title": "Upcore Technologies: Fractional AI Officer — Service Architecture",
+      "title": "Upcore Technologies: Fractional AI officer: service architecture",
       "url": "/work",
       "kind": "product work",
       "keywords": "Service Design, AI Governance, Strategy",
@@ -596,7 +596,7 @@
     },
     {
       "id": "work-upcore-technologies-lead-qualification-a-shared-scorecard",
-      "title": "Upcore Technologies: Lead Qualification — A Shared Scorecard",
+      "title": "Upcore Technologies: Lead qualification: a shared scorecard",
       "url": "/case-studies/upcore-lead-scoring",
       "kind": "product work",
       "keywords": "B2B GTM, Qualification, Enterprise, Sales Ops",
@@ -604,55 +604,55 @@
     },
     {
       "id": "work-livekeeping-e-way-bill-adoption-diagnosis-17-1-compliance-gap",
-      "title": "LiveKeeping: E-Way Bill Adoption Diagnosis — 17:1 Compliance Gap",
+      "title": "LiveKeeping: E-Way Bill adoption diagnosis: 17:1 compliance gap",
       "url": "/case-studies/livekeeping-compliance-gap",
       "kind": "product work",
       "keywords": "Data Analytics, B2B SaaS, User Behavior, Executive Reporting",
       "text": "Conducted deep-dive analysis uncovering a massive drop-off where PRO+ users generated E-Way Bills externally via Tally rather than in-app. Presented the findings to leadership to inform roadmap discussions. 17:1 E-Way Bill gap · 19:1 E-Invoice gap · Executive decision support"
     },
     {
-      "id": "work-sierra-living-concepts-cart-checkout-flow-redesign-26-abandonment",
-      "title": "Sierra Living Concepts: Cart & Checkout Flow Redesign — –26% Abandonment",
+      "id": "work-sierra-living-concepts-cart-and-checkout-redesign-26-less-abandonment",
+      "title": "Sierra Living Concepts: Cart and checkout redesign: 26% less abandonment",
       "url": "/case-studies/cart-checkout",
       "kind": "product work",
       "keywords": "Checkout UX, GA4, Trust Signals, A/B Testing",
       "text": "Ran a friction audit combining GA4 step funnels and Clarity session evidence. Simplified fields, clarified trust signals, and adjusted error/validation UX. Checkout abandonment: 73. 1% → 53. 9% (–26%) · 480K sessions"
     },
     {
-      "id": "work-sierra-living-concepts-category-landing-page-redesign-34-leads",
-      "title": "Sierra Living Concepts: Category & Landing Page Redesign — +34% Leads",
+      "id": "work-sierra-living-concepts-category-and-landing-page-redesign-34-leads",
+      "title": "Sierra Living Concepts: Category and landing page redesign: +34% leads",
       "url": "/case-studies/category-discovery",
       "kind": "product work",
       "keywords": "Product Management, GA4, UX Design, Shopify",
       "text": "Led a 4-week sprint guided by GA4 custom events and Microsoft Clarity heatmaps. Replaced commodity category pages with story-driven, trust-led journeys. 1. 1M BigQuery events analyzed. Session-to-PDP-click: +17% · Qualified leads: +34% · Bounce: −16% · ATC: +27%"
     },
     {
-      "id": "work-sierra-living-concepts-lead-form-conversion-overhaul-124-in-28-days",
-      "title": "Sierra Living Concepts: Lead Form Conversion Overhaul — +124% in 28 Days",
+      "id": "work-sierra-living-concepts-lead-form-overhaul-124-in-28-days",
+      "title": "Sierra Living Concepts: Lead form overhaul: +124% in 28 days",
       "url": "/case-studies/lead-form",
       "kind": "product work",
       "keywords": "Product Management, UX, CRO, Analytics",
       "text": "Diagnosed event funnels and rage-clicks. Rebuilt static form into category-specific modules with Material 3 components, contextual microcopy, and latency fixes. Submission volume: +124% · Mobile completion time: −41% · Rage clicks: −68%"
     },
     {
-      "id": "work-sierra-living-concepts-lead-allocation-routing-gold-silver-bronze-system",
-      "title": "Sierra Living Concepts: Lead Allocation & Routing — Gold/Silver/Bronze System",
+      "id": "work-sierra-living-concepts-lead-allocation-and-routing-a-gold-silver-bronze-system",
+      "title": "Sierra Living Concepts: Lead allocation and routing: a Gold, Silver, Bronze system",
       "url": "/case-studies/sierra-lead-allocation",
       "kind": "product work",
       "keywords": "Sales Ops, Data Analysis, Routing Design, Revenue Operations",
       "text": "Built a data-backed lead routing system across 4 agents. Website forms (63. 5% CVR) routed differently from chat (4. 7% CVR). Designed a 30-day pilot with staged rollout objectives. Observed form source CVR: 63. 5% · Observed Bronze source CVR: 0. 4% · Days to close: 5. 2 → 3. 5 target"
     },
     {
-      "id": "work-livekeeping-send-greetings-nano-banana-ai-integration-168-engagement",
-      "title": "LiveKeeping: Send Greetings + Nano Banana AI Integration — +168% Engagement",
+      "id": "work-livekeeping-send-greetings-with-nano-banana-ai-168-engagement",
+      "title": "LiveKeeping: Send Greetings with Nano Banana AI: +168% engagement",
       "url": "/case-studies/livekeeping-send-greetings",
       "kind": "product work",
       "keywords": "AI Integration, Feature PM, India SMB, Engagement",
       "text": "Integrated Google Gemini Flash (Nano Banana) image AI into LiveKeeping's dormant Pro+ Send Greetings feature. Built a geo-segmented festival calendar across 5 Indian regions with 27 occasions. +168% reported feature engagement · 27 occasions · 5 geo-regions"
     },
     {
-      "id": "work-livekeeping-push-notification-architecture-27-triggers-priority-tiers-geo-segmented",
-      "title": "LiveKeeping: Push Notification Architecture — 27 Triggers, Priority Tiers, Geo-Segmented",
+      "id": "work-livekeeping-push-notification-architecture-27-triggers-priority-tiers-regional-targeting",
+      "title": "LiveKeeping: Push notification architecture: 27 triggers, priority tiers, regional targeting",
       "url": "/case-studies/livekeeping-notifications",
       "kind": "product work",
       "keywords": "Systems Design, Notification Strategy, GST Compliance, India SMB",
@@ -660,7 +660,7 @@
     },
     {
       "id": "work-livekeeping-daily-report-automation-3-sources-88-rows-11-am",
-      "title": "LiveKeeping: Daily Report Automation — 3 Sources, 88 Rows, 11 AM",
+      "title": "LiveKeeping: Daily report automation: 3 sources, 88 rows, 11 AM",
       "url": "/case-studies/livekeeping-report-automation",
       "kind": "product work",
       "keywords": "Google Apps Script, Kibana, MongoDB, GA4",
@@ -672,7 +672,7 @@
       "url": "/work",
       "kind": "product work",
       "keywords": "Funnel Design, Email Strategy, Growth, Landing Pages",
-      "text": "Redesigned the full-funnel webinar experience — landing page, email sequence, and post-session nurture. Mapped drop-off points across registration, attendance, and follow-up before rebuilding each touchpoint from the data up. 478 sign-ups/month · +51% from baseline"
+      "text": "Redesigned the full-funnel webinar experience: landing page, email sequence and post-session nurture. Mapped drop-off points across registration, attendance, and follow-up before rebuilding each touchpoint from the data up. 478 sign-ups/month · +51% from baseline"
     },
     {
       "id": "work-upcore-technologies-enterprise-outreach-optimization",
@@ -708,7 +708,7 @@
     },
     {
       "id": "work-livekeeping-e-invoice-adoption-diagnosis-19-1-gap",
-      "title": "LiveKeeping: E-Invoice Adoption Diagnosis — 19:1 Gap",
+      "title": "LiveKeeping: E-Invoice adoption diagnosis: 19:1 gap",
       "url": "/work",
       "kind": "product work",
       "keywords": "Product Discovery, Gap Analysis, Fintech",
@@ -752,7 +752,7 @@
       "url": "/work",
       "kind": "product work",
       "keywords": "CX, Product Ops, API Integration, Analytics",
-      "text": "Defined requirements, selected vendor, and designed track-my-order and self-serve flows with instrumentation. Reduced support load and unlocked cross-sell opportunities. Support tickets: −40% · NPS: +6 points · Cross-sell revenue: +43%"
+      "text": "Defined requirements, selected vendor, and designed track-my-order and self-serve flows with instrumentation. Reduced support load and opened cross-sell opportunities. Support tickets: −40% · NPS: +6 points · Cross-sell revenue: +43%"
     },
     {
       "id": "work-sierra-living-concepts-product-page-optimisation",
@@ -764,19 +764,19 @@
     },
     {
       "id": "work-freelance-caffena-coffee-delhi-acquisition-funnel-rebuild-coffee-d2c",
-      "title": "Freelance · Caffena Coffee, Delhi: Acquisition Funnel Rebuild — Coffee D2C",
+      "title": "Freelance · Caffena Coffee, Delhi: Acquisition funnel rebuild: coffee D2C",
       "url": "/work",
       "kind": "product work",
       "keywords": "Growth Consulting, Performance Marketing, CRO, D2C",
-      "text": "Rebuilt the coffee brand's full acquisition funnel — landing pages, offer architecture, and paid media creative testing — while working full-time at Sierra Living Concepts. Revenue: ₹1. 62L → ₹5. 78L/mo (+257%)"
+      "text": "Rebuilt the coffee brand’s full acquisition funnel (landing pages, offer architecture and paid-media creative testing) while working full-time at Sierra Living Concepts. Revenue: ₹1. 62L → ₹5. 78L/mo (+257%)"
     },
     {
-      "id": "work-freelance-diwan-plywood-jaipur-lead-gen-engine-home-interiors",
-      "title": "Freelance · Diwan Plywood, Jaipur: Lead-Gen Engine — Home Interiors",
+      "id": "work-freelance-diwan-plywood-jaipur-lead-generation-engine-home-interiors",
+      "title": "Freelance · Diwan Plywood, Jaipur: Lead generation engine: home interiors",
       "url": "/work",
       "kind": "product work",
       "keywords": "Lead Gen, Growth Consulting, Funnel Design, India D2C",
-      "text": "Designed and ran an always-on lead-generation engine for a home interiors brand — offer positioning, landing flow, and qualification filters. 478–523 qualified leads/mo · CPL: ₹277–293"
+      "text": "Designed and ran an always-on lead-generation engine for a home interiors brand: offer positioning, landing flow and qualification filters. 478–523 qualified leads/mo · CPL: ₹277–293"
     },
     {
       "id": "credential-claude-101",
@@ -1200,7 +1200,7 @@
       "url": "/blog/discovery-to-roadmap",
       "kind": "article",
       "keywords": "",
-      "text": "I coordinated sprint planning and backlogs with a six-developer team, without formal reporting authority. What the evidence needs to explain An interview count is useful context, but it does not explain a product decision by itself. A decision needs the problem, the evidence supporting it, the alternatives and the constraints. The following is a practical checklist for reviewing an opportunity brief—not a reproduction of a particular interview script or a confidential client artifact: - Problem: Which workflow is difficult, and for whom? - Evidence: What was observed directly, and what remains an assumption? - Value: What changes if the problem is solved?"
+      "text": "I coordinated sprint planning and backlogs with a six-developer team, without formal reporting authority. What the evidence needs to explain An interview count is useful context, but it does not explain a product decision by itself. A decision needs the problem, the evidence supporting it, the alternatives and the constraints. The following is a practical checklist for reviewing an opportunity brief. It is not a reproduction of a particular interview script or a confidential client artifact: - Problem: Which workflow is difficult, and for whom? - Evidence: What was observed directly, and what remains an assumption? - Value: What changes if the problem is solved?"
     },
     {
       "id": "article-discovery-to-roadmap-4",

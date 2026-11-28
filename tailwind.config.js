@@ -59,8 +59,8 @@ module.exports = {
         sm: "calc(var(--radius) - 8px)",
       },
       fontFamily: {
-        display: ['"Satoshi"', '"General Sans"', 'system-ui', 'sans-serif'],
-        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+        display: ['"Satoshi"', '"Satoshi Fallback"', '"Inter Variable"', 'system-ui', 'sans-serif'],
+        sans: ['"Inter Variable"', '"Inter Fallback"', 'system-ui', 'sans-serif'],
       },
       keyframes: {
         "accordion-down": {

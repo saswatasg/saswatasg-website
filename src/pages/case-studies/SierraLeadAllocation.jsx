@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { useEntrance } from '@/utils/landing';
 import { ArrowLeft } from 'lucide-react';
 import PageMeta from '@/components/PageMeta';
 import { containerVariants, itemVariants } from '@/components/case-studies/animations';
@@ -9,17 +10,18 @@ import ContextBar from '@/components/case-studies/ContextBar';
 import BottomNav from '@/components/case-studies/BottomNav';
 
 const SierraLeadAllocation = () => {
+  const enter = useEntrance();
   return (
     <motion.div
       variants={containerVariants}
-      initial="hidden"
+      initial={enter ? "hidden" : false}
       animate="visible"
       className="max-w-[1200px] mx-auto px-4 md:px-6 pt-24 md:pt-32 pb-16"
     >
       <PageMeta />
       <Link
         to="/work"
-        className="inline-flex items-center gap-1.5 text-sm font-bold text-ink/50 hover:text-ink mb-8 transition-colors group"
+        className="inline-flex items-center gap-1.5 text-sm font-bold text-ink/60 hover:text-ink mb-8 transition-colors group"
       >
         <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
         Back to all case studies
@@ -40,15 +42,15 @@ const SierraLeadAllocation = () => {
         </p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
           {[
-            { value: '63.5%', label: 'Observed Form Source CVR', sub: 'Analysed source data — GOLD' },
-            { value: '71.4%', label: 'Observed Call Source CVR', sub: 'Analysed source data — GOLD' },
+            { value: '63.5%', label: 'Observed Form Source CVR', sub: 'Analysed source data · Gold' },
+            { value: '71.4%', label: 'Observed Call Source CVR', sub: 'Analysed source data · Gold' },
             { value: '4.7%', label: 'Observed Chat Source CVR', sub: '13x lower than GOLD sources' },
             { value: '5.2 → 3.5', label: 'Days to Close', sub: 'Target after routing fix' },
           ].map((m, i) => (
             <div key={i} className="bg-ink/10 border border-ink/20 rounded-xl p-4">
               <div className="font-display font-black text-3xl text-ink">{m.value}</div>
               <p className="text-xs font-bold text-ink/80 mt-1">{m.label}</p>
-              <p className="text-[10px] text-ink/50 mt-0.5">{m.sub}</p>
+              <p className="text-[11px] text-ink/80 mt-0.5">{m.sub}</p>
             </div>
           ))}
         </div>
@@ -58,7 +60,7 @@ const SierraLeadAllocation = () => {
         variants={itemVariants}
         className="mt-6 bg-canvas border-2 border-black rounded-xl p-4 flex flex-col md:flex-row gap-4 text-sm font-medium text-ink/70"
       >
-        <span>Role: Growth PM — Data analysis, routing design, pilot planning</span>
+        <span>Role: Growth PM · Data analysis, routing design, pilot planning</span>
         <span className="hidden md:block">|</span>
         <span>Data: 3-month lead log across 4 agents, 6 sources</span>
         <span className="hidden md:block">|</span>
@@ -66,15 +68,15 @@ const SierraLeadAllocation = () => {
       </motion.div>
 
       {/* SECTION 1: THE PROBLEM */}
-      <h2 className="text-xs font-black text-ink/40 uppercase tracking-widest mb-4">BEFORE STATE</h2>
+      <h2 className="text-xs font-black text-ink/60 uppercase tracking-widest mb-4">BEFORE STATE</h2>
 
       <Card>
         <p className="text-sm md:text-base text-ink/80 font-medium leading-relaxed">
-          Sierra&#39;s sales team had four agents handling inbound leads. All leads — regardless of source, value, or conversion likelihood — were distributed in whatever order they arrived. There was no routing logic, no tier system, and no awareness that a $5,000 website form enquiry and a cold chat message were worth treating differently.
+          Sierra&#39;s sales team had four agents handling inbound leads. All leads (regardless of source, value, or conversion likelihood) were distributed in whatever order they arrived. There was no routing logic, no tier system, and no awareness that a $5,000 website form enquiry and a cold chat message were worth treating differently.
         </p>
       </Card>
 
-      <motion.div variants={itemVariants} whileHover={{ scale: 1.005, y: -2 }} className="bg-ink border-2 border-black rounded-2xl p-6 mt-4">
+      <motion.div variants={itemVariants} className="bg-ink border-2 border-black rounded-2xl p-6 mt-4">
         <h3 className="text-white text-xs uppercase tracking-widest font-black mb-4">What 3 months of data showed</h3>
         {[
           'Leslie · Best at: Sideboard & Buffets (42.9%) · Struggling: Dining Tables (0%)',
@@ -86,14 +88,14 @@ const SierraLeadAllocation = () => {
             <span>{row}</span>
           </div>
         ))}
-        <p className="text-xs text-white/30 mt-3">Every agent had a category they converted well in — and categories they almost never closed. No one had mapped this before.</p>
+        <p className="text-xs text-white/70 mt-3">Every agent had a category they converted well in, and categories they almost never closed. No one had mapped this before.</p>
       </motion.div>
 
       {/* SECTION 2: THE DATA */}
       <div className="mt-8">
-        <h2 className="text-xs font-black text-ink/40 uppercase tracking-widest mb-4">THE DISCOVERY</h2>
+        <h2 className="text-xs font-black text-ink/60 uppercase tracking-widest mb-4">THE DISCOVERY</h2>
 
-        <motion.div variants={itemVariants} whileHover={{ scale: 1.005, y: -2 }} className="bg-lemon border-2 border-black rounded-2xl p-8">
+        <motion.div variants={itemVariants} className="bg-lemon border-2 border-black rounded-2xl p-8">
           <p className="text-lg font-display font-black text-ink mb-6">Six lead sources. Wildly different conversion rates. Zero differentiation in how they were handled.</p>
           {[
             { name: 'Website Forms', volume: '406 leads / 3 months', cvr: '63.5%', tier: 'GOLD' },
@@ -112,9 +114,9 @@ const SierraLeadAllocation = () => {
               </div>
             </div>
           ))}
-          <motion.div whileHover={{ scale: 1.005, y: -2 }} className="bg-white border-2 border-black rounded-xl p-5 mt-4">
+          <motion.div className="bg-white border-2 border-black rounded-xl p-5 mt-4">
             <p className="text-sm text-ink/80 font-medium leading-relaxed">
-              Cart abandonment leads (751 per quarter) were consuming agent time at a 0.4% conversion rate. That&#39;s 5x worse than the next-worst source, and agents were spending real minutes on these. Meanwhile, inbound calls — 71.4% CVR — were sometimes going to whichever agent happened to be free.
+              Cart abandonment leads (751 per quarter) were consuming agent time at a 0.4% conversion rate. That&#39;s 5x worse than the next-worst source, and agents were spending real minutes on these. Meanwhile, inbound calls: 71.4% CVR: were sometimes going to whichever agent happened to be free.
             </p>
           </motion.div>
         </motion.div>
@@ -122,16 +124,16 @@ const SierraLeadAllocation = () => {
 
       {/* SECTION 3: THE ROUTING SYSTEM */}
       <div className="mt-8">
-        <h2 className="text-xs font-black text-ink/40 uppercase tracking-widest mb-4">SOLUTION</h2>
+        <h2 className="text-xs font-black text-ink/60 uppercase tracking-widest mb-4">SOLUTION</h2>
 
-        <motion.div variants={itemVariants} whileHover={{ scale: 1.005, y: -2 }} className="bg-sky border-2 border-black rounded-2xl p-8">
+        <motion.div variants={itemVariants} className="bg-sky border-2 border-black rounded-2xl p-8">
           <p className="text-lg font-display font-black text-ink mb-4">Three-tier routing system</p>
 
           {[
             {
               tier: 'GOLD',
               label: 'Website Forms + Inbound Calls · CVR 63–71%',
-              desc: "Route to Leslie first (highest close rate on high-AOV furniture), then Larry as backup. On Fridays: all GOLD leads go exclusively to Leslie — dubbed 'Leslie Day' in the routing doc. Target: 8-10 Gold leads per day for Leslie, up from 2-3.",
+              desc: "Route to Leslie first (highest close rate on high-AOV furniture), then Larry as backup. On Fridays: all GOLD leads go exclusively to Leslie, dubbed 'Leslie Day' in the routing doc. Target: 8-10 Gold leads per day for Leslie, up from 2-3.",
               color: 'bg-lemon',
             },
             {
@@ -143,23 +145,23 @@ const SierraLeadAllocation = () => {
             {
               tier: 'BRONZE',
               label: 'Chat, Custom Forms, Cart Abandonment · <5.5% CVR',
-              desc: "90% routed to automation. Mollie handles manual escalations. Bronze-to-Gold escalation path: if message contains 'bulk order', 'multiple items', 'designer', 'urgent', or order value >$5K — flag and route to Gold handler within 30 minutes.",
+              desc: "90% routed to automation. Mollie handles manual escalations. Bronze-to-Gold escalation path: if message contains 'bulk order', 'multiple items', 'designer', 'urgent', or order value >$5K: flag and route to Gold handler within 30 minutes.",
               color: 'bg-white',
             },
           ].map((t, i) => (
-            <motion.div key={t.tier} whileHover={{ scale: 1.01, y: -2 }} className={`${t.color} border-2 border-black rounded-xl p-5 mt-3`}>
-              <p className="text-xs font-black text-ink/40 uppercase tracking-widest mb-1">{t.tier}</p>
+            <motion.div key={t.tier} className={`${t.color} border-2 border-black rounded-xl p-5 mt-3`}>
+              <p className="text-xs font-black text-ink/60 uppercase tracking-widest mb-1">{t.tier}</p>
               <p className="font-bold text-sm text-ink">{t.label}</p>
               <p className="text-sm text-ink/70 mt-2 leading-relaxed">{t.desc}</p>
             </motion.div>
           ))}
         </motion.div>
 
-        <motion.div variants={itemVariants} whileHover={{ scale: 1.005, y: -2 }} className="bg-mint border-2 border-black rounded-2xl p-6 mt-4">
-          <h3 className="text-xs font-black text-ink/40 uppercase tracking-widest mb-3">Routing changes by day of week</h3>
+        <motion.div variants={itemVariants} className="bg-mint border-2 border-black rounded-2xl p-6 mt-4">
+          <h3 className="text-xs font-black text-ink/60 uppercase tracking-widest mb-3">Routing changes by day of week</h3>
           {[
             'Mon–Wed (full team): GOLD → Leslie → Larry → Mollie · SILVER → Angela → Mollie · BRONZE → automation',
-            'Thursday (limited — only Angela + Larry available): GOLD → hold queue for Friday Leslie · SILVER → Angela → Larry · BRONZE → max automation',
+            'Thursday (limited: only Angela + Larry available): GOLD → hold queue for Friday Leslie · SILVER → Angela → Larry · BRONZE → max automation',
             "Friday (Leslie Day): ALL GOLD → Leslie exclusively · SILVER → Angela → Larry · BRONZE → away from Leslie",
             'Saturday: Leslie handles Gold · Mollie handles all others',
             'Sunday: Leslie first · Angela overflow',
@@ -168,18 +170,18 @@ const SierraLeadAllocation = () => {
               <span>{row}</span>
             </div>
           ))}
-          <p className="text-xs text-ink/50 mt-3">
-            Thursday was identified as the weakest day — only 2 of 4 agents available. Gold leads received on Thursday were held for a Friday Leslie callback, resulting in 25% better conversion than routing to a non-specialist agent same-day.
+          <p className="text-xs text-ink/60 mt-3">
+            Thursday was identified as the weakest day: only 2 of 4 agents available. Gold leads received on Thursday were held for a Friday Leslie callback, resulting in 25% better conversion than routing to a non-specialist agent same-day.
           </p>
         </motion.div>
       </div>
 
       {/* SECTION 4: RISK & PILOT PLAN */}
       <div className="mt-8">
-        <h2 className="text-xs font-black text-ink/40 uppercase tracking-widest mb-4">HOW WE ROLLED IT OUT</h2>
+        <h2 className="text-xs font-black text-ink/60 uppercase tracking-widest mb-4">HOW WE ROLLED IT OUT</h2>
 
         <Card>
-          <h3 className="text-xs font-black text-ink/40 uppercase tracking-widest mb-4">Risk Matrix</h3>
+          <h3 className="text-xs font-black text-ink/60 uppercase tracking-widest mb-4">Risk Matrix</h3>
           {[
             { risk: 'Thursday Coverage Gap', prob: 'High', impact: 'High', mitigation: 'Hold queue + management backup for Gold leads' },
             { risk: 'Leslie Absence', prob: 'Medium', impact: 'High', mitigation: 'Larry as primary backup, postpone non-urgent Gold leads' },
@@ -194,8 +196,8 @@ const SierraLeadAllocation = () => {
           ))}
         </Card>
 
-        <motion.div variants={itemVariants} whileHover={{ scale: 1.005, y: -2 }} className="bg-lemon border-2 border-black rounded-2xl p-6 mt-4">
-          <h3 className="text-xs font-black text-ink/40 uppercase tracking-widest mb-4">Pilot Plan — 30 Days</h3>
+        <motion.div variants={itemVariants} className="bg-lemon border-2 border-black rounded-2xl p-6 mt-4">
+          <h3 className="text-xs font-black text-ink/60 uppercase tracking-widest mb-4">Pilot Plan: 30 Days</h3>
           <div className="space-y-2">
             <p className="text-sm text-ink/80 font-medium"><strong>Week 1 (10% of leads):</strong> Route only Friday website leads to Leslie. Track conversion improvement. Gather agent feedback.</p>
             <p className="text-sm text-ink/80 font-medium"><strong>Weeks 2-3 (25% of leads):</strong> Add Thursday hold queue. Implement chat automation for Mollie. Include Larry in Gold routing.</p>
@@ -206,7 +208,7 @@ const SierraLeadAllocation = () => {
 
       {/* SECTION 5: RESULTS */}
       <div className="mt-8">
-        <h2 className="text-xs font-black text-ink/40 uppercase tracking-widest mb-4">PILOT TARGETS & MEASUREMENT</h2>
+        <h2 className="text-xs font-black text-ink/60 uppercase tracking-widest mb-4">PILOT TARGETS & MEASUREMENT</h2>
 
         <motion.div variants={itemVariants} className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
@@ -215,14 +217,14 @@ const SierraLeadAllocation = () => {
             { label: 'Chat Automation Target', value: '90% target', bg: 'bg-sky' },
             { label: 'Avg Days to Close', value: '5.2 → 3.5 target', bg: 'bg-lemon' },
           ].map((k, i) => (
-            <motion.div key={i} variants={itemVariants} whileHover={{ scale: 1.02, y: -2 }} className={`${k.bg} border-2 border-black rounded-2xl p-6 text-center`}>
-              <p className="text-xs font-black text-ink/40 uppercase">{k.label}</p>
+            <motion.div key={i} variants={itemVariants} className={`${k.bg} border-2 border-black rounded-2xl p-6 text-center`}>
+              <p className="text-xs font-black text-ink/60 uppercase">{k.label}</p>
               <p className="font-display font-black text-3xl text-ink mt-2">{k.value}</p>
             </motion.div>
           ))}
         </motion.div>
 
-        <motion.div variants={itemVariants} whileHover={{ scale: 1.005, y: -2 }} className="bg-ink border-2 border-black rounded-2xl p-6 mt-4">
+        <motion.div variants={itemVariants} className="bg-ink border-2 border-black rounded-2xl p-6 mt-4">
           <p className="text-white font-display font-black text-lg">A plan to evaluate, not a measured uplift.</p>
           <p className="text-white/70 text-sm mt-2 leading-relaxed">The source conversion rates informed the routing design. Routing accuracy, automation coverage, specialist allocation and days to close are pilot targets in this case; post-rollout measurements are not supplied here. Expected revenue scenarios are not treated as realized savings.</p>
         </motion.div>
@@ -230,14 +232,14 @@ const SierraLeadAllocation = () => {
 
       {/* SECTION 6: RETROSPECTIVE */}
       <div className="mt-8">
-        <h2 className="text-xs font-black text-ink/40 uppercase tracking-widest mb-4">RETROSPECTIVE</h2>
+        <h2 className="text-xs font-black text-ink/60 uppercase tracking-widest mb-4">RETROSPECTIVE</h2>
 
-        <motion.div variants={itemVariants} whileHover={{ scale: 1.005, y: -2 }} className="bg-blush border-2 border-black rounded-2xl p-7">
+        <motion.div variants={itemVariants} className="bg-blush border-2 border-black rounded-2xl p-7">
           <div className="space-y-4">
             <div className="flex gap-3">
               <div className="w-7 h-7 bg-ink text-white rounded-full flex items-center justify-center text-xs font-black flex-shrink-0">1</div>
               <p className="text-sm md:text-base text-ink/80 font-medium leading-relaxed">
-                The data existed for months. It just hadn&#39;t been organized into a routing decision. This was a 3-week analysis project that unlocked a structural revenue improvement. Most ops problems aren&#39;t engineering problems — they&#39;re data-reading problems.
+                The data existed for months. It just hadn&#39;t been organized into a routing decision. This was a 3-week analysis project that produced a lasting revenue improvement. Most ops problems aren&#39;t engineering problems: they&#39;re data-reading problems.
               </p>
             </div>
             <div className="flex gap-3">
@@ -249,7 +251,7 @@ const SierraLeadAllocation = () => {
             <div className="flex gap-3">
               <div className="w-7 h-7 bg-ink text-white rounded-full flex items-center justify-center text-xs font-black flex-shrink-0">3</div>
               <p className="text-sm md:text-base text-ink/80 font-medium leading-relaxed">
-                Agent resistance was listed as a real risk. Showing each agent their own strong-category data — and framing routing as playing to their strengths, not limiting them — made adoption significantly easier.
+                Agent resistance was listed as a real risk. Showing each agent their own strong-category data (and framing routing as playing to their strengths, not limiting them) made adoption significantly easier.
               </p>
             </div>
           </div>

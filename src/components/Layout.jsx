@@ -1,20 +1,47 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { lazy, Suspense, useState, useEffect, useRef } from "react";
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import { useLocation } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WorkbenchMotion from "@/components/workbench/WorkbenchMotion";
-import PortfolioGuide from "@/components/PortfolioGuide";
-import BookingDialog from "@/components/BookingDialog";
-import WhatsAppModal from "@/components/WhatsAppModal";
-import CaseStudyPopup from "@/components/CaseStudyPopup";
+// Overlays load only when needed, keeping them out of every page's first load.
+const PortfolioGuide = lazy(() => import("@/components/PortfolioGuide"));
+const BookingDialog = lazy(() => import("@/components/BookingDialog"));
+const WhatsAppModal = lazy(() => import("@/components/WhatsAppModal"));
+const CaseStudyPopup = lazy(() => import("@/components/CaseStudyPopup"));
 import { Toaster } from "@/components/ui/toaster";
 import { trackEvent } from "@/utils/analytics";
 
 const Layout = ({ children }) => {
   const [popupSlug, setPopupSlug] = useState(null);
+  const [requested, setRequested] = useState({});
   const location = useLocation();
   const maxScroll = useRef(0);
+
+  // The first open request mounts the dialog, already open.
+  useEffect(() => {
+    const listeners = {
+      openScheduleBooking: () => setRequested((r) => ({ ...r, booking: true })),
+      openWhatsApp: () => setRequested((r) => ({ ...r, whatsapp: true })),
+    };
+    for (const [event, fn] of Object.entries(listeners))
+      window.addEventListener(event, fn);
+    return () => {
+      for (const [event, fn] of Object.entries(listeners))
+        window.removeEventListener(event, fn);
+    };
+  }, []);
+
+  // The AI guide's launcher arrives once the page is idle.
+  useEffect(() => {
+    const show = () => setRequested((r) => ({ ...r, guide: true }));
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(show, { timeout: 3000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = setTimeout(show, 1500);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const handler = (e) => setPopupSlug(e.detail);
@@ -67,8 +94,10 @@ const Layout = ({ children }) => {
         <main id="main-content" className="flex-grow flex flex-col">
           {children}
         </main>
-        <WhatsAppModal />
-        <BookingDialog />
+        <Suspense fallback={null}>
+          {requested.whatsapp && <WhatsAppModal initialOpen />}
+          {requested.booking && <BookingDialog initialOpen />}
+        </Suspense>
         <AnimatePresence>
           {popupSlug && (
             <motion.div
@@ -78,17 +107,21 @@ const Layout = ({ children }) => {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.15 }}
             >
-              <CaseStudyPopup
-                slug={popupSlug}
-                onClose={() => setPopupSlug(null)}
-              />
+              <Suspense fallback={null}>
+                <CaseStudyPopup
+                  slug={popupSlug}
+                  onClose={() => setPopupSlug(null)}
+                />
+              </Suspense>
             </motion.div>
           )}
         </AnimatePresence>
         <Footer />
         <Toaster />
       </div>
-      <PortfolioGuide />
+      <Suspense fallback={null}>
+        {requested.guide && <PortfolioGuide />}
+      </Suspense>
     </MotionConfig>
   );
 };

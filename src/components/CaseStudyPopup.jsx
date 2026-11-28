@@ -41,10 +41,10 @@ const CaseStudyPopup = ({ slug, onClose }) => {
 
           <div className="p-6 md:p-8 relative z-10">
             <div className="flex items-center gap-2 mb-3">
-              <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg border border-black text-[10px] font-bold ${cs.bg === 'bg-ink' ? 'bg-white text-ink' : 'bg-ink text-white'}`}>
+              <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg border border-black text-[11px] font-bold ${cs.bg === 'bg-ink' ? 'bg-white text-ink' : 'bg-ink text-white'}`}>
                 {cs.company}
               </span>
-              <span className={`text-[10px] font-bold ${cs.textColorMuted}`}>{cs.year}</span>
+              <span className={`text-[11px] font-bold ${cs.textColorMuted}`}>{cs.year}</span>
             </div>
 
             <h2 className={`text-xl md:text-2xl font-display font-black ${cs.textColor} mb-3 leading-tight`}>
@@ -59,7 +59,7 @@ const CaseStudyPopup = ({ slug, onClose }) => {
               {cs.stats.map((stat, si) => (
                 <div key={si} className={`${cs.accentClass} border-2 border-black rounded-xl p-3 text-center`}>
                   <div className={`text-lg md:text-xl font-display font-black ${cs.textColor}`}>{stat.value}</div>
-                  <p className={`text-[10px] font-bold ${cs.textColorMuted} mt-0.5`}>{stat.label}</p>
+                  <p className={`text-[11px] font-bold ${cs.textColorMuted} mt-0.5`}>{stat.label}</p>
                 </div>
               ))}
             </div>
@@ -68,7 +68,7 @@ const CaseStudyPopup = ({ slug, onClose }) => {
               {cs.tags.map((tag) => (
                 <span
                   key={tag}
-                  className={`px-2 py-0.5 rounded-lg ${cs.bg === 'bg-ink' ? 'bg-white/10 text-white/60' : 'bg-white text-ink/60'} text-[9px] font-bold border-2 border-black`}
+                  className={`px-2 py-0.5 rounded-lg ${cs.bg === 'bg-ink' ? 'bg-white/10 text-white/60' : 'bg-white text-ink/60'} text-[11px] font-bold border-2 border-black`}
                 >
                   {tag}
                 </span>

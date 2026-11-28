@@ -1,17 +1,15 @@
 import postStats from './postStats.json';
+// Generated from each article's frontmatter by tools/generate-static-files.mjs,
+// so listings never bundle the articles themselves.
+import postIndex from './postIndex.json';
 
-const postModules = import.meta.glob('/content/blog/*.mdx', { eager: true });
-
-export const posts = Object.entries(postModules)
-  .map(([filePath, mod]) => {
-    const slug = filePath.split('/').pop().replace(/\.mdx$/, '');
-    const stats = postStats[slug] || {};
+export const posts = postIndex
+  .map((frontmatter) => {
+    const stats = postStats[frontmatter.slug] || {};
     return {
-      slug,
-      ...(mod.frontmatter || {}),
-      // Computed at build time by tools/generate-static-files.mjs — overrides
-      // any hand-authored frontmatter value so reading time stays honest.
-      readingMinutes: stats.readingMinutes ?? mod.frontmatter?.readingMinutes ?? 1,
+      ...frontmatter,
+      // Reading time is computed at build time from the article text.
+      readingMinutes: stats.readingMinutes ?? frontmatter.readingMinutes ?? 1,
       wordCount: stats.wordCount ?? 0,
     };
   })
@@ -46,7 +44,7 @@ export const PILLAR_CTA = {
   },
   growth: {
     title: 'Curious how these numbers were found?',
-    body: 'Browse the case studies behind the checkout improvements, form results and routing decisions — or just say hello.',
+    body: 'Browse the case studies behind the checkout improvements, form results and routing decisions, or say hello.',
     ctas: [
       { label: "Let's talk", href: null, action: 'book' },
       { label: 'See the work', href: '/work' },

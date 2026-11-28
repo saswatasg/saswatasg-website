@@ -24,7 +24,7 @@ const BlogLayout = ({ post, children }) => {
         <link rel="canonical" href={postUrl} />
         <link rel="alternate" href={postUrl} hrefLang="en" />
         <link rel="alternate" href={postUrl} hrefLang="x-default" />
-        <link rel="alternate" type="application/rss+xml" title="Saswata S. Sengupta — Blog" href={`${SITE_URL}/feed.xml`} />
+        <link rel="alternate" type="application/rss+xml" title="Writing by Saswata S. Sengupta" href={`${SITE_URL}/feed.xml`} />
         <meta property="og:type" content="article" />
         <meta property="og:title" content={post.title} />
         <meta property="og:description" content={post.description} />
@@ -87,7 +87,7 @@ const BlogLayout = ({ post, children }) => {
           <span className="text-ink/70 truncate">{post.title}</span>
         </nav>
 
-        <span className={`inline-block text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded ${pillarMeta.accent} text-ink mb-4`}>
+        <span className={`inline-block text-[11px] font-black uppercase tracking-widest px-2 py-0.5 rounded ${pillarMeta.accent} text-ink mb-4`}>
           {pillarMeta.label}
         </span>
         <h1 className="text-3xl md:text-4xl lg:text-[2.75rem] font-display font-black text-ink leading-tight mb-4">

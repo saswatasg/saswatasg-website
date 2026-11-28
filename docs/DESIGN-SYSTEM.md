@@ -29,21 +29,24 @@ adapted through scoped compatibility rules in the system stylesheet.
 | Gold                            | #F2C85B                                                 |
 | Supporting surfaces             | Sage, blue and clay from the existing editorial palette |
 | Accessible coral action         | #A5432E with white text                                 |
-| Headings                        | Satoshi / display fallback                              |
-| Reading text                    | Inter, 16px, generous line height                       |
+| Display type                    | Satoshi 700 and 900, self-hosted (`--font-display`)     |
+| Text type                       | Inter Variable, every weight real (`--font-text`)       |
+| Smallest text and labels        | 11px; labels uppercase at 0.06em tracking               |
+| Emphasis in headings            | Red-pen colour (#AD3923), never italics                 |
 | Major panel corner              | 0px                                                     |
 | Control / nested diagram corner | 4px                                                     |
 | Major panel border              | 2px solid ink                                           |
 | Resting panel elevation         | 4px 4px 0 ink; mobile 3px 3px 0 ink                     |
 | Interactive panel hover         | 7px 7px 0 ink; mobile 4px 4px 0 ink                     |
 | Control elevation               | 2px 2px 0 ink                                           |
+| Spacing                         | Padding, margins and gaps on a 4px grid                 |
 | Easing                          | cubic-bezier(.22, 1, .36, 1)                            |
 
 ## Components
 
 - Hero cards, project stories, product cards, testimonials, blog cards, page
   graphics, career surfaces and About panels share the square outline/shadow.
-- Both rotating hero cards use identical geometry; each keeps its existing
+- Both hero card carousels use identical geometry; each keeps its existing
   fixed dimensions across content variants. The portrait retains its original
   layered print framing, rotation and stronger hard shadow.
 - Controls use compact rectangular geometry, a minimum 44px touch height and
@@ -110,3 +113,46 @@ Independent products have one compact showcase immediately before Selected Work.
 ### Confirmed evidence
 
 LiveKeeping's reporting workflow was deployed and used daily. The lead-form result is **+124% submission volume**, distinct from the separately scoped role metric. Lead-routing source conversion rates remain observed inputs, and pilot targets remain targets. The greetings result is a reported engagement change without claiming isolated causal attribution.
+
+## Direction (unslop review, November 2026)
+
+- Product: a product manager's evidence of work for hiring managers and founders.
+- Character: candid, exact, a little warm.
+- World: an editor's desk: paper, ink, a red pen and a highlighter.
+- Accents: coral is the red pen (actions and emphasis); amber is the
+  highlighter (the current page, selection, metric stickers). No third accent.
+- Signature: the hard ink shadow under paper cards. Moments: the portrait
+  sheet in the hero, the build-lab recordings and the case-study charts.
+
+## Motion
+
+- One signature moment: the hero sheet bends as the build lab slides over it.
+  Section titles rise in word by word once. The navigation hides while reading
+  down and returns on scroll up.
+- No tilt, cursor glows, parallax, hover zoom or decorative loops. Carousels
+  start still; visitors can step through them or press play.
+- Nothing above the fold waits for an entrance animation: the first screen
+  paints straight from the prerendered HTML. Reduced-motion visitors get the
+  same markup without animation.
+
+## Performance rules
+
+- Images and video are imported from `src/assets`, so the build hashes their
+  names and they are cached for a year. Run `node tools/optimize-images.mjs`
+  after replacing a source in `assets-src/` (not deployed).
+- Fonts are self-hosted; never load fonts or CSS from a CDN. They arrive
+  after the first paint and swap in over metric-matched Arial fallbacks, so
+  any new face needs its own fallback in `src/styles/fonts.css`.
+- Prerendering waits for every lazy route and Suspense boundary, then inlines
+  the CSS each page uses. The first paint needs nothing but the HTML and its
+  hero image. The full stylesheet, the fonts and the app bundle load after
+  the page has painted and loaded, or on the first tap, scroll or key press,
+  and React hydrates the markup in place.
+- So every page must read and look right before JavaScript runs: no content
+  that only appears after hydration above the fold, and no links that need
+  JavaScript to work.
+- Overlays (booking, WhatsApp, case-study popup, AI guide) load on demand.
+  Analytics loads after the first interaction.
+- HTML must nest validly (no `<p>` inside `<p>`), or the page fails to
+  hydrate and re-renders from scratch.
+

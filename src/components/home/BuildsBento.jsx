@@ -1,12 +1,18 @@
 import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Boxes } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import { productEvidence } from "@/data/professionalProfile";
 import { openSourceProjects } from "@/data/projectsData";
 import AnimatedHeading from "@/components/motion/AnimatedHeading";
-import useTilt from "@/components/motion/useTilt";
 import { trackEvent } from "@/utils/analytics";
+import dhanplanVideo from "@/assets/builds/dhanplan.mp4";
+import dhanplanPoster from "@/assets/builds/dhanplan.jpg";
+import meldsteadVideo from "@/assets/builds/meldstead.mp4";
+import meldsteadPoster from "@/assets/builds/meldstead.jpg";
+import lintelPoster from "@/assets/builds/lintel.jpg";
+import pixelVideo from "@/assets/builds/pixel.mp4";
+import pixelPoster from "@/assets/builds/pixel.jpg";
 
 // Independent products only; client and employer work lives on /work and /builds.
 const builds = [
@@ -18,8 +24,8 @@ const builds = [
     live: true,
     line: "A free retirement planner for India: will your money last, and what closes the gap?",
     metric: productEvidence.dhanplan.metrics[0],
-    video: "/assets/builds/dhanplan.mp4",
-    poster: "/assets/builds/dhanplan.jpg",
+    video: dhanplanVideo,
+    poster: dhanplanPoster,
     layout: "wide",
   },
   {
@@ -29,8 +35,8 @@ const builds = [
     status: "Beta",
     line: "Docs, tasks, whiteboards and timelines in one project you share with a link.",
     metric: productEvidence.meldstead.metrics[0],
-    video: "/assets/builds/meldstead.mp4",
-    poster: "/assets/builds/meldstead.jpg",
+    video: meldsteadVideo,
+    poster: meldsteadPoster,
     layout: "wide",
   },
   {
@@ -40,7 +46,7 @@ const builds = [
     status: "In App Store review",
     line: "A Mac app in the notch: voice typing, meeting notes, a teleprompter and focus.",
     video: null,
-    poster: "/assets/builds/lintel.jpg",
+    poster: lintelPoster,
     layout: "wide",
   },
   {
@@ -49,8 +55,8 @@ const builds = [
     href: "https://pixel-display-dun.vercel.app/",
     status: "Hardware MVP",
     line: "A web studio for a 32×32 Bluetooth display.",
-    video: "/assets/builds/pixel.mp4",
-    poster: "/assets/builds/pixel.jpg",
+    video: pixelVideo,
+    poster: pixelPoster,
     layout: "small",
   },
 ];
@@ -81,39 +87,39 @@ function LoopVideo({ src, poster, label }) {
     observer.observe(video);
     return () => observer.disconnect();
   }, [reduced]);
+  // The still is a lazy <img> rather than the video's poster attribute, which
+  // browsers fetch straight away even for cards far below the fold.
   return (
-    <video
-      ref={ref}
-      src={src}
-      poster={poster}
-      muted
-      loop
-      playsInline
-      preload="none"
-      aria-label={label}
-    />
+    <>
+      <img
+        src={poster}
+        alt=""
+        width="960"
+        height="600"
+        loading="lazy"
+        decoding="async"
+      />
+      <video
+        ref={ref}
+        src={src}
+        muted
+        loop
+        playsInline
+        preload="none"
+        aria-label={label}
+      />
+    </>
   );
 }
 
-function BentoCard({ build, index }) {
-  const tilt = useTilt({ max: build.layout === "small" ? 6 : 4 });
-  const reduced = useReducedMotion();
+function BentoCard({ build }) {
   return (
-    <motion.a
+    <a
       href={build.href}
       target="_blank"
       rel="noopener noreferrer"
       className={`wb-bento-card wb-bento-${build.layout} wb-bento-${build.id}`}
       onClick={() => trackEvent("homepage_builds", "open_product", build.name)}
-      initial={reduced ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{
-        duration: 0.5,
-        delay: index * 0.06,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      {...tilt}
     >
       <div className="wb-bento-media">
         {build.video ? (
@@ -148,22 +154,14 @@ function BentoCard({ build, index }) {
           </span>
         )}
       </div>
-      <span className="wb-bento-glow" aria-hidden="true" />
-    </motion.a>
+    </a>
   );
 }
 
 function MoreCard() {
-  const tilt = useTilt({ max: 6 });
-  const reduced = useReducedMotion();
   return (
-    <motion.div
+    <div
       className="wb-bento-card wb-bento-more"
-      initial={reduced ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.5, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-      {...tilt}
     >
       <Link
         to="/builds"
@@ -185,8 +183,7 @@ function MoreCard() {
           aria-hidden="true"
         />
       </Link>
-      <span className="wb-bento-glow" aria-hidden="true" />
-    </motion.div>
+    </div>
   );
 }
 
@@ -208,8 +205,8 @@ export default function BuildsBento() {
         </Link>
       </header>
       <div className="wb-bento-grid">
-        {builds.map((build, i) => (
-          <BentoCard build={build} index={i} key={build.id} />
+        {builds.map((build) => (
+          <BentoCard build={build} key={build.id} />
         ))}
         <MoreCard />
       </div>

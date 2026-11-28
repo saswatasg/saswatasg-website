@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/components/ui/use-toast";
@@ -24,7 +23,7 @@ const ContactForm = () => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (value && !emailRegex.test(value)) {
       setEmailError(
-        "That email won’t deliver — check the domain (e.g., ana@company.com)",
+        "That email won’t deliver. Check the domain, for example ana@company.com",
       );
       trackEvent("contact_form", "field_error", "email");
       return false;
@@ -134,11 +133,7 @@ const ContactForm = () => {
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+    <div
     >
       <div className="bg-white border-2 border-black rounded-2xl p-8 md:p-12 lg:p-14 w-full max-w-2xl mx-auto">
         <h2 className="text-xl font-display font-black text-ink mb-1">
@@ -214,7 +209,7 @@ const ContactForm = () => {
                   id="email-hint"
                   className="text-[11px] font-bold text-ink/50 mt-1"
                 >
-                  Work email is fine — I only reply, never market.
+                  A work email is fine. I only reply; no marketing.
                 </p>
               )}
             </div>
@@ -262,7 +257,7 @@ const ContactForm = () => {
               className="mt-1 rounded-xl border-2 border-black"
             />
             <p id="contact-message-hint" className="text-xs text-ink/70 mt-1">
-              A little context helps—at least 10 characters.
+              A little context helps: at least 10 characters.
             </p>
             <div className="text-xs font-bold text-ink/60 text-right mt-1">
               {message.length} / {MAX_MESSAGE_LENGTH}
@@ -295,7 +290,7 @@ const ContactForm = () => {
           </p>
         </form>
       </div>
-    </motion.div>
+    </div>
   );
 };
 

@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { useEntrance } from "@/utils/landing";
 import { ArrowLeft } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
 import {
@@ -12,17 +13,18 @@ import ContextBar from "@/components/case-studies/ContextBar";
 import BottomNav from "@/components/case-studies/BottomNav";
 
 const LeadForm = () => {
+  const enter = useEntrance();
   return (
     <motion.div
       variants={containerVariants}
-      initial="hidden"
+      initial={enter ? "hidden" : false}
       animate="visible"
       className="max-w-[1200px] mx-auto px-4 md:px-6 pt-24 md:pt-32 pb-16"
     >
       <PageMeta />
       <Link
         to="/work"
-        className="inline-flex items-center gap-1.5 text-sm font-bold text-ink/50 hover:text-ink mb-8 transition-colors group"
+        className="inline-flex items-center gap-1.5 text-sm font-bold text-ink/60 hover:text-ink mb-8 transition-colors group"
       >
         <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
         Back to all case studies
@@ -80,7 +82,7 @@ const LeadForm = () => {
                 {m.value}
               </div>
               <p className="text-xs font-bold text-ink/80 mt-1">{m.label}</p>
-              <p className="text-[10px] text-ink/50 mt-0.5">{m.sub}</p>
+              <p className="text-[11px] text-ink/80 mt-0.5">{m.sub}</p>
             </div>
           ))}
         </div>
@@ -91,7 +93,7 @@ const LeadForm = () => {
         className="mt-6 bg-white border-2 border-black rounded-xl p-4 flex flex-col md:flex-row gap-4 text-sm font-medium text-ink/70"
       >
         <span>
-          Role: Growth PM — UX diagnosis, form architecture, A/B test design,
+          Role: Growth PM · UX diagnosis, form architecture, A/B test design,
           front-end implementation
         </span>
         <span className="hidden md:block">|</span>
@@ -105,7 +107,7 @@ const LeadForm = () => {
 
       {/* SECTION 1: BEFORE STATE */}
       <div className="mt-8">
-        <h2 className="text-xs font-black text-ink/40 uppercase tracking-widest mb-4">
+        <h2 className="text-xs font-black text-ink/60 uppercase tracking-widest mb-4">
           BEFORE STATE
         </h2>
 
@@ -122,12 +124,11 @@ const LeadForm = () => {
 
         <motion.div
           variants={itemVariants}
-          whileHover={{ scale: 1.005, y: -2 }}
           className="bg-mint border-2 border-black rounded-xl p-5 mt-4"
         >
           <p className="text-sm md:text-base text-ink/80 font-medium leading-relaxed">
             Clarity rage-click maps told the real story. Users were clicking the
-            submit button repeatedly — sometimes 8-10 times — because nothing
+            submit button repeatedly, sometimes 8-10 times, because nothing
             happened. The latency made the form feel broken. Mobile users were
             particularly affected: touch targets were at 32px instead of the
             recommended 48px minimum, causing mistaps on adjacent fields.
@@ -136,14 +137,13 @@ const LeadForm = () => {
 
         <motion.div
           variants={itemVariants}
-          whileHover={{ scale: 1.005, y: -2 }}
           className="bg-blush border-2 border-black rounded-xl p-5 mt-4"
         >
           <p className="text-sm md:text-base text-ink/80 font-medium leading-relaxed">
             The compounding friction effect was the real problem. Each issue
             alone was annoying. Together, they made the form feel actively
             hostile. Users who might have tolerated one frustration encountered
-            four in sequence — and left. The form wasn&#39;t losing users at one
+            four in sequence, and left. The form wasn&#39;t losing users at one
             specific point; it was grinding them down across the entire
             interaction.
           </p>
@@ -152,13 +152,12 @@ const LeadForm = () => {
 
       {/* SECTION 2: HOW I FOUND IT */}
       <div className="mt-8">
-        <h2 className="text-xs font-black text-ink/40 uppercase tracking-widest mb-4">
+        <h2 className="text-xs font-black text-ink/60 uppercase tracking-widest mb-4">
           HOW I FOUND IT
         </h2>
 
         <motion.div
           variants={itemVariants}
-          whileHover={{ scale: 1.005, y: -2 }}
           className="bg-mint border-2 border-black rounded-2xl p-8"
         >
           <p className="text-lg font-display font-black text-ink mb-6">
@@ -167,17 +166,16 @@ const LeadForm = () => {
           </p>
 
           {[
-            "Analysed GA4 form interaction events alongside Clarity session recordings and rage-click maps. The submit button had a 3-5 second delay between click and response — caused by non-deferred third-party scripts blocking the event listener.",
-            "Identified that validation errors only appeared after full submission — users had no way to know if their input was correct until they had completed every field and clicked submit. The phone number field was the worst: a hidden format requirement with no preview.",
-            "Measured mobile touch targets at 32px on average across all form fields — 33% below the 48px WCAG minimum. Cross-referenced with mobile rage-click locations: concentrated around the phone number and submit button areas.",
-            "Mapped the field-by-field drop-off rate using GA4 form interaction events. The phone number field had the highest abandonment rate at 23% of users who reached it — more than double the next highest field. The format restriction was the primary cause.",
+            "Analysed GA4 form interaction events alongside Clarity session recordings and rage-click maps. The submit button had a 3-5 second delay between click and response, caused by non-deferred third-party scripts blocking the event listener.",
+            "Identified that validation errors only appeared after full submission: users had no way to know if their input was correct until they had completed every field and clicked submit. The phone number field was the worst: a hidden format requirement with no preview.",
+            "Measured mobile touch targets at 32px on average across all form fields: 33% below the 48px WCAG minimum. Cross-referenced with mobile rage-click locations: concentrated around the phone number and submit button areas.",
+            "Mapped the field-by-field drop-off rate using GA4 form interaction events. The phone number field had the highest abandonment rate at 23% of users who reached it: more than double the next highest field. The format restriction was the primary cause.",
           ].map((step, i) => (
             <div key={i} className="flex gap-3 mb-4 last:mb-0">
               <div className="w-7 h-7 bg-ink text-white rounded-full flex items-center justify-center text-xs font-black flex-shrink-0">
                 {i + 1}
               </div>
               <motion.div
-                whileHover={{ scale: 1.01, y: -2 }}
                 className="bg-white border-2 border-black rounded-xl p-4 flex-1"
               >
                 <p className="text-sm md:text-base text-ink/80 font-medium leading-relaxed">
@@ -190,14 +188,13 @@ const LeadForm = () => {
 
         <motion.div
           variants={itemVariants}
-          whileHover={{ scale: 1.005, y: -2 }}
           className="bg-ink border-2 border-black rounded-xl p-5 mt-4"
         >
           <p className="text-white text-sm md:text-base font-medium leading-relaxed">
             The compounding friction hypothesis was critical. Each issue alone
             was a 5-10% drag. Together, they created a perceived cost that was
             higher than the sum of individual friction points. Fixing them
-            partially would leave the form feeling better — but still below its
+            partially would leave the form feeling better, but still below its
             potential. The hypothesis shaped the decision to rebuild
             comprehensively rather than patch incrementally.
           </p>
@@ -206,7 +203,7 @@ const LeadForm = () => {
 
       {/* SECTION 3: WHAT WE SHIPPED */}
       <div className="mt-8">
-        <h2 className="text-xs font-black text-ink/40 uppercase tracking-widest mb-4">
+        <h2 className="text-xs font-black text-ink/60 uppercase tracking-widest mb-4">
           WHAT WE SHIPPED
         </h2>
 
@@ -217,15 +214,15 @@ const LeadForm = () => {
           </p>
 
           {[
-            "Rebuilt the form using Material 3 components for consistent styling, interaction patterns, and accessibility. Added real-time inline validation with contextual microcopy that explained each field requirement before submission — users saw errors as they typed.",
+            "Rebuilt the form using Material 3 components for consistent styling, interaction patterns, and accessibility. Added real-time inline validation with contextual microcopy that explained each field requirement before submission: users saw errors as they typed.",
             "Fixed the client-side latency by deferring non-critical scripts and lazy-loading third-party widgets. The submit button now responded within 200ms. Also added a loading state so users knew the system was processing.",
-            "Increased mobile touch targets to 48px minimum across all fields. Added the phone number format hint as visible label text with live formatting — users saw the expected format as they typed. Used category-specific form modules instead of a one-size-fits-all layout.",
+            "Increased mobile touch targets to 48px minimum across all fields. Added the phone number format hint as visible label text with live formatting: users saw the expected format as they typed. Used category-specific form modules instead of a one-size-fits-all layout.",
           ].map((fix, i) => (
             <div
               key={i}
               className="flex items-center gap-3 mb-3 last:mb-0 bg-canvas border-2 border-black rounded-xl p-4"
             >
-              <span className="text-xs font-black text-ink/40 w-8">
+              <span className="text-xs font-black text-ink/60 w-8">
                 {i + 1}.
               </span>
               <p className="text-sm text-ink/80 font-medium leading-relaxed">
@@ -259,10 +256,9 @@ const LeadForm = () => {
             <motion.div
               key={i}
               variants={itemVariants}
-              whileHover={{ scale: 1.02, y: -2 }}
               className={`${k.bg} border-2 border-black rounded-2xl p-5 text-center`}
             >
-              <p className="text-xs font-black text-ink/40 uppercase">
+              <p className="text-xs font-black text-ink/60 uppercase">
                 {k.label}
               </p>
               <p className="font-display font-black text-xl text-ink mt-2">
@@ -275,7 +271,7 @@ const LeadForm = () => {
 
       {/* SECTION 4: OUTCOME */}
       <div className="mt-8">
-        <h2 className="text-xs font-black text-ink/40 uppercase tracking-widest mb-4">
+        <h2 className="text-xs font-black text-ink/60 uppercase tracking-widest mb-4">
           WHAT THIS CHANGED
         </h2>
 
@@ -292,10 +288,9 @@ const LeadForm = () => {
             <motion.div
               key={i}
               variants={itemVariants}
-              whileHover={{ scale: 1.02, y: -2 }}
               className={`${k.bg} border-2 border-black rounded-2xl p-6 text-center`}
             >
-              <p className="text-xs font-black text-ink/40 uppercase">
+              <p className="text-xs font-black text-ink/60 uppercase">
                 {k.label}
               </p>
               <p className="font-display font-black text-3xl text-ink mt-2">
@@ -307,7 +302,6 @@ const LeadForm = () => {
 
         <motion.div
           variants={itemVariants}
-          whileHover={{ scale: 1.005, y: -2 }}
           className="bg-ink border-2 border-black rounded-2xl p-6 mt-4"
         >
           <p className="text-white font-display font-black text-lg">
@@ -329,13 +323,12 @@ const LeadForm = () => {
 
       {/* SECTION 5: RETROSPECTIVE */}
       <div className="mt-8">
-        <h2 className="text-xs font-black text-ink/40 uppercase tracking-widest mb-4">
+        <h2 className="text-xs font-black text-ink/60 uppercase tracking-widest mb-4">
           RETROSPECTIVE
         </h2>
 
         <motion.div
           variants={itemVariants}
-          whileHover={{ scale: 1.005, y: -2 }}
           className="bg-mint border-2 border-black rounded-2xl p-7"
         >
           <div className="space-y-4">
@@ -348,7 +341,7 @@ const LeadForm = () => {
                 showed users were leaving the form page. Clarity showed them
                 clicking the submit button 10 times in frustration before
                 leaving. The behavioural data and the quantitative data needed
-                each other — neither alone was enough.
+                each other, neither alone was enough.
               </p>
             </div>
             <div className="flex gap-3">

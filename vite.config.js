@@ -12,7 +12,9 @@ import iframeRouteRestorationPlugin from './plugins/vite-plugin-iframe-route-res
 import selectionModePlugin from './plugins/selection-mode/vite-plugin-selection-mode.js';
 import rehypeWrapTables from './plugins/rehype-wrap-tables.mjs';
 
-const isDev = process.env.NODE_ENV !== 'production';
+// Development-only editor plugins stay out of production and of prerendering.
+const isDev =
+	process.env.NODE_ENV !== 'production' && process.env.PRERENDER !== '1';
 
 const configHorizonsViteErrorHandler = `
 const observer = new MutationObserver((mutations) => {
@@ -325,7 +327,6 @@ export default defineConfig({
 				manualChunks: {
 					vendor: ['react', 'react-dom', 'react-router-dom'],
 					motion: ['framer-motion'],
-					blog: ['./src/data/blogPosts.js'],
 				}
 			}
 		}

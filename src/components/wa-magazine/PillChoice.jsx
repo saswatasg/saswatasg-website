@@ -26,7 +26,7 @@ const PillChoice = ({ label, hint, options, value, onChange, name }) => (
           >
             {opt.label}
             {opt.sub && (
-              <span className={`block text-[10px] font-medium mt-0.5 ${selected ? 'text-white/60' : 'text-ink/40'}`}>
+              <span className={`block text-[11px] font-medium mt-0.5 ${selected ? 'text-white/60' : 'text-ink/40'}`}>
                 {opt.sub}
               </span>
             )}

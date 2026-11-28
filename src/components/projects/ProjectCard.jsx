@@ -1,6 +1,5 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { trackEvent } from "@/utils/analytics";
 
@@ -13,17 +12,12 @@ export default function ProjectCard({
   caseStudyLink,
   companyName,
 }) {
-  const reduced = useReducedMotion();
   return (
-    <motion.article
+    <article
       className="wb-preview-card"
       style={{
         "--wb-panel-tone": `var(--wb-${["sage", "clay", "blue", "gold", "lilac"][index % 5]})`,
       }}
-      initial={reduced ? false : { opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.4 }}
     >
       <div className="wb-preview-visual wb-project-result">
         <strong>{result || "Product work"}</strong>
@@ -47,6 +41,6 @@ export default function ProjectCard({
           </Link>
         )}
       </div>
-    </motion.article>
+    </article>
   );
 }

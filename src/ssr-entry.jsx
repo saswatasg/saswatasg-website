@@ -6,15 +6,27 @@ import App from '@/App';
 
 export function renderApp({ path }) {
   const helmetData = new HelmetData({});
-  let stream;
   let renderError = null;
+  let markReady;
+  let markFailed;
+  // Resolves once every lazy route and Suspense boundary has rendered, so the
+  // prerendered HTML holds the finished page instead of a loading fallback.
+  const ready = new Promise((resolve, reject) => {
+    markReady = resolve;
+    markFailed = reject;
+  });
 
-  stream = renderToPipeableStream(
+  const stream = renderToPipeableStream(
     <StaticRouter location={path}>
       <App helmetContext={helmetData.context} />
     </StaticRouter>,
     {
-      onAllReady() {},
+      onAllReady() {
+        markReady();
+      },
+      onShellError(err) {
+        markFailed(err);
+      },
       onError(err) {
         renderError = err;
         console.error(`[prerender] error on ${path}:`, err.message);
@@ -22,5 +34,5 @@ export function renderApp({ path }) {
     }
   );
 
-  return { stream, helmetData, getRenderError: () => renderError };
+  return { stream, ready, helmetData, getRenderError: () => renderError };
 }

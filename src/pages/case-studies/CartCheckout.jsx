@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { useEntrance } from "@/utils/landing";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
 import {
@@ -12,20 +13,21 @@ import ContextBar from "@/components/case-studies/ContextBar";
 import BottomNav from "@/components/case-studies/BottomNav";
 
 const CartCheckout = () => {
+  const enter = useEntrance();
   return (
     <motion.div
       variants={containerVariants}
-      initial="hidden"
+      initial={enter ? "hidden" : false}
       animate="visible"
       className="max-w-[1200px] mx-auto px-4 md:px-6 pt-24 md:pt-32 pb-16"
     >
       <PageMeta
-        title="Case Study: Cart & Checkout — –26% | Saswata S. Sengupta"
+        title="Checkout abandonment down 26% | Saswata S. Sengupta"
         description="How I reduced checkout abandonment from 73.1% to 53.9% through checkout instrumentation and three targeted fixes at Sierra Living Concepts."
       />
       <Link
         to="/work"
-        className="inline-flex items-center gap-1.5 text-sm font-bold text-ink/50 hover:text-ink mb-8 transition-colors group"
+        className="inline-flex items-center gap-1.5 text-sm font-bold text-ink/60 hover:text-ink mb-8 transition-colors group"
       >
         <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
         Back to all case studies
@@ -85,7 +87,7 @@ const CartCheckout = () => {
                 {m.value}
               </div>
               <p className="text-xs font-bold text-ink/80 mt-1">{m.label}</p>
-              <p className="text-[10px] text-ink/50 mt-0.5">{m.sub}</p>
+              <p className="text-[11px] text-ink/80 mt-0.5">{m.sub}</p>
             </div>
           ))}
         </div>
@@ -96,7 +98,7 @@ const CartCheckout = () => {
         className="mt-6 bg-white border-2 border-black rounded-xl p-4 flex flex-col md:flex-row gap-4 text-sm font-medium text-ink/70"
       >
         <span>
-          Role: Growth PM — Instrumentation, diagnosis, A/B test design,
+          Role: Growth PM · Instrumentation, diagnosis, A/B test design,
           stakeholder communication
         </span>
         <span className="hidden md:block">|</span>
@@ -140,13 +142,13 @@ const CartCheckout = () => {
       </section>
       {/* SECTION 1: BEFORE STATE */}
       <div className="mt-8">
-        <h2 className="text-xs font-black text-ink/40 uppercase tracking-widest mb-4">
+        <h2 className="text-xs font-black text-ink/60 uppercase tracking-widest mb-4">
           BEFORE STATE
         </h2>
 
         <Card>
           <p className="text-sm md:text-base text-ink/80 font-medium leading-relaxed">
-            Checkout abandonment was sitting at 73.1% — a significant leak in
+            Checkout abandonment was sitting at 73.1%: a significant leak in
             the conversion funnel. The business knew the number but not the why.
             No funnel instrumentation existed below the product detail page. The
             default Shopify analytics showed a flat abandonment rate with no
@@ -157,25 +159,23 @@ const CartCheckout = () => {
 
         <motion.div
           variants={itemVariants}
-          whileHover={{ scale: 1.005, y: -2 }}
           className="bg-coral/20 border-2 border-black rounded-xl p-5 mt-4"
         >
           <p className="text-sm md:text-base text-ink/80 font-medium leading-relaxed">
             Three months of GA4 data existed. Nobody had configured custom
             events for the checkout flow. The team was optimising based on
-            aggregate numbers and anecdotal support tickets — trying to fix a
+            aggregate numbers and anecdotal support tickets, trying to fix a
             leak they couldn&#39;t see.
           </p>
         </motion.div>
 
         <motion.div
           variants={itemVariants}
-          whileHover={{ scale: 1.005, y: -2 }}
           className="bg-sky border-2 border-black rounded-xl p-5 mt-4"
         >
           <p className="text-sm md:text-base text-ink/80 font-medium leading-relaxed">
             Baymard Institute&#39;s large-scale checkout research identified 8
-            critical UX violations in the current flow — overlapping with the
+            critical UX violations in the current flow, overlapping with the
             exact friction points customers were quietly abandoning over. The
             data existed. It just hadn&#39;t been connected to Sierra&#39;s
             specific implementation.
@@ -185,13 +185,12 @@ const CartCheckout = () => {
 
       {/* SECTION 2: HOW I FOUND IT */}
       <div className="mt-8">
-        <h2 className="text-xs font-black text-ink/40 uppercase tracking-widest mb-4">
+        <h2 className="text-xs font-black text-ink/60 uppercase tracking-widest mb-4">
           HOW I FOUND IT
         </h2>
 
         <motion.div
           variants={itemVariants}
-          whileHover={{ scale: 1.005, y: -2 }}
           className="bg-blush border-2 border-black rounded-2xl p-8"
         >
           <p className="text-lg font-display font-black text-ink mb-6">
@@ -199,7 +198,7 @@ const CartCheckout = () => {
           </p>
 
           {[
-            "Configured GA4 custom events across every checkout step — cart view, shipping information, payment information, order review, purchase. No checkout had ever been instrumented below the 'added to cart' event.",
+            "Configured GA4 custom events across every checkout step: cart view, shipping information, payment information, order review, purchase. No checkout had ever been instrumented below the 'added to cart' event.",
             "Layered Microsoft Clarity heatmaps and session recordings on top. Watched 50+ full checkout sessions across desktop and mobile. The patterns were consistent and unmistakable.",
             "Cross-referenced Clarity rage-click data with GA4 event drop-off. Three distinct clusters emerged within two weeks of instrumentation: shipping estimate abandonment, promo code rage clicks, and payment error exits with no recovery path.",
           ].map((step, i) => (
@@ -208,7 +207,6 @@ const CartCheckout = () => {
                 {i + 1}
               </div>
               <motion.div
-                whileHover={{ scale: 1.01, y: -2 }}
                 className="bg-white border-2 border-black rounded-xl p-4 flex-1"
               >
                 <p className="text-sm md:text-base text-ink/80 font-medium leading-relaxed">
@@ -221,14 +219,13 @@ const CartCheckout = () => {
 
         <motion.div
           variants={itemVariants}
-          whileHover={{ scale: 1.005, y: -2 }}
           className="bg-ink border-2 border-black rounded-xl p-5 mt-4"
         >
           <p className="text-white text-sm md:text-base font-medium leading-relaxed">
             What looked like &#39;high checkout abandonment&#39; was actually
             three separate problems happening to different users at different
             points. Treating them as one problem would have fixed nothing. Each
-            required a specific, independent fix — and they didn&#39;t need a
+            required a specific, independent fix, and they didn&#39;t need a
             checkout rebuild.
           </p>
         </motion.div>
@@ -236,7 +233,7 @@ const CartCheckout = () => {
 
       {/* SECTION 3: WHAT WE SHIPPED */}
       <div className="mt-8">
-        <h2 className="text-xs font-black text-ink/40 uppercase tracking-widest mb-4">
+        <h2 className="text-xs font-black text-ink/60 uppercase tracking-widest mb-4">
           WHAT WE SHIPPED
         </h2>
 
@@ -246,15 +243,15 @@ const CartCheckout = () => {
           </p>
 
           {[
-            "Fix 1 — Shipping cost on the cart page. Users were reaching the shipping estimate step and seeing the full cost for the first time. Added transparent shipping cost display on the cart page so users saw the complete total before entering checkout.",
-            "Fix 2 — Promo code validation. Users were rage-clicking a non-functional promo code field. Fixed inline validation with error messaging that told users exactly what went wrong — wrong format, expired code, or ineligible category.",
-            'Fix 3 — Payment error recovery. Users were abandoning after a generic "something went wrong" message. Replaced with specific copy referencing card type, expiry, or network decline — and added a visible retry path.',
+            "Fix 1: Shipping cost on the cart page. Users were reaching the shipping estimate step and seeing the full cost for the first time. Added transparent shipping cost display on the cart page so users saw the complete total before entering checkout.",
+            "Fix 2: Promo code validation. Users were rage-clicking a non-functional promo code field. Fixed inline validation with error messaging that told users exactly what went wrong: wrong format, expired code, or ineligible category.",
+            'Fix 3: Payment error recovery. Users were abandoning after a generic "something went wrong" message. Replaced with specific copy referencing card type, expiry, or network decline, and added a visible retry path.',
           ].map((fix, i) => (
             <div
               key={i}
               className="flex items-center gap-3 mb-3 last:mb-0 bg-canvas border-2 border-black rounded-xl p-4"
             >
-              <span className="text-xs font-black text-ink/40 w-8">
+              <span className="text-xs font-black text-ink/60 w-8">
                 {i + 1}.
               </span>
               <p className="text-sm text-ink/80 font-medium leading-relaxed">
@@ -288,10 +285,9 @@ const CartCheckout = () => {
             <motion.div
               key={i}
               variants={itemVariants}
-              whileHover={{ scale: 1.02, y: -2 }}
               className={`${k.bg} border-2 border-black rounded-2xl p-5 text-center`}
             >
-              <p className="text-xs font-black text-ink/40 uppercase">
+              <p className="text-xs font-black text-ink/60 uppercase">
                 {k.label}
               </p>
               <p className="font-display font-black text-xl text-ink mt-2">
@@ -304,7 +300,7 @@ const CartCheckout = () => {
 
       {/* SECTION 4: OUTCOME */}
       <div className="mt-8">
-        <h2 className="text-xs font-black text-ink/40 uppercase tracking-widest mb-4">
+        <h2 className="text-xs font-black text-ink/60 uppercase tracking-widest mb-4">
           WHAT THIS CHANGED
         </h2>
 
@@ -325,10 +321,9 @@ const CartCheckout = () => {
             <motion.div
               key={i}
               variants={itemVariants}
-              whileHover={{ scale: 1.02, y: -2 }}
               className={`${k.bg} border-2 border-black rounded-2xl p-6 text-center`}
             >
-              <p className="text-xs font-black text-ink/40 uppercase">
+              <p className="text-xs font-black text-ink/60 uppercase">
                 {k.label}
               </p>
               <p className="font-display font-black text-3xl text-ink mt-2">
@@ -340,7 +335,6 @@ const CartCheckout = () => {
 
         <motion.div
           variants={itemVariants}
-          whileHover={{ scale: 1.005, y: -2 }}
           className="bg-ink border-2 border-black rounded-2xl p-6 mt-4"
         >
           <p className="text-white font-display font-black text-lg">
@@ -361,13 +355,12 @@ const CartCheckout = () => {
 
       {/* SECTION 5: RETROSPECTIVE */}
       <div className="mt-8">
-        <h2 className="text-xs font-black text-ink/40 uppercase tracking-widest mb-4">
+        <h2 className="text-xs font-black text-ink/60 uppercase tracking-widest mb-4">
           RETROSPECTIVE
         </h2>
 
         <motion.div
           variants={itemVariants}
-          whileHover={{ scale: 1.005, y: -2 }}
           className="bg-blush border-2 border-black rounded-2xl p-7"
         >
           <div className="space-y-4">
@@ -377,7 +370,7 @@ const CartCheckout = () => {
               </div>
               <p className="text-sm md:text-base text-ink/80 font-medium leading-relaxed">
                 The three problems looked like one because the data only showed
-                the aggregate. Step-level instrumentation was the unlock —
+                the aggregate. Step-level instrumentation is what separated them:
                 without it, we were trying to diagnose a three-part fracture
                 with a single X-ray. Always instrument before you diagnose.
               </p>
@@ -417,7 +410,7 @@ const CartCheckout = () => {
           Read the full breakdown
         </p>
         <p className="text-lg font-display font-black leading-snug">
-          How I took checkout abandonment from 73.1% to 53.9% — a complete
+          How I took checkout abandonment from 73.1% to 53.9%: a complete
           teardown with the numbers, the three friction points, and the fixes.
         </p>
         <Link

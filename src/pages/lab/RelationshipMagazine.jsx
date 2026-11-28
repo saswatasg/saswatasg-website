@@ -282,7 +282,7 @@ const RelationshipMagazine = () => {
                     {detected.senders.map((s) => (
                       <div key={s} className="bg-canvas border-2 border-black rounded-xl p-2.5">
                         <div className="text-lg font-black text-ink">{detected.message_counts[s]}</div>
-                        <p className="text-[10px] font-bold text-ink/60">messages from {s}</p>
+                        <p className="text-[11px] font-bold text-ink/60">messages from {s}</p>
                       </div>
                     ))}
                   </div>
@@ -412,7 +412,7 @@ const RelationshipMagazine = () => {
         )}
       </AnimatePresence>
 
-      <p className="text-center text-[10px] text-ink/30 font-medium mt-8 flex items-center justify-center gap-1">
+      <p className="text-center text-[11px] text-ink/30 font-medium mt-8 flex items-center justify-center gap-1">
         <FileText className="w-3 h-3" /> Unlisted tool — not indexed, not linked from the site.
       </p>
     </div>

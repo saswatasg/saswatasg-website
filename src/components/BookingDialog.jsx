@@ -5,11 +5,14 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { CalendarDays, X, Mail, Loader2 } from "lucide-react";
 import { SCHEDULE_URL } from "@/utils/openCalendar";
 
-export default function BookingDialog() {
-  const [open, setOpen] = useState(false);
+// Loaded on first request; `initialOpen` covers the request that loaded it.
+export default function BookingDialog({ initialOpen = false }) {
+  const [open, setOpen] = useState(initialOpen);
   const [loaded, setLoaded] = useState(false);
   const [revision, setRevision] = useState(0);
-  const opener = useRef(null);
+  const opener = useRef(
+    typeof document === "undefined" ? null : document.activeElement,
+  );
   useEffect(() => {
     const show = () => {
       opener.current = document.activeElement;
@@ -40,7 +43,7 @@ export default function BookingDialog() {
           <header className="booking-heading">
             <CalendarDays size={25} aria-hidden="true" />
             <div>
-              <Dialog.Title>Meet Saswata!</Dialog.Title>
+              <Dialog.Title>Book a call with Saswata</Dialog.Title>
               <Dialog.Description>
                 Choose a time for a 30-minute conversation. Book right here.
               </Dialog.Description>
