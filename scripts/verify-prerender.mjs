@@ -1,5 +1,6 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { NOINDEX_SITE } from "./site-env.mjs";
 
 const root = process.cwd();
 const dist = path.join(root, "dist");
@@ -158,7 +159,10 @@ for (const route of ROUTES) {
   const robots = [
     ...html.matchAll(/<meta[^>]*name="robots"[^>]*content="([^"]*)"/gi),
   ].map((m) => m[1]);
-  if (robots.length > 0) {
+  if (NOINDEX_SITE) {
+    if (robots.length !== 1 || !/noindex/i.test(robots[0]))
+      fail(route, "dev build page is missing its noindex robots meta");
+  } else if (robots.length > 0) {
     fail(
       route,
       `unexpected robots meta on indexable route: ${robots.join(" | ")}`,

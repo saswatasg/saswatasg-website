@@ -4,6 +4,7 @@ import { promises as fs } from "node:fs";
 import { Writable } from "node:stream";
 import { createServer as createHttpServer } from "node:http";
 import path from "node:path";
+import { NOINDEX_SITE } from "./site-env.mjs";
 
 const root = process.cwd();
 const dist = path.join(root, "dist");
@@ -183,9 +184,14 @@ function preloadPriorityPicture(html) {
   );
 }
 
-// Inline the CSS each page uses, then defer everything else.
+// Inline the CSS each page uses, then defer everything else. Dev builds mark
+// every page noindex (see site-env.mjs).
 async function finishPage(html) {
   html = await beasties.process(html);
+  if (NOINDEX_SITE)
+    html = html
+      .replace(/\s*<meta name="robots"[^>]*>/gi, "")
+      .replace("</title>", '</title>\n<meta name="robots" content="noindex, nofollow">');
   return deferAppAssets(preloadPriorityPicture(html));
 }
 
