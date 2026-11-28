@@ -302,6 +302,8 @@ try {
     await writeRoute(outPath, html);
     console.log(`[prerender] wrote ${route} (${body.trim().length} chars)`);
   }
+  // Vercel serves 404.html, with a 404 status, for every path that has no
+  // prerendered page. It renders the catch-all route and hydrates in place.
   const renderResult404 = renderApp({ path: "/__prerender-not-found__" });
   const notFoundBody = await collectStream(renderResult404);
   if (!renderResult404.getRenderError()) {
@@ -309,7 +311,7 @@ try {
     const helmetTags = serializeHelmetTags(helmet);
     let html = template.replace(
       '<html lang="en">',
-      '<html lang="en" data-route="/__prerender-not-found__">',
+      '<html lang="en" data-route="*">',
     );
     for (const pattern of HEAD_STRIP_PATTERNS) {
       html = html.replace(pattern, "\n");

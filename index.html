@@ -2,11 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <!-- A host's SPA fallback can serve another route's static HTML. Hide that
-         content before paint; the client mounts the requested route instead. -->
+    <!-- Each prerendered page names its route. If a page is served for another
+         path (the unlisted lab tool uses the home page as its shell), hide it
+         before paint; the client mounts the requested route instead. The 404
+         page is marked "*" because it is served for every unknown path. -->
     <script>
-      var requestedRoute = location.pathname;
-      if (document.documentElement.dataset.route && document.documentElement.dataset.route !== requestedRoute) document.documentElement.classList.add('route-bootstrap');
+      var requestedRoute = location.pathname.replace(/\/+$/, '') || '/';
+      var staticRoute = document.documentElement.dataset.route;
+      if (staticRoute && staticRoute !== '*' && staticRoute !== requestedRoute) document.documentElement.classList.add('route-bootstrap');
     </script>
     <style>.route-bootstrap #root { visibility: hidden; }</style>
     <!-- Analytics: Tag Manager and GA4 load after the visitor's first scroll,

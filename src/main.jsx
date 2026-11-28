@@ -19,9 +19,11 @@ const app = (
   </React.StrictMode>
 );
 
+// Prerendered pages carry their route; the 404 page ("*") fits any path.
 const staticRoute = document.documentElement.dataset.route;
-const requestedRoute = window.location.pathname;
-if (staticRoute && staticRoute !== requestedRoute) container.replaceChildren();
+const requestedRoute = window.location.pathname.replace(/\/+$/, "") || "/";
+if (staticRoute && staticRoute !== "*" && staticRoute !== requestedRoute)
+  container.replaceChildren();
 document.documentElement.classList.remove("route-bootstrap");
 if (container.hasChildNodes()) {
   // The page is already readable, so hydration can run as a transition:

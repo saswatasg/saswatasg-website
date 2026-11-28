@@ -7,7 +7,7 @@
       "destination": "/api/$1"
     },
     {
-      "source": "/(.*)",
+      "source": "/lab/relationship-magazine",
       "destination": "/index.html"
     }
   ],
