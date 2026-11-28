@@ -1,10 +1,11 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { ArrowRight } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
 import PageHeader, { PageEnd } from "@/components/workbench/PageHeader";
-import { posts, PILLAR_META, formatDate, toIsoDate } from "@/data/blogPosts";
+import { posts, PILLAR_META } from "@/data/blogPosts";
+import { TOPICS } from "@/data/blogTopics";
+import BlogCard from "@/components/blog/BlogCard";
 const SITE_URL = "https://saswatasg.com";
 export default function BlogIndex() {
   const [pillar, setPillar] = useState("all");
@@ -13,8 +14,8 @@ export default function BlogIndex() {
   return (
     <>
       <PageMeta
-        title="Writing | Saswata S. Sengupta"
-        description="Notes on product decisions, enterprise AI, growth and hands-on building, with delivery stages and measurement scope made clear."
+        title="Product management writing: AI agents, growth, discovery"
+        description="Articles on AI product management, AI agents, conversion optimisation and product discovery, written from shipped work with the numbers and their limits."
         image={`${SITE_URL}/og/blog.png`}
       />
       <Helmet>
@@ -63,52 +64,21 @@ export default function BlogIndex() {
             </button>
           ))}
         </div>
+        <nav className="wb-topic-links" aria-label="Topics">
+          <span>Topics:</span>
+          {Object.entries(TOPICS).map(([slug, topic]) => (
+            <Link key={slug} to={`/blog/topic/${slug}`}>
+              {topic.label}
+            </Link>
+          ))}
+        </nav>
         <p className="text-sm mb-6" aria-live="polite">
           {filtered.length} {filtered.length === 1 ? "article" : "articles"}
         </p>
         <div className="wb-lab-grid">
           {filtered.map((post, i) => (
-            <div
-              key={post.slug}
-            >
-              <Link
-                className="wb-surface wb-blog-card"
-                style={{
-                  "--wb-panel-tone": `var(--wb-${["sage", "clay", "blue", "gold", "lilac"][i % 5]})`,
-                }}
-                to={`/blog/${post.slug}`}
-              >
-                <div className="wb-blog-art" aria-hidden="true">
-                  <img
-                    src={`/blog-assets/editorial/${post.slug}.svg`}
-                    alt=""
-                    width="1000"
-                    height="600"
-                    loading={i < 2 ? "eager" : "lazy"}
-                    // React 18 only forwards the lowercase HTML attribute.
-                    // eslint-disable-next-line react/no-unknown-property
-                    fetchpriority={i === 0 ? "high" : undefined}
-                  />
-                </div>
-                <div className="wb-blog-card-copy">
-                  <div className="wb-blog-card-meta">
-                    <span>{PILLAR_META[post.pillar]?.label}</span>
-                    <span>{post.readingMinutes} min read</span>
-                  </div>
-                  <h2>{post.title}</h2>
-                  <p>{post.description}</p>
-                  <time
-                    className="text-xs text-ink/60"
-                    dateTime={toIsoDate(post.date)}
-                  >
-                    {formatDate(post.date)}
-                  </time>
-                  <span className="wb-blog-read">
-                    Read the article
-                    <ArrowRight size={15} />
-                  </span>
-                </div>
-              </Link>
+            <div key={post.slug}>
+              <BlogCard post={post} index={i} />
             </div>
           ))}
         </div>

@@ -1,0 +1,138 @@
+---
+title: "Product manager portfolio: how to build one that shows proof"
+description: "How to build a product manager portfolio a sceptical reader can check: lead with results, structure case studies, and label every number honestly."
+slug: "product-manager-portfolio"
+date: 2026-11-28
+updated: 2026-11-28
+pillar: pm
+persona: career-pm
+targetKeyword: "product manager portfolio"
+secondaryKeywords:
+  - "product manager portfolio examples"
+  - "product manager portfolio website"
+  - "pm portfolio case study"
+anchorProject: cart-checkout
+cover:
+  caption: "Lead with the proof"
+  type: category
+faq:
+  - q: "What should a product manager portfolio include?"
+    a: "Three to five case studies, each with the problem, the evidence, the decision, the result and its limits, plus a front page that shows the best results."
+  - q: "Do product managers need a portfolio?"
+    a: "Not always, but it helps when your work is hard to see from a job title. A good one lets a reader check your claims in a few minutes."
+  - q: "How do you show confidential work in a PM portfolio?"
+    a: "Describe the problem and the method, leave client names out, and publish only figures you are allowed to share. Say when a number is modelled."
+  - q: "How long should a PM case study be?"
+    a: "Long enough to show the decision, usually a few hundred words and one diagram. Put the result first so a skimmer gets it in seconds."
+---
+
+import AnswerBox from "@/components/blog/AnswerBox";
+import FAQ from "@/components/blog/FAQ";
+import Figure from "@/components/blog/Figure";
+
+<AnswerBox>
+  A good product manager portfolio is a set of short case studies that a
+  sceptical reader can check: the problem, the evidence, the decision, the
+  result and what the result does not prove. Lead with your strongest measured
+  outcomes, link each one to its case study, and label modelled numbers as
+  modelled. This site is built that way, so I use it as the worked example.
+</AnswerBox>
+
+<Figure
+  src="/blog-assets/product-manager-portfolio/case-study-structure.svg"
+  alt="Five boxes in a row: problem, evidence, decision, result and limits, with the result marked as measured or modelled."
+  caption="Five parts of a case study, in the order a reader checks them."
+/>
+
+## What a product manager portfolio is for
+
+A product manager portfolio has one job: let a stranger verify your judgment without a call. Designers can show a screen. Engineers can show code. Product work is decisions, and decisions are invisible unless you write them down with the evidence that drove them.
+
+That changes what belongs on the page. A list of tools, frameworks and certificates tells the reader what you have been exposed to. A case study tells them what you did when the data was messy and the answer was not obvious. The second is what people remember.
+
+It also sets the bar for every claim. If a reader cannot trace a number back to a method, they will discount it, and they will discount the numbers next to it too. One inflated figure costs more trust than three honest ones earn.
+
+## Lead with proof, not a pitch
+
+Most readers decide in seconds whether to keep going. [Nielsen Norman Group's research on how people read online](https://www.nngroup.com/articles/how-users-read-on-the-web/) found that most people scan pages rather than read them word by word. So the first screen should carry evidence, not adjectives.
+
+On my home page, the first panel holds three results, and each one links to the case study behind it:
+
+- **73.1% to 53.9%**: checkout abandonment across 480K sessions at Sierra Living Concepts.
+- **17:1**: an E-Way Bill adoption gap I quantified at LiveKeeping and took to the CEO.
+- **23+**: clients whose onboarding, solution design and delivery I own at Upcore Technologies.
+
+Three is deliberate. One number looks like luck. Ten numbers look like a resume. Three, from different kinds of work, show range and let the reader pick the one closest to their own problem.
+
+Choose results you can defend in detail. If someone clicks through, the case study has to hold up.
+
+## A PM portfolio case study structure that survives scrutiny
+
+Every case study on this site follows the same five parts, in the order a careful reader checks them.
+
+1. **Problem.** What was going wrong, for whom, and how you knew. One paragraph.
+2. **Evidence.** The data you actually used and how much of it. For the [checkout work](/case-studies/cart-checkout), that meant GA4 funnel instrumentation, Microsoft Clarity session evidence and 480K sessions.
+3. **Decision.** What you chose to change, what you chose not to change, and why. This is the part only a product manager can write.
+4. **Result.** The outcome, stated once, with its unit. Checkout abandonment moved from 73.1% to 53.9%, a 26% relative reduction, with mobile conversion up 47% and checkout completion up 49%.
+5. **Limits.** What the result does not prove. Seasonality, other changes shipping at the same time, or a small sample all belong here.
+
+The limits section feels risky to write. In practice it is the section that makes everything above it believable. A reader who sees you name the weak point assumes you would have named a bigger one.
+
+I wrote up the method behind that checkout result in [how to reduce checkout abandonment](/blog/checkout-abandonment-73-to-54), and the structure above is the skeleton of that article.
+
+## Label every number honestly
+
+Product numbers come in different kinds, and a portfolio has to keep them apart.
+
+| Kind of number | What it means | Example from my work |
+|---|---|---|
+| Measured | Observed before and after a change | Lead form submissions up 124% in 28 days |
+| Modelled | An estimate from a model, not money in the bank | Checkout recovery modelled at ~$336K a month |
+| Target | What a pilot aimed for | Days to close from 5.2 to 3.5, a pilot objective |
+| Demo | Built and shown, not yet in production | An inventory agent shipped to a client demo |
+
+Modelled figures need the word "modelled" every time they appear, as they do on my [experience page](/experience). The overall Sierra figure, ~$594K a month in added revenue, is modelled, and the separate estimates behind it must never be added together. A reader adding up my numbers should never reach a bigger total than the one I publish.
+
+Demos need the same care. The [inventory leveling agent](/case-studies/upcore-inventory-leveling) passed 28 reconciliation tests and went to a client demo. That is real work. It is not a production result, so the case study does not present one.
+
+## Show what you built, not only what you managed
+
+A product manager who builds is easier to believe on technical trade-offs. Side products also give you results nobody else can claim.
+
+My [builds page](/builds) carries three of mine. DhanPlan, an India-first retirement planner, has 400+ monthly users with zero marketing spend. Meldstead, a project workspace with an AI connector, has 180+ beta users. Lintel, a Mac app, is in App Store review, and the page says so rather than implying a launch.
+
+Keep the same honesty rules here. Say "beta users" when they are beta users. Say "pre-release" when it is pre-release.
+
+## Make the product manager portfolio website itself part of the proof
+
+Your portfolio site is a product, and readers judge it as one. A slow, broken or vague site undercuts every claim on it.
+
+A few choices that matter more than visual polish:
+
+- **One page per case study, with a plain URL.** It can be shared, indexed and linked from a conversation.
+- **Pages that load as finished HTML.** Every page here is prerendered, so search engines and AI assistants can read it without running scripts.
+- **A short answer at the top of each article.** People skim, and AI answers quote the first clear paragraph they find.
+- **Structured data for who you are.** Name, role and links, so search engines connect the site to you.
+- **People-first writing.** [Google's guidance on helpful content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) asks whether content shows first-hand expertise. A portfolio is the easiest place in the world to show that.
+
+The AI guide on this site follows the same rule as the pages. It answers only from a published fact file, and it points people to me for anything that is not published.
+
+## What to leave out of a product manager portfolio
+
+- **Client names you are not allowed to share.** Upcore builds AI solutions for clients across 10 industries, and none of them are named here. The method and the result still read clearly.
+- **Tool lists without outcomes.** Put tools inside the case study where they did something.
+- **Every certificate up front.** Keep the few that matter visible and the rest one click away.
+- **Process theatre.** A framework name is not a decision. Show what the framework changed.
+
+## A checklist before you publish
+
+1. Does the first screen show results, each linked to its evidence?
+2. Does every case study have a limits section?
+3. Is every modelled, target or demo figure labelled as such, every time?
+4. Could a reader rebuild your reasoning from the evidence section alone?
+5. Does each page have its own URL, a clear title and a one-paragraph answer at the top?
+6. Would you be comfortable if the person who ran the project read it?
+
+If the answer to the last question is no, fix that first. More examples live in the [product management writing](/blog/topic/product-management) and on the [work page](/work).
+
+<FAQ items={frontmatter.faq} />

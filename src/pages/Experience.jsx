@@ -5,14 +5,15 @@ import PageHeader, { PageEnd } from "@/components/workbench/PageHeader";
 import {
   Map,
   Target,
-  Brain,
+  Workflow,
   Search,
   FileText,
   BarChart2,
   Bell,
   TrendingUp,
   DollarSign,
-  Zap,
+  Route,
+  Mail,
   Settings,
   Users,
   Award,
@@ -78,7 +79,7 @@ const roles = [
       },
       {
         text: "Built market intelligence across verticals, tracking agentic AI tooling, competitor positioning and industry-specific automation trends.",
-        icon: <Brain className="w-4 h-4" />,
+        icon: <Workflow className="w-4 h-4" />,
       },
     ],
     caseStudies: [
@@ -190,7 +191,7 @@ const roles = [
       },
       {
         text: "Built CRM routing and SLA workflows; reported close rate moved from 58.45% to 71.63%",
-        icon: <Zap className="w-4 h-4" />,
+        icon: <Route className="w-4 h-4" />,
         metric: "71.63%",
       },
       {
@@ -205,7 +206,7 @@ const roles = [
       },
       {
         text: "Built Salesforce lifecycle journeys, with a modelled $113K/month uplift",
-        icon: <Zap className="w-4 h-4" />,
+        icon: <Mail className="w-4 h-4" />,
         metric: "Modelled $113K",
       },
       {

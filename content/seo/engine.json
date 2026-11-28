@@ -1,0 +1,44 @@
+{
+  "enabled": true,
+  "autoPublish": true,
+  "maxPostsPerWeek": 3,
+  "publishDays": ["Mon", "Wed", "Fri"],
+  "minScoreToDraft": 65,
+  "site": "https://saswatasg.com",
+  "liveRepo": "saswatasg/saswatasg-website",
+  "liveRemote": "origin",
+  "devRemote": "dev",
+  "markets": ["United States", "India"],
+  "clusters": {
+    "ai-pm": {
+      "pillar": "agents",
+      "label": "AI product management and agents",
+      "seeds": ["ai product manager", "ai agents", "agentic ai", "llm evaluation", "ai guardrails", "rag chatbot", "mcp server", "ai lead scoring"],
+      "proof": ["/case-studies/upcore-lead-scoring", "/case-studies/upcore-inventory-leveling", "/case-studies/livekeeping-send-greetings", "/builds"]
+    },
+    "growth-cro": {
+      "pillar": "growth",
+      "label": "Growth and conversion optimisation",
+      "seeds": ["cart abandonment", "checkout abandonment", "conversion rate optimization", "lead form", "ab testing ecommerce", "landing page optimization", "category page"],
+      "proof": ["/case-studies/cart-checkout", "/case-studies/lead-form", "/case-studies/category-discovery"]
+    },
+    "lead-sales": {
+      "pillar": "growth",
+      "label": "Lead scoring, routing and outbound",
+      "seeds": ["lead scoring", "lead routing", "lead qualification", "outbound sales", "sales pipeline", "cold outreach"],
+      "proof": ["/case-studies/upcore-lead-scoring", "/case-studies/sierra-lead-allocation"]
+    },
+    "product-discovery": {
+      "pillar": "pm",
+      "label": "Product discovery and adoption",
+      "seeds": ["product discovery", "user research", "customer interviews", "feature adoption", "product analytics", "prioritization framework"],
+      "proof": ["/case-studies/upcore-discovery", "/case-studies/livekeeping-compliance-gap"]
+    },
+    "pm-craft": {
+      "pillar": "pm",
+      "label": "Product management craft",
+      "seeds": ["product manager portfolio", "product manager skills", "product roadmap", "prd template", "notification strategy"],
+      "proof": ["/case-studies/livekeeping-notifications", "/work", "/about"]
+    }
+  }
+}

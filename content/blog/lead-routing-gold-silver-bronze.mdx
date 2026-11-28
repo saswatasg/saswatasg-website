@@ -1,15 +1,16 @@
 ---
-title: "Lead routing: observed signals and explicit pilot targets"
-description: "Designing a tiered lead-allocation system at Sierra Living Concepts, separating observed source performance from pilot targets."
+title: "Lead routing: a Gold, Silver, Bronze tier system"
+description: "Lead routing by tier: Gold, Silver and Bronze leads assigned by source conversion and agent capacity, with pilot targets kept apart from results."
 slug: "lead-routing-gold-silver-bronze"
 date: 2026-03-24
-updated: 2026-10-07
+updated: 2026-11-28
 pillar: pm
 persona: cro-operator
-targetKeyword: "sales lead routing"
+targetKeyword: "lead routing"
 secondaryKeywords:
+  - "lead routing rules"
+  - "lead allocation"
   - "lead management system"
-  - "sales lead qualification"
   - "lead response time"
 anchorProject: sierra-lead-allocation
 faq:
@@ -26,7 +27,8 @@ import FAQ from "@/components/blog/FAQ";
 import Figure from "@/components/blog/Figure";
 
 <AnswerBox>
-  At Sierra Living Concepts, I designed a Gold/Silver/Bronze lead-allocation
+  Lead routing decides which person or system handles each new lead, and how
+  fast. At Sierra Living Concepts, I designed a Gold/Silver/Bronze lead-allocation
   system using source performance, agent capacity and escalation rules. The
   observed conversion data informed the design. The target of 5.2 to 3.5 days to
   close is a pilot objective, not a demonstrated result.
@@ -38,21 +40,21 @@ import Figure from "@/components/blog/Figure";
   caption="Concept illustration."
 />
 
-## The decision behind the queue
+## The lead routing decision behind the queue
 
 The work addressed how a four-agent team should allocate leads arriving from six sources. Giving every source the same handling path ignores differences in intent and conversion. A useful routing system needs to translate those differences into a next action without making the source label permanent.
 
 The available analysis reports website-form conversion at 63.5%, chat at 4.7% and cart-abandonment leads at 0.4%. These are observed source rates in the analysed dataset. They do not establish a universal probability of closing the next individual lead, and low-volume categories need particular care.
 
-## Three tiers, different handling
+## Three lead tiers, handled differently
 
 Gold prioritizes high-intent sources for specialist attention. Silver provides a structured follow-up path for intermediate intent. Bronze reduces repetitive manual handling while retaining a route to human review when stronger intent appears.
 
-The important product choice is to make the next action clear. A tier alone is not enough: the team needs assignment rules, capacity handling and escalation conditions. A response indicating a substantial custom order can justify reconsidering a low initial priority. This is operational decision logic, not a learned model being claimed to predict every outcome.
+The important product choice is to make the next action clear. A tier alone is not enough: the team needs assignment rules, capacity handling and escalation conditions. A response indicating a substantial custom order can justify reconsidering a low initial priority. This is operational decision logic, not a learned model being claimed to predict every outcome. The [full case study](/case-studies/sierra-lead-allocation) covers the source data and the pilot design. Routing can only use what the lead form captures, and the [lead form rebuild](/blog/lead-form-overhaul-124) covers that side of the funnel.
 
 ## Capacity changes the routing decision
 
-Availability and agent specialization matter alongside source performance. The allocation design considered day-by-day coverage and a specialist path for high-intent enquiries. Those rules should be evaluated against both response delay and conversion; waiting for a specialist is not automatically better than a prompt response.
+Availability and agent specialization matter alongside source performance. The allocation design considered day-by-day coverage and a specialist path for high-intent enquiries. Those rules should be evaluated against both response delay and conversion; waiting for a specialist is not automatically better than a prompt response. Speed matters on its own: research published in [Harvard Business Review](https://hbr.org/2011/03/the-short-life-of-online-sales-leads) found that companies contacting online leads within an hour were far more likely to qualify them than companies that waited longer.
 
 Coverage and timing decisions should be evaluated against qualified-lead outcomes. The source record does not establish an independent conversion advantage from delaying a particular day’s leads. The [Salesforce guide to lead management](https://www.salesforce.com/sales/what-is-lead-management/) provides broader process context, not validation of this case's results.
 

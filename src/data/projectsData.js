@@ -1,4 +1,4 @@
-import { Rocket, Armchair, Brain } from "lucide-react";
+import { Smartphone, Armchair, Building2 } from "lucide-react";
 
 import { productEvidence } from "./professionalProfile.js";
 
@@ -525,8 +525,8 @@ export const allProjects = [
 
 export const FILTERS = [
   { id: "all", label: "All Projects" },
-  { id: "upcore", label: "Upcore Technologies", icon: Brain },
-  { id: "livekeeping", label: "LiveKeeping", icon: Rocket },
+  { id: "upcore", label: "Upcore Technologies", icon: Building2 },
+  { id: "livekeeping", label: "LiveKeeping", icon: Smartphone },
   { id: "sierra", label: "Sierra Living Concepts", icon: Armchair },
   { id: "freelance", label: "Freelance" },
 ];

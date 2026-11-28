@@ -1,8 +1,14 @@
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const SITE = 'https://saswatasg.com';
-const INDEXNOW_KEY = process.env.INDEXNOW_KEY;
+// The key is public by design (it is served as /<key>.txt). Use the env var
+// when set, otherwise the key file already in public/.
+const INDEXNOW_KEY =
+  process.env.INDEXNOW_KEY ||
+  readdirSync(resolve(process.cwd(), 'public'))
+    .map((f) => f.match(/^([a-f0-9]{32})\.txt$/))
+    .find(Boolean)?.[1];
 const BING_HOST = 'www.bing.com';
 
 async function collectUrls() {
@@ -16,7 +22,10 @@ async function collectUrls() {
 }
 
 async function main() {
-  const urls = await collectUrls();
+  // --urls a b c pings only those pages (one new article and its listings);
+  // without it, every URL in the sitemap.
+  const flag = process.argv.indexOf('--urls');
+  const urls = flag > -1 ? process.argv.slice(flag + 1) : await collectUrls();
 
   if (process.env.INDEXNOW_SIMULATE === '1') {
     console.log(`[indexnow] SIMULATE — ${urls.length} URL(s) would be submitted to ${BING_HOST} (no key file, no API call).`);

@@ -6,7 +6,23 @@
     <description>Product decisions, client delivery, growth work and experiments with clear evidence boundaries.</description>
     <language>en-us</language>
     <atom:link href="https://saswatasg.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 12 Oct 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 28 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title><![CDATA[Product manager portfolio: how to build one that shows proof]]></title>
+      <link>https://saswatasg.com/blog/product-manager-portfolio</link>
+      <guid isPermaLink="true">https://saswatasg.com/blog/product-manager-portfolio</guid>
+      <description><![CDATA[How to build a product manager portfolio a sceptical reader can check: lead with results, structure case studies, and label every number honestly.]]></description>
+      <category>Blog</category>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title><![CDATA[What does an AI product manager do? A working view]]></title>
+      <link>https://saswatasg.com/blog/what-does-an-ai-product-manager-do</link>
+      <guid isPermaLink="true">https://saswatasg.com/blog/what-does-an-ai-product-manager-do</guid>
+      <description><![CDATA[What does an AI product manager do? Decide what the model may do alone, write the evaluation first, design the hand-off to people, measure the product.]]></description>
+      <category>Blog</category>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
     <item>
       <title><![CDATA[Upcore Technologies: From client problem to delivered solution]]></title>
       <link>https://saswatasg.com/case-studies/upcore-discovery</link>
@@ -152,10 +168,10 @@
       <pubDate>Tue, 19 May 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title><![CDATA[Discovery that continues into solution delivery]]></title>
+      <title><![CDATA[A product discovery process that carries into delivery]]></title>
       <link>https://saswatasg.com/blog/discovery-to-roadmap</link>
       <guid isPermaLink="true">https://saswatasg.com/blog/discovery-to-roadmap</guid>
-      <description><![CDATA[Building discovery at Upcore Technologies: structured research, opportunity prioritization and end-to-end solution delivery ownership for 23+ clients.]]></description>
+      <description><![CDATA[The product discovery process behind 23+ client deliveries: 20+ structured conversations, a 500+ response survey and an evidence framework.]]></description>
       <category>Blog</category>
       <pubDate>Wed, 06 May 2026 00:00:00 GMT</pubDate>
     </item>
@@ -184,10 +200,10 @@
       <pubDate>Thu, 09 Apr 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title><![CDATA[Lead routing: observed signals and explicit pilot targets]]></title>
+      <title><![CDATA[Lead routing: a Gold, Silver, Bronze tier system]]></title>
       <link>https://saswatasg.com/blog/lead-routing-gold-silver-bronze</link>
       <guid isPermaLink="true">https://saswatasg.com/blog/lead-routing-gold-silver-bronze</guid>
-      <description><![CDATA[Designing a tiered lead-allocation system at Sierra Living Concepts, separating observed source performance from pilot targets.]]></description>
+      <description><![CDATA[Lead routing by tier: Gold, Silver and Bronze leads assigned by source conversion and agent capacity, with pilot targets kept apart from results.]]></description>
       <category>Blog</category>
       <pubDate>Tue, 24 Mar 2026 00:00:00 GMT</pubDate>
     </item>
@@ -208,10 +224,10 @@
       <pubDate>Wed, 18 Feb 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title><![CDATA[Checkout friction: from one metric to specific fixes]]></title>
+      <title><![CDATA[How to reduce checkout abandonment: 73.1% to 53.9%]]></title>
       <link>https://saswatasg.com/blog/checkout-abandonment-73-to-54</link>
       <guid isPermaLink="true">https://saswatasg.com/blog/checkout-abandonment-73-to-54</guid>
-      <description><![CDATA[A Sierra Living Concepts checkout investigation across 480K sessions, with reported abandonment moving from 73.1% to 53.9%.]]></description>
+      <description><![CDATA[How checkout abandonment fell from 73.1% to 53.9% across 480K sessions: diagnose the step, remove the friction, then report the result and its limits.]]></description>
       <category>Blog</category>
       <pubDate>Tue, 27 Jan 2026 00:00:00 GMT</pubDate>
     </item>

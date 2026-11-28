@@ -1,62 +1,468 @@
 {
+  "product-manager-portfolio": {
+    "wordCount": 1281,
+    "readingMinutes": 6,
+    "headings": [
+      {
+        "id": "what-a-product-manager-portfolio-is-for",
+        "text": "What a product manager portfolio is for"
+      },
+      {
+        "id": "lead-with-proof-not-a-pitch",
+        "text": "Lead with proof, not a pitch"
+      },
+      {
+        "id": "a-pm-portfolio-case-study-structure-that-survives-scrutiny",
+        "text": "A PM portfolio case study structure that survives scrutiny"
+      },
+      {
+        "id": "label-every-number-honestly",
+        "text": "Label every number honestly"
+      },
+      {
+        "id": "show-what-you-built-not-only-what-you-managed",
+        "text": "Show what you built, not only what you managed"
+      },
+      {
+        "id": "make-the-product-manager-portfolio-website-itself-part-of-the-pr",
+        "text": "Make the product manager portfolio website itself part of the proof"
+      },
+      {
+        "id": "what-to-leave-out-of-a-product-manager-portfolio",
+        "text": "What to leave out of a product manager portfolio"
+      },
+      {
+        "id": "a-checklist-before-you-publish",
+        "text": "A checklist before you publish"
+      }
+    ]
+  },
+  "what-does-an-ai-product-manager-do": {
+    "wordCount": 1289,
+    "readingMinutes": 6,
+    "headings": [
+      {
+        "id": "what-does-an-ai-product-manager-do-the-short-answer",
+        "text": "What does an AI product manager do? The short answer"
+      },
+      {
+        "id": "decide-what-the-model-is-allowed-to-do",
+        "text": "Decide what the model is allowed to do"
+      },
+      {
+        "id": "write-the-evaluation-before-the-feature",
+        "text": "Write the evaluation before the feature"
+      },
+      {
+        "id": "design-the-hand-off-to-people",
+        "text": "Design the hand-off to people"
+      },
+      {
+        "id": "measure-the-product-not-only-the-model",
+        "text": "Measure the product, not only the model"
+      },
+      {
+        "id": "ai-product-manager-skills-that-matter-most",
+        "text": "AI product manager skills that matter most"
+      },
+      {
+        "id": "how-to-become-an-ai-product-manager",
+        "text": "How to become an AI product manager"
+      },
+      {
+        "id": "where-the-role-is-still-unsettled",
+        "text": "Where the role is still unsettled"
+      }
+    ]
+  },
+  "discovery-to-roadmap": {
+    "wordCount": 608,
+    "readingMinutes": 3,
+    "headings": [
+      {
+        "id": "the-product-discovery-process-i-built",
+        "text": "The product discovery process I built"
+      },
+      {
+        "id": "what-the-evidence-needs-to-explain",
+        "text": "What the evidence needs to explain"
+      },
+      {
+        "id": "carrying-the-solution-into-delivery",
+        "text": "Carrying the solution into delivery"
+      },
+      {
+        "id": "measure-the-right-kind-of-result",
+        "text": "Measure the right kind of result"
+      }
+    ]
+  },
+  "lead-routing-gold-silver-bronze": {
+    "wordCount": 640,
+    "readingMinutes": 3,
+    "headings": [
+      {
+        "id": "the-lead-routing-decision-behind-the-queue",
+        "text": "The lead routing decision behind the queue"
+      },
+      {
+        "id": "three-lead-tiers-handled-differently",
+        "text": "Three lead tiers, handled differently"
+      },
+      {
+        "id": "capacity-changes-the-routing-decision",
+        "text": "Capacity changes the routing decision"
+      },
+      {
+        "id": "targets-are-not-outcomes",
+        "text": "Targets are not outcomes"
+      },
+      {
+        "id": "the-evidence-that-would-close-the-loop",
+        "text": "The evidence that would close the loop"
+      }
+    ]
+  },
+  "checkout-abandonment-73-to-54": {
+    "wordCount": 580,
+    "readingMinutes": 3,
+    "headings": [
+      {
+        "id": "one-rate-several-possible-explanations",
+        "text": "One rate, several possible explanations"
+      },
+      {
+        "id": "how-to-reduce-checkout-abandonment-diagnose-the-step-first",
+        "text": "How to reduce checkout abandonment: diagnose the step first"
+      },
+      {
+        "id": "make-the-next-action-easier-to-complete",
+        "text": "Make the next action easier to complete"
+      },
+      {
+        "id": "keep-the-outcome-and-its-limits-clear",
+        "text": "Keep the outcome and its limits clear"
+      },
+      {
+        "id": "the-reusable-lesson",
+        "text": "The reusable lesson"
+      },
+      {
+        "id": "the-cart-measure-is-a-separate-result",
+        "text": "The cart measure is a separate result"
+      }
+    ]
+  },
   "dhanplan-retirement-calculator": {
     "wordCount": 615,
-    "readingMinutes": 3
+    "readingMinutes": 3,
+    "headings": [
+      {
+        "id": "a-plan-needs-more-than-a-final-number",
+        "text": "A plan needs more than a final number"
+      },
+      {
+        "id": "model-the-sequence-month-by-month",
+        "text": "Model the sequence month by month"
+      },
+      {
+        "id": "make-the-gap-actionable",
+        "text": "Make the gap actionable"
+      },
+      {
+        "id": "stress-the-assumptions-not-just-the-interface",
+        "text": "Stress the assumptions, not just the interface"
+      },
+      {
+        "id": "keep-limitations-beside-the-model",
+        "text": "Keep limitations beside the model"
+      },
+      {
+        "id": "built-solo-used-beyond-the-prototype",
+        "text": "Built solo, used beyond the prototype"
+      }
+    ]
   },
   "topshe-browser-voice-ai": {
     "wordCount": 523,
-    "readingMinutes": 2
+    "readingMinutes": 2,
+    "headings": [
+      {
+        "id": "start-with-a-bounded-experiment",
+        "text": "Start with a bounded experiment"
+      },
+      {
+        "id": "local-inference-has-a-first-use-cost",
+        "text": "Local inference has a first-use cost"
+      },
+      {
+        "id": "separate-the-voice-pipeline-from-the-model",
+        "text": "Separate the voice pipeline from the model"
+      },
+      {
+        "id": "delivered-scope-versus-future-ambition",
+        "text": "Delivered scope versus future ambition"
+      },
+      {
+        "id": "the-next-useful-evidence",
+        "text": "The next useful evidence"
+      }
+    ]
   },
   "tgb-hunt-linkedin-outreach-agent": {
     "wordCount": 526,
-    "readingMinutes": 2
+    "readingMinutes": 2,
+    "headings": [
+      {
+        "id": "the-workflow-behind-the-interface",
+        "text": "The workflow behind the interface"
+      },
+      {
+        "id": "state-is-a-product-requirement",
+        "text": "State is a product requirement"
+      },
+      {
+        "id": "correcting-the-approval-claim",
+        "text": "Correcting the approval claim"
+      },
+      {
+        "id": "platform-constraints-shape-the-product",
+        "text": "Platform constraints shape the product"
+      },
+      {
+        "id": "what-is-and-is-not-measured",
+        "text": "What is and is not measured"
+      }
+    ]
   },
   "data-deep-dive-method": {
     "wordCount": 394,
-    "readingMinutes": 2
+    "readingMinutes": 2,
+    "headings": [
+      {
+        "id": "write-the-decision-before-opening-the-dashboard",
+        "text": "Write the decision before opening the dashboard"
+      },
+      {
+        "id": "check-the-denominator-and-the-event",
+        "text": "Check the denominator and the event"
+      },
+      {
+        "id": "connect-the-aggregate-to-a-real-journey",
+        "text": "Connect the aggregate to a real journey"
+      },
+      {
+        "id": "compare-explanations-instead-of-collecting-opinions",
+        "text": "Compare explanations instead of collecting opinions"
+      },
+      {
+        "id": "leave-the-team-with-an-actionable-record",
+        "text": "Leave the team with an actionable record"
+      }
+    ]
   },
   "ai-send-greetings-168": {
     "wordCount": 535,
-    "readingMinutes": 2
+    "readingMinutes": 2,
+    "headings": [
+      {
+        "id": "give-the-feature-a-relevant-moment",
+        "text": "Give the feature a relevant moment"
+      },
+      {
+        "id": "make-the-integration-understandable",
+        "text": "Make the integration understandable"
+      },
+      {
+        "id": "calendar-design-is-part-of-the-product",
+        "text": "Calendar design is part of the product"
+      },
+      {
+        "id": "what-the-reported-result-means",
+        "text": "What the reported result means"
+      },
+      {
+        "id": "what-i-would-measure-next",
+        "text": "What I would measure next"
+      }
+    ]
   },
   "e-invoice-adoption-gap": {
     "wordCount": 518,
-    "readingMinutes": 2
+    "readingMinutes": 2,
+    "headings": [
+      {
+        "id": "ask-where-the-work-already-happens",
+        "text": "Ask where the work already happens"
+      },
+      {
+        "id": "keep-the-ratios-tied-to-their-scope",
+        "text": "Keep the ratios tied to their scope"
+      },
+      {
+        "id": "translate-the-finding-into-a-decision",
+        "text": "Translate the finding into a decision"
+      },
+      {
+        "id": "separate-adoption-from-reliability",
+        "text": "Separate adoption from reliability"
+      },
+      {
+        "id": "what-the-public-case-establishes",
+        "text": "What the public case establishes"
+      }
+    ]
   },
   "daily-report-automation": {
     "wordCount": 402,
-    "readingMinutes": 2
-  },
-  "discovery-to-roadmap": {
-    "wordCount": 565,
-    "readingMinutes": 3
+    "readingMinutes": 2,
+    "headings": [
+      {
+        "id": "define-what-each-row-means",
+        "text": "Define what each row means"
+      },
+      {
+        "id": "separate-collection-from-interpretation",
+        "text": "Separate collection from interpretation"
+      },
+      {
+        "id": "treat-the-schedule-as-an-operating-expectation",
+        "text": "Treat the schedule as an operating expectation"
+      },
+      {
+        "id": "build-trust-through-reconciliation",
+        "text": "Build trust through reconciliation"
+      },
+      {
+        "id": "the-next-useful-evidence",
+        "text": "The next useful evidence"
+      }
+    ]
   },
   "push-notification-architecture": {
     "wordCount": 378,
-    "readingMinutes": 2
+    "readingMinutes": 2,
+    "headings": [
+      {
+        "id": "start-with-the-reason-for-the-message",
+        "text": "Start with the reason for the message"
+      },
+      {
+        "id": "resolve-conflicts-before-sending",
+        "text": "Resolve conflicts before sending"
+      },
+      {
+        "id": "make-the-message-relevant-to-the-context",
+        "text": "Make the message relevant to the context"
+      },
+      {
+        "id": "a-measurement-plan-for-the-whole-channel",
+        "text": "A measurement plan for the whole channel"
+      },
+      {
+        "id": "the-useful-takeaway",
+        "text": "The useful takeaway"
+      }
+    ]
   },
   "film-risk-engine": {
     "wordCount": 539,
-    "readingMinutes": 2
+    "readingMinutes": 2,
+    "headings": [
+      {
+        "id": "the-product-question",
+        "text": "The product question"
+      },
+      {
+        "id": "data-coverage-is-part-of-the-result",
+        "text": "Data coverage is part of the result"
+      },
+      {
+        "id": "test-on-later-films-not-shuffled-familiarity",
+        "text": "Test on later films, not shuffled familiarity"
+      },
+      {
+        "id": "what-the-benchmark-actually-says",
+        "text": "What the benchmark actually says"
+      },
+      {
+        "id": "what-i-would-require-before-expanding-it",
+        "text": "What I would require before expanding it"
+      }
+    ]
   },
   "category-page-redesign-plus34": {
     "wordCount": 423,
-    "readingMinutes": 2
-  },
-  "lead-routing-gold-silver-bronze": {
-    "wordCount": 544,
-    "readingMinutes": 2
+    "readingMinutes": 2,
+    "headings": [
+      {
+        "id": "a-category-page-has-a-job-to-do",
+        "text": "A category page has a job to do"
+      },
+      {
+        "id": "bring-behavior-and-event-data-together",
+        "text": "Bring behavior and event data together"
+      },
+      {
+        "id": "make-the-next-step-understandable",
+        "text": "Make the next step understandable"
+      },
+      {
+        "id": "read-the-reported-results-carefully",
+        "text": "Read the reported results carefully"
+      },
+      {
+        "id": "what-would-make-the-evidence-stronger",
+        "text": "What would make the evidence stronger"
+      }
+    ]
   },
   "lead-form-overhaul-124": {
     "wordCount": 419,
-    "readingMinutes": 2
+    "readingMinutes": 2,
+    "headings": [
+      {
+        "id": "start-with-the-interaction-not-the-form-length",
+        "text": "Start with the interaction, not the form length"
+      },
+      {
+        "id": "make-the-expected-action-understandable",
+        "text": "Make the expected action understandable"
+      },
+      {
+        "id": "evaluate-the-complete-journey",
+        "text": "Evaluate the complete journey"
+      },
+      {
+        "id": "what-i-would-make-inspectable-next",
+        "text": "What I would make inspectable next"
+      }
+    ]
   },
   "one-fix-a-week-cro": {
     "wordCount": 396,
-    "readingMinutes": 2
-  },
-  "checkout-abandonment-73-to-54": {
-    "wordCount": 521,
-    "readingMinutes": 2
+    "readingMinutes": 2,
+    "headings": [
+      {
+        "id": "choose-a-decision-sized-problem",
+        "text": "Choose a decision-sized problem"
+      },
+      {
+        "id": "write-the-hypothesis-and-the-guardrails",
+        "text": "Write the hypothesis and the guardrails"
+      },
+      {
+        "id": "match-the-evaluation-to-the-available-traffic",
+        "text": "Match the evaluation to the available traffic"
+      },
+      {
+        "id": "keep-a-decision-log-including-failures",
+        "text": "Keep a decision log, including failures"
+      },
+      {
+        "id": "use-the-loop-without-promising-the-outcome",
+        "text": "Use the loop without promising the outcome"
+      }
+    ]
   }
 }

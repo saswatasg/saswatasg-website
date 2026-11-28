@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Helmet } from "react-helmet-async";
-import { Sparkles, FileText, Package, ArrowUpRight } from "lucide-react";
+import { FileText, Package, ArrowUpRight, BookOpen } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
 import PageHeader, { PageEnd } from "@/components/workbench/PageHeader";
 import ProjectCard from "@/components/projects/ProjectCard";
@@ -88,7 +88,7 @@ const Work = () => {
           variants={cardVariants}
           className="mt-10 mb-4 flex items-center gap-2"
         >
-          <Sparkles className="w-5 h-5 text-coral" />
+          <BookOpen className="w-5 h-5 text-coral" aria-hidden="true" />
           <h2 className="text-ink text-xl md:text-2xl font-display font-black tracking-tight">
             Selected case studies
           </h2>

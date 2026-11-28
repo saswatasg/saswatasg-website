@@ -13,6 +13,11 @@
 - [Case study deep-dives](https://saswatasg.com/case-studies/cart-checkout): checkout, enterprise discovery, inventory planning and workflow design
 
 ## Blog posts
+- [Product manager portfolio: how to build one that shows proof](https://saswatasg.com/blog/product-manager-portfolio): How to build a product manager portfolio a sceptical reader can check: lead with results, structure case studies, and label every number honestly.
+- [What does an AI product manager do? A working view](https://saswatasg.com/blog/what-does-an-ai-product-manager-do): What does an AI product manager do? Decide what the model may do alone, write the evaluation first, design the hand-off to people, measure the product.
+- [A product discovery process that carries into delivery](https://saswatasg.com/blog/discovery-to-roadmap): The product discovery process behind 23+ client deliveries: 20+ structured conversations, a 500+ response survey and an evidence framework.
+- [Lead routing: a Gold, Silver, Bronze tier system](https://saswatasg.com/blog/lead-routing-gold-silver-bronze): Lead routing by tier: Gold, Silver and Bronze leads assigned by source conversion and agent capacity, with pilot targets kept apart from results.
+- [How to reduce checkout abandonment: 73.1% to 53.9%](https://saswatasg.com/blog/checkout-abandonment-73-to-54): How checkout abandonment fell from 73.1% to 53.9% across 480K sessions: diagnose the step, remove the friction, then report the result and its limits.
 - [DhanPlan: monthly planning with visible assumptions](https://saswatasg.com/blog/dhanplan-retirement-calculator): How DhanPlan connects Indian savings instruments, retirement withdrawals, gap-solving and stress scenarios in a versioned monthly model.
 - [Building Topshe: a voice assistant in the browser](https://saswatasg.com/blog/topshe-browser-voice-ai): An experiment in browser-local language models, voice interaction and practical integration choices.
 - [TGB Hunt: orchestrating a self-hosted outreach workflow](https://saswatasg.com/blog/tgb-hunt-linkedin-outreach-agent): Task orchestration, campaign state and lessons from building a self-hosted outreach experiment.
@@ -20,14 +25,11 @@
 - [AI greetings: relevance, creation and reported engagement](https://saswatasg.com/blog/ai-send-greetings-168): AI image generation and a 27-occasion regional calendar for LiveKeeping’s Send Greetings feature, with a reported 168% engagement increase.
 - [The 17:1 e-way bill gap: diagnosing B2B adoption](https://saswatasg.com/blog/e-invoice-adoption-gap): A workflow investigation at LiveKeeping identified 17:1 and 19:1 adoption gaps and informed executive product discussions.
 - [Daily reporting: three sources, one dependable view](https://saswatasg.com/blog/daily-report-automation): A LiveKeeping reporting workflow using Google Apps Script, 88 mapped rows and three data sources, deployed and used daily by the team.
-- [Discovery that continues into solution delivery](https://saswatasg.com/blog/discovery-to-roadmap): Building discovery at Upcore Technologies: structured research, opportunity prioritization and end-to-end solution delivery ownership for 23+ clients.
 - [Notification design: priority, relevance and restraint](https://saswatasg.com/blog/push-notification-architecture): A lifecycle-messaging architecture for LiveKeeping: 27+ triggers, priority tiers, regional relevance and a three-slot daily cap.
 - [FilmRisk.AI: what a weak backtest changed](https://saswatasg.com/blog/film-risk-engine): A film-risk experiment with temporal validation, weak baseline comparisons and explicit data limits. What the evaluation changed.
 - [Category pages: help customers make the next choice](https://saswatasg.com/blog/category-page-redesign-plus34): A Sierra Living Concepts category-page redesign using analytics and session evidence, with reported lead outcomes kept within their measurement scope.
-- [Lead routing: observed signals and explicit pilot targets](https://saswatasg.com/blog/lead-routing-gold-silver-bronze): Designing a tiered lead-allocation system at Sierra Living Concepts, separating observed source performance from pilot targets.
 - [Lead forms: diagnose the field, improve the journey](https://saswatasg.com/blog/lead-form-overhaul-124): A Sierra Living Concepts form redesign: field-level diagnosis, inline validation and category-specific modules, with reported results in context.
 - [One useful change at a time: a growth learning loop](https://saswatasg.com/blog/one-fix-a-week-cro): A practical framework for choosing, shipping and evaluating focused growth improvements without turning activity into a success metric.
-- [Checkout friction: from one metric to specific fixes](https://saswatasg.com/blog/checkout-abandonment-73-to-54): A Sierra Living Concepts checkout investigation across 480K sessions, with reported abandonment moving from 73.1% to 53.9%.
 
 ## Facts
 - Content covers delivered work, client demos, research methods and experiments; stages and measurement scope vary.

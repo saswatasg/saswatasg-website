@@ -257,11 +257,13 @@ try {
     .map((url) => `<link rel="preload" href="${url}" as="font" type="font/woff2" crossorigin>`)
     .join("\n");
 
+  const { TOPICS: blogTopics } = await vite.ssrLoadModule("/src/data/blogTopics.js");
   const { posts: blogPosts } = await vite.ssrLoadModule(
     "/src/data/blogPosts.js",
   );
   const blogRoutes = [
     "/blog",
+    ...Object.keys(blogTopics).map((topic) => `/blog/topic/${topic}`),
     ...blogPosts.map((post) => `/blog/${post.slug}`),
   ];
   const routes = [...STATIC_ROUTES, ...blogRoutes];

@@ -3,6 +3,7 @@ import { Link, useLocation, useSearchParams } from "react-router-dom";
 import PageHeader, { PageEnd } from "@/components/workbench/PageHeader";
 import PageMeta from "@/components/PageMeta";
 import BuildDiagram from "@/components/workbench/BuildDiagram";
+import LivePreview, { LIVE_PREVIEWS } from "@/components/workbench/LivePreview";
 import { openSourceProjects } from "@/data/projectsData";
 
 export default function Builds() {
@@ -69,6 +70,11 @@ export default function Builds() {
               className="wb-surface wb-lab-card"
               key={p.name}
             >
+              {LIVE_PREVIEWS[p.name] ? (
+                <div className="wb-lab-card-visual wb-lab-card-live">
+                  <LivePreview name={p.name} priority={i === 0} />
+                </div>
+              ) : (
               <div
                 className="wb-lab-card-visual"
                 style={{
@@ -85,6 +91,7 @@ export default function Builds() {
                   <BuildDiagram project={p} />
                 </div>
               </div>
+              )}
               <div className="wb-lab-card-body">
                 <span className="wb-status">{p.status}</span>
                 <h2>{p.name}</h2>

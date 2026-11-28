@@ -6,9 +6,10 @@ import matter from 'gray-matter';
 const BLOG_DIR = path.join(process.cwd(), 'content', 'blog');
 
 describe('validate-posts contract', () => {
-  it('has 15 posts with valid frontmatter', async () => {
+  it('has at least 15 posts, all with valid frontmatter', async () => {
     const files = (await fs.readdir(BLOG_DIR)).filter((f) => f.endsWith('.mdx'));
-    expect(files.length).toBe(15);
+    // The content engine adds posts over time, so only a floor is fixed.
+    expect(files.length).toBeGreaterThanOrEqual(15);
     for (const file of files) {
       const raw = await fs.readFile(path.join(BLOG_DIR, file), 'utf-8');
       const { data } = matter(raw);

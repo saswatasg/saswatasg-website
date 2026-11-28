@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import matter from "gray-matter";
 const palette = {
   ink: "#252820",
   paper: "#f7f4eb",
@@ -287,6 +288,14 @@ function art(type) {
   );
 }
 const ink = palette.ink;
+// New posts declare their cover in frontmatter instead of editing this file:
+//   cover:
+//     caption: "Six words that frame the idea"
+//     type: outreach   (one of the art types above)
+for (const file of fs.readdirSync("content/blog").filter((f) => f.endsWith(".mdx"))) {
+  const { data } = matter(fs.readFileSync(`content/blog/${file}`, "utf8"));
+  if (data.cover?.caption && data.cover?.type) specs[data.slug] = [data.cover.caption, data.cover.type];
+}
 fs.mkdirSync("public/blog-assets/editorial", { recursive: true });
 for (const [slug, [title, type]] of Object.entries(specs)) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600"><rect width="1000" height="600" fill="${palette.paper}"/><circle cx="970" cy="30" r="180" fill="${palette.gold}" opacity=".12"/><circle cx="30" cy="560" r="180" fill="${palette.sage}" opacity=".35"/>${text(50, 62, title, 24)}${art(type)}${text(50, 557, "SASWATA / NOTES FROM THE WORK", 12)}</svg>`;

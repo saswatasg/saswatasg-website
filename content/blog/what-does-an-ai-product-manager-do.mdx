@@ -1,0 +1,141 @@
+---
+title: "What does an AI product manager do? A working view"
+description: "What does an AI product manager do? Decide what the model may do alone, write the evaluation first, design the hand-off to people, measure the product."
+slug: "what-does-an-ai-product-manager-do"
+date: 2026-11-28
+updated: 2026-11-28
+pillar: agents
+persona: career-pm
+targetKeyword: "what does an ai product manager do"
+secondaryKeywords:
+  - "ai product manager"
+  - "what is an ai product manager"
+  - "ai product manager skills"
+  - "how to become an ai product manager"
+anchorProject: upcore-lead-scoring
+cover:
+  caption: "Decide what the agent may do"
+  type: outreach
+faq:
+  - q: "What is an AI product manager?"
+    a: "A product manager whose product depends on AI models: they decide what the model may do, how quality is measured and what happens when it is wrong."
+  - q: "How is an AI PM different from other product managers?"
+    a: "Same core job, plus three extra duties: defining acceptable error, building evaluations before launch and designing the hand-off to people."
+  - q: "Do AI product managers need to code?"
+    a: "Not to train models, but building small prototypes yourself speeds up learning. I prototype with Claude Code, React and Supabase."
+  - q: "How do you become an AI product manager?"
+    a: "Ship one small AI feature end to end, measure it with a written test set, and publish what you learned, including what failed."
+---
+
+import AnswerBox from "@/components/blog/AnswerBox";
+import FAQ from "@/components/blog/FAQ";
+import Figure from "@/components/blog/Figure";
+
+<AnswerBox>
+  What does an AI product manager do? The same core job as any product
+  manager, plus three duties the model forces on you: deciding how much the AI
+  may do on its own, writing the evaluation before the feature, and designing
+  what happens when it is wrong. I do this work on outbound AI-agent pipelines
+  that reach 150+ prospects a week, so the examples below come from shipped
+  systems.
+</AnswerBox>
+
+<Figure
+  src="/blog-assets/what-does-an-ai-product-manager-do/autonomy-ladder.svg"
+  alt="Three rising steps labelled suggest, draft and act, with an evaluation gate between each step."
+  caption="Autonomy is earned one step at a time, and each step needs a passing test set."
+/>
+
+## What does an AI product manager do? The short answer
+
+An AI product manager owns a product whose behaviour depends on a model they do not fully control. A normal feature does the same thing every time. A model-backed feature does something slightly different each time, and sometimes something wrong.
+
+That one fact adds work to every stage of the job:
+
+- **Scoping** now includes how much the AI may decide alone.
+- **Specs** now include what a wrong answer costs and how often it is acceptable.
+- **Testing** now needs a written set of cases, run before launch and after every change.
+- **Launch** now needs a path back to a person when the model is unsure or wrong.
+- **Measurement** has to separate the model's quality from the product's outcome.
+
+The rest of the role is unchanged: talk to users, find the real problem, decide what to build and get it shipped.
+
+## Decide what the model is allowed to do
+
+The first product decision on any AI feature is autonomy. I think of it as three levels.
+
+1. **Suggest.** The AI proposes, a person decides. Cheap mistakes, slow throughput.
+2. **Draft.** The AI does the work, a person approves it before it leaves the building.
+3. **Act.** The AI acts on its own and a person audits a sample afterwards.
+
+Most features should start at suggest or draft. Moving up a level is a product decision backed by evidence, not a model upgrade.
+
+In the outbound pipelines I built at Upcore Technologies, agents research prospects and draft outreach, and every prospect is scored on a [5-dimension, 100-point framework](/case-studies/upcore-lead-scoring) into four tiers: Hot, Warm, Educate and Park. The tier decides what happens next and who does it. Capacity planning for 3 BDRs was part of the design, so the scoring had to match what people could handle, not just what the model could produce.
+
+The result across 3 pipelines: 150+ prospects reached a week, 12+ meetings and 7 demos or proposals booked weekly, a 32% reply rate on the first 116 messages, and cost-to-book down 36%. None of that came from a clever prompt alone. It came from deciding where the agent stops and a person starts.
+
+## Write the evaluation before the feature
+
+A spec for an AI feature is incomplete without its test set. Before the feature ships, write down the inputs you will try, what a good output looks like and what counts as a failure.
+
+I built a guardrail system for AI-generated sales conversations. Its job was to catch claims the model invented: in testing, it caught fabricated headcount assumptions and an unearned savings claim. It passed 5 of 5 assertions across 3 test cases, against a 40% baseline without it.
+
+That is a small evaluation set, and I say so every time I mention it. Three test cases show the guardrail works on known failure types. They do not show a production reliability rate. An AI product manager's job is to keep that distinction visible, especially when a demo looks impressive.
+
+The same habit applies to agents that do arithmetic. The [inventory leveling agent](/case-studies/upcore-inventory-leveling) expands sales orders through bills of materials and nets demand against stock. It shipped to a client demo with 28 reconciliation tests, because a planning tool that is wrong about stock is worse than no tool.
+
+Public frameworks help structure this. OpenAI open-sourced its [Evals framework](https://github.com/openai/evals) for writing repeatable model tests, and the [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) is a useful checklist for the risks your test set should cover.
+
+## Design the hand-off to people
+
+Every AI feature needs a defined answer to one question: what happens when the model should not answer?
+
+In the outbound pipelines, the Educate and Park tiers give prospects who are not ready a path other than a sales call. On this site, the AI guide answers only from a published fact file. When someone asks about something that is not published, it says so and points them to me, instead of guessing.
+
+Good hand-offs share three traits:
+
+- **They are triggered by rules you can read**, not by the model's mood.
+- **They carry context**, so the person picking up does not start from zero.
+- **They are counted**, because a rising hand-off rate is often the first sign of drift.
+
+## Measure the product, not only the model
+
+Model quality and product success are different numbers. A model can get better while the product gets no more useful, and the reverse.
+
+At LiveKeeping, I revived Send Greetings, a dormant Pro+ feature, using behaviour-triggered notifications, Gemini Flash image AI and a festival calendar of 27 occasions across 5 regions. Engagement rose 168% in 6 weeks. I cannot credit that to the image model alone. The trigger, the timing and the generated image shipped together, and the [case study](/case-studies/livekeeping-send-greetings) describes the full feature.
+
+So pick a product metric first (engagement, meetings booked, cost-to-book) and track model quality alongside it, not instead of it.
+
+## AI product manager skills that matter most
+
+| Skill | What it looks like in practice | Where I have used it |
+|---|---|---|
+| Autonomy design | Choosing suggest, draft or act for each step | Outbound scoring tiers |
+| Evaluation | Writing test cases before launch | Sales guardrails, inventory agent tests |
+| Failure design | Rules for when the AI stops and a person starts | Park and Educate tiers, this site's guide |
+| Product measurement | One outcome metric per feature | Send Greetings engagement |
+| Prototyping | Building a rough version yourself to learn fast | DhanPlan, Meldstead |
+
+Prompt writing matters, but it is the easiest of these to learn and the least likely to decide whether the product works.
+
+## How to become an AI product manager
+
+The fastest route is to build something small and ship it.
+
+I built [DhanPlan](/builds), an India-first retirement planner, with Lovable and Claude Code. It has 400+ monthly users with zero marketing spend. I built Meldstead, a project workspace with an AI connector over Model Context Protocol, in 6 weekends, and it has 180+ beta users. Neither needed a team to start. Both taught me more about AI product trade-offs than reading about them.
+
+A practical path:
+
+1. Pick one workflow you know well and one step in it an AI could draft.
+2. Write 10 to 20 test cases before building anything.
+3. Ship it at the suggest or draft level to a few real users.
+4. Measure one product outcome, then decide whether it earns more autonomy.
+5. Write up what happened, including what failed. That write-up is your evidence.
+
+## Where the role is still unsettled
+
+The title means different things at different companies. Some AI product managers work on models themselves. Most, like me, build products on top of models made by others. The second group needs less machine learning theory and much more judgment about errors, costs and hand-offs.
+
+The tools also change monthly, so any specific stack in this article will date. The duties will not: decide the autonomy, write the evaluation, design the hand-off and measure the product. More on agents I have built lives in the [AI agents writing](/blog/topic/ai-agents), including the [LinkedIn outreach agent](/blog/tgb-hunt-linkedin-outreach-agent).
+
+<FAQ items={frontmatter.faq} />

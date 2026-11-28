@@ -2,6 +2,7 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import caseStudies from '../src/data/caseStudies.js';
+import { headingText, uniqueSlugger } from '../plugins/heading-slug.mjs';
 
 const root = process.cwd();
 const SITE_URL = 'https://saswatasg.com';
@@ -13,6 +14,9 @@ const STATIC_PAGES = [
   { path: '/experience', priority: 0.8, changefreq: 'monthly' },
   { path: '/work', priority: 0.9, changefreq: 'weekly' },
   { path: '/blog', priority: 0.9, changefreq: 'weekly' },
+  { path: '/blog/topic/ai-agents', priority: 0.8, changefreq: 'weekly' },
+  { path: '/blog/topic/growth', priority: 0.8, changefreq: 'weekly' },
+  { path: '/blog/topic/product-management', priority: 0.8, changefreq: 'weekly' },
   { path: '/case-studies/cart-checkout', priority: 0.7, changefreq: 'monthly' },
   { path: '/case-studies/category-discovery', priority: 0.7, changefreq: 'monthly' },
   { path: '/case-studies/lead-form', priority: 0.7, changefreq: 'monthly' },
@@ -192,9 +196,21 @@ async function writePostStats(posts) {
   const stats = {};
   for (const post of posts) {
     const words = stripMdxToText(post.content).split(/\s+/).filter(Boolean).length;
+    // H2s for the "On this page" contents; ids match rehype-heading-ids,
+    // which numbers h2 and h3 together in document order.
+    const slug = uniqueSlugger();
+    const headings = [];
+    for (const [, level, raw] of post.content
+      .replace(/```[\s\S]*?```/g, '')
+      .matchAll(/^(#{2,3})\s+(.+)$/gm)) {
+      const text = headingText(raw);
+      const id = slug(text);
+      if (level === '##') headings.push({ id, text });
+    }
     stats[post.slug] = {
       wordCount: words,
       readingMinutes: Math.max(1, Math.round(words / 220)),
+      headings,
     };
   }
   const out = path.join(root, 'src', 'data', 'postStats.json');

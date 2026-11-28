@@ -1,16 +1,17 @@
 ---
-title: "Checkout friction: from one metric to specific fixes"
-description: "A Sierra Living Concepts checkout investigation across 480K sessions, with reported abandonment moving from 73.1% to 53.9%."
+title: "How to reduce checkout abandonment: 73.1% to 53.9%"
+description: "How checkout abandonment fell from 73.1% to 53.9% across 480K sessions: diagnose the step, remove the friction, then report the result and its limits."
 slug: "checkout-abandonment-73-to-54"
 date: 2026-01-27
-updated: 2026-10-07
+updated: 2026-11-28
 pillar: growth
 persona: cro-operator
-targetKeyword: "checkout optimization"
+targetKeyword: "reduce checkout abandonment"
 secondaryKeywords:
-  - "checkout abandonment"
-  - "checkout UX"
-  - "reduce checkout abandonment"
+  - "how to reduce cart abandonment"
+  - "checkout abandonment rate"
+  - "shopping cart abandonment"
+  - "checkout optimization"
 anchorProject: cart-checkout
 faq:
   - q: "What does 73.1% to 53.9% mean?"
@@ -26,7 +27,8 @@ import FAQ from "@/components/blog/FAQ";
 import Figure from "@/components/blog/Figure";
 
 <AnswerBox>
-  At Sierra Living Concepts, a checkout investigation across 480,000 sessions
+  To reduce checkout abandonment, find the step where people leave and the
+  reason they leave before changing anything. At Sierra Living Concepts, a checkout investigation across 480,000 sessions
   connected funnel data with session evidence. The reported abandonment rate
   moved from 73.1% to 53.9%: a 19.2 percentage-point change, or approximately
   26% relative reduction.
@@ -34,7 +36,7 @@ import Figure from "@/components/blog/Figure";
 
 ## One rate, several possible explanations
 
-A checkout abandonment rate does not explain the interaction that caused someone to leave. Cost clarity, validation and payment recovery can create friction at different points. Treating them as one undifferentiated problem makes it difficult to choose a useful change.
+A checkout abandonment rate does not explain the interaction that caused someone to leave. Cost clarity, validation and payment recovery can create friction at different points. Treating them as one undifferentiated problem makes it difficult to choose a useful change. A high rate is also normal: [Baymard Institute's cart abandonment research](https://baymard.com/lists/cart-abandonment-rate) puts the documented average for online stores at roughly 70%, so the useful question is which step loses people, not whether the number is high.
 
 My contribution was to connect the measured journey with the actual checkout experience, then translate the findings into targeted improvements with the team. The scope included **480,000 sessions**, GA4 funnel instrumentation and Microsoft Clarity evidence.
 
@@ -44,7 +46,7 @@ My contribution was to connect the measured journey with the actual checkout exp
   caption="Concept illustration of an understandable checkout journey."
 />
 
-## Diagnose the step before choosing the solution
+## How to reduce checkout abandonment: diagnose the step first
 
 A useful investigation defines the entry event, completion event and population before interpreting a drop-off. A cart visitor and someone who has begun checkout are different populations. Device segments matter too: a field can behave acceptably on desktop while creating friction on a small screen.
 

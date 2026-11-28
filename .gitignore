@@ -6,3 +6,6 @@ dist
 
 .vercel
 .env*
+
+# Content engine scratch (signals, logs)
+.content-engine/

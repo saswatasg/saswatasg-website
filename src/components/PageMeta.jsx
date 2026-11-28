@@ -3,20 +3,20 @@ import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
 
 const defaultMeta = {
-  title: "Saswata S. Sengupta | Product Manager",
+  title: "Saswata S. Sengupta | AI & Growth Product Manager",
   description:
     "Product discovery and end-to-end solution delivery for 23+ Upcore Technologies clients. B2B SaaS and commerce product work. IIT Jodhpur MBA.",
-  ogTitle: "Saswata S. Sengupta | Product Manager",
+  ogTitle: "Saswata S. Sengupta | AI & Growth Product Manager",
   ogDescription:
     "PM at Upcore Technologies. Cut checkout abandonment 73.1% to 53.9%. AI agents, B2B SaaS, growth analytics.",
-  twitterTitle: "Saswata S. Sengupta | Product Manager",
+  twitterTitle: "Saswata S. Sengupta | AI & Growth Product Manager",
   twitterDescription:
     "PM at Upcore Technologies. Cut checkout abandonment 73.1% to 53.9%. AI agents, B2B SaaS, growth analytics.",
 };
 
 const pageSpecificMeta = {
   "/": {
-    title: "Saswata S. Sengupta | Product Manager",
+    title: "Saswata S. Sengupta | AI & Growth Product Manager",
     description:
       "Product discovery and end-to-end solution delivery for 23+ Upcore Technologies clients. B2B SaaS and commerce product work. IIT Jodhpur MBA.",
   },

@@ -27,11 +27,16 @@ const ROUTES = [
 ];
 
 const BLOG_DIR = path.join(dist, "blog");
+const TOPIC_ROUTES = [];
 try {
   const blogEntries = await fs.readdir(BLOG_DIR);
   ROUTES.push("/blog");
   for (const entry of blogEntries) {
-    if (entry !== "index.html") ROUTES.push(`/blog/${entry}`);
+    if (entry !== "index.html" && entry !== "topic") ROUTES.push(`/blog/${entry}`);
+  }
+  // Topic hubs are listing pages, checked like the other static pages.
+  for (const topic of await fs.readdir(path.join(BLOG_DIR, "topic")).catch(() => [])) {
+    TOPIC_ROUTES.push(`/blog/topic/${topic}`);
   }
 } catch {
   console.warn(
@@ -63,6 +68,7 @@ function stripHtml(html) {
     .trim();
 }
 
+ROUTES.push(...TOPIC_ROUTES);
 for (const route of ROUTES) {
   const file = fileFor(route);
   let html;
@@ -127,7 +133,7 @@ for (const route of ROUTES) {
   const ogTypes = [
     ...html.matchAll(/<meta[^>]*property="og:type"[^>]*content="([^"]*)"/gi),
   ].map((m) => m[1]);
-  const isPost = route.startsWith("/blog/");
+  const isPost = route.startsWith("/blog/") && !route.startsWith("/blog/topic/");
   if (ogTypes.length !== 1) {
     fail(
       route,
@@ -201,7 +207,7 @@ for (const route of ROUTES) {
           return null;
         }
       })
-      .find((d) => d && d["@type"] === "Article");
+      .find((d) => d && (d["@type"] === "BlogPosting" || d["@type"] === "Article"));
     if (!articleLd) {
       fail(route, "Article JSON-LD missing or unparsable");
     } else {
@@ -242,7 +248,7 @@ for (const route of ROUTES) {
   const feed = await fs
     .readFile(path.join(root, "public", "feed.xml"), "utf-8")
     .catch(() => null);
-  const postRoutes = ROUTES.filter((r) => r.startsWith("/blog/"));
+  const postRoutes = ROUTES.filter((r) => r.startsWith("/blog/") && !r.startsWith("/blog/topic/"));
   if (!sitemap) fail("/sitemap.xml", "missing public/sitemap.xml");
   if (!feed) fail("/feed.xml", "missing public/feed.xml");
   if (sitemap) {

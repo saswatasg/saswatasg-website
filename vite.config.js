@@ -11,6 +11,7 @@ import editModeDevPlugin from './plugins/visual-editor/vite-plugin-edit-mode.js'
 import iframeRouteRestorationPlugin from './plugins/vite-plugin-iframe-route-restoration.js';
 import selectionModePlugin from './plugins/selection-mode/vite-plugin-selection-mode.js';
 import rehypeWrapTables from './plugins/rehype-wrap-tables.mjs';
+import rehypeHeadingIds from './plugins/rehype-heading-ids.mjs';
 
 // Development-only editor plugins stay out of production and of prerendering.
 const isDev =
@@ -294,7 +295,7 @@ export default defineConfig({
 	},
 	plugins: [
 		portfolioApi(),
-		mdx({ remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter, remarkGfm], rehypePlugins: [rehypeWrapTables] }),
+		mdx({ remarkPlugins: [remarkFrontmatter, remarkMdxFrontmatter, remarkGfm], rehypePlugins: [rehypeWrapTables, rehypeHeadingIds] }),
 		...(isDev ? [inlineEditPlugin(), editModeDevPlugin(), iframeRouteRestorationPlugin(), selectionModePlugin()] : []),
 		react(),
 		...(isDev ? [addTransformIndexHtml] : [])

@@ -100,7 +100,8 @@ function WorkingGraphic({ index, reduced }) {
                 initial={reduced ? false : { scaleX: 0 }}
                 animate={{ scaleX: 1 }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                style={{ width: `${100 - i * 23}%` }}
+                // Width of the track, not the whole row, so no bar overflows.
+                style={{ width: `calc((100% - 65px) * ${(100 - i * 23) / 100})` }}
               >
                 <i />
                 <i />

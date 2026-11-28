@@ -44,6 +44,7 @@ const LiveKeepingReportAutomation = React.lazy(
 );
 const Contact = React.lazy(() => import("@/pages/Contact"));
 const BlogIndex = React.lazy(() => import("@/pages/blog/BlogIndex"));
+const BlogTopic = React.lazy(() => import("@/pages/blog/BlogTopic"));
 const BlogPost = React.lazy(() => import("@/pages/blog/BlogPost"));
 const NotFound = React.lazy(() => import("@/pages/NotFound"));
 // Unlisted lab tool: intentionally NOT in scripts/prerender.mjs's STATIC_ROUTES
@@ -250,6 +251,14 @@ const RoutesConfig = () => {
           element={
             <AnimatedPage>
               <BlogIndex />
+            </AnimatedPage>
+          }
+        />
+        <Route
+          path="/blog/topic/:topic"
+          element={
+            <AnimatedPage>
+              <BlogTopic />
             </AnimatedPage>
           }
         />

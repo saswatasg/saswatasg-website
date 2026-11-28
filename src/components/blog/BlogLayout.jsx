@@ -6,6 +6,7 @@ import PillarCTA from '@/components/blog/PillarCTA';
 import RelatedPosts from '@/components/blog/RelatedPosts';
 import FAQ, { FAQJsonLd } from '@/components/blog/FAQ';
 import { PILLAR_META, formatDate, toIsoDate } from '@/data/blogPosts';
+import { TOPICS, TOPIC_FOR_PILLAR } from '@/data/blogTopics';
 
 const SITE_URL = 'https://saswatasg.com';
 
@@ -15,6 +16,10 @@ const BlogLayout = ({ post, children }) => {
   const ogImage = `${SITE_URL}/og/${post.slug}.png`;
   const publishedIso = toIsoDate(post.date);
   const modifiedIso = toIsoDate(post.updated || post.date);
+  const topicSlug = TOPIC_FOR_PILLAR[post.pillar];
+  const topic = TOPICS[topicSlug];
+  const topicUrl = `${SITE_URL}/blog/topic/${topicSlug}`;
+  const headings = post.headings || [];
 
   return (
     <>
@@ -50,7 +55,7 @@ const BlogLayout = ({ post, children }) => {
         <script type="application/ld+json">
           {JSON.stringify({
             '@context': 'https://schema.org',
-            '@type': 'Article',
+            '@type': 'BlogPosting',
             headline: post.title,
             description: post.description,
             image: [ogImage],
@@ -61,8 +66,10 @@ const BlogLayout = ({ post, children }) => {
             timeRequired: `PT${post.readingMinutes || 5}M`,
             keywords: [post.targetKeyword, ...(post.secondaryKeywords || [])].filter(Boolean).join(', '),
             articleSection: pillarMeta.label,
-            author: { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: 'Saswata S. Sengupta' },
-            publisher: { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: 'Saswata S. Sengupta', logo: { '@type': 'ImageObject', url: `${SITE_URL}/og/logo.png` } },
+            about: post.targetKeyword ? { '@type': 'Thing', name: post.targetKeyword } : undefined,
+            author: { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: 'Saswata S. Sengupta', url: `${SITE_URL}/about` },
+            publisher: { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: 'Saswata S. Sengupta' },
+            isPartOf: { '@type': 'Blog', '@id': `${SITE_URL}/blog`, name: 'Writing by Saswata S. Sengupta' },
             mainEntityOfPage: { '@type': 'WebPage', '@id': postUrl },
           })}
         </script>
@@ -73,7 +80,8 @@ const BlogLayout = ({ post, children }) => {
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
               { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
-              { '@type': 'ListItem', position: 3, name: post.title, item: postUrl },
+              { '@type': 'ListItem', position: 3, name: topic.label, item: topicUrl },
+              { '@type': 'ListItem', position: 4, name: post.title, item: postUrl },
             ],
           })}
         </script>
@@ -81,15 +89,20 @@ const BlogLayout = ({ post, children }) => {
       <FAQJsonLd items={post.faq} url={postUrl} />
 
       <div className="wb-article max-w-3xl mx-auto px-4 md:px-6 py-12 md:py-16">
-        <nav className="text-xs font-bold text-ink/50 mb-6 flex items-center gap-2">
-          <Link to="/blog" className="hover:text-coral transition-colors">Blog</Link>
-          <span>/</span>
-          <span className="text-ink/70 truncate">{post.title}</span>
+        <nav aria-label="Breadcrumb" className="text-xs font-bold text-ink/60 mb-6 flex items-center gap-2 min-w-0">
+          <Link to="/blog" className="hover:text-coral transition-colors shrink-0">Blog</Link>
+          <span aria-hidden="true">/</span>
+          <Link to={`/blog/topic/${topicSlug}`} className="hover:text-coral transition-colors shrink-0">{topic.label}</Link>
+          <span aria-hidden="true">/</span>
+          <span className="text-ink/70 truncate" aria-current="page">{post.title}</span>
         </nav>
 
-        <span className={`inline-block text-[11px] font-black uppercase tracking-widest px-2 py-0.5 rounded ${pillarMeta.accent} text-ink mb-4`}>
+        <Link
+          to={`/blog/topic/${topicSlug}`}
+          className={`inline-block text-[11px] font-black uppercase tracking-widest px-2 py-0.5 rounded ${pillarMeta.accent} text-ink mb-4`}
+        >
           {pillarMeta.label}
-        </span>
+        </Link>
         <h1 className="text-3xl md:text-4xl lg:text-[2.75rem] font-display font-black text-ink leading-tight mb-4">
           {post.title}
         </h1>
@@ -100,6 +113,21 @@ const BlogLayout = ({ post, children }) => {
           )}
           {' '}· {post.readingMinutes || 5} min read
         </p>
+
+        <AuthorBox variant="byline" />
+
+        {headings.length >= 3 && (
+          <nav className="wb-toc" aria-labelledby="wb-toc-label">
+            <p id="wb-toc-label" className="wb-toc-label">On this page</p>
+            <ol>
+              {headings.map((h) => (
+                <li key={h.id}>
+                  <a href={`#${h.id}`}>{h.text}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
 
         <article className="blog-prose">{children}</article>
 

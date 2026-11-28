@@ -27,6 +27,8 @@ const BRAND_CASING = [
   [/\bdhanplan\b/, 'DhanPlan'],
   [/\btopshe\b/, 'Topshe'],
 ];
+// Topic hubs, from src/data/blogTopics.js.
+const TOPIC_SLUGS = ['ai-agents', 'growth', 'product-management'];
 const errors = [];
 const slugs = new Map();
 
@@ -163,7 +165,10 @@ for (const { file, data, content } of parsed) {
   let match;
   while ((match = linkRe.exec(content)) !== null) {
     const href = match[1];
-    if (href.startsWith('/blog/')) {
+    if (href.startsWith('/blog/topic/')) {
+      const topic = href.replace('/blog/topic/', '');
+      if (!TOPIC_SLUGS.includes(topic)) errors.push(`${file}: internal link ${href} — unknown topic hub "${topic}"`);
+    } else if (href.startsWith('/blog/')) {
       const target = href.replace('/blog/', '');
       if (!slugs.has(target) && target !== '') {
         errors.push(`${file}: internal link ${href} — no blog post with slug "${target}"`);

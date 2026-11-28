@@ -11,6 +11,7 @@ export const posts = postIndex
       // Reading time is computed at build time from the article text.
       readingMinutes: stats.readingMinutes ?? frontmatter.readingMinutes ?? 1,
       wordCount: stats.wordCount ?? 0,
+      headings: stats.headings ?? [],
     };
   })
   .filter((post) => post.title && post.date)

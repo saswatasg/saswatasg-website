@@ -1,5 +1,175 @@
 [
   {
+    "title": "Product manager portfolio: how to build one that shows proof",
+    "description": "How to build a product manager portfolio a sceptical reader can check: lead with results, structure case studies, and label every number honestly.",
+    "slug": "product-manager-portfolio",
+    "date": "2026-11-28",
+    "updated": "2026-11-28",
+    "pillar": "pm",
+    "persona": "career-pm",
+    "targetKeyword": "product manager portfolio",
+    "secondaryKeywords": [
+      "product manager portfolio examples",
+      "product manager portfolio website",
+      "pm portfolio case study"
+    ],
+    "anchorProject": "cart-checkout",
+    "cover": {
+      "caption": "Lead with the proof",
+      "type": "category"
+    },
+    "faq": [
+      {
+        "q": "What should a product manager portfolio include?",
+        "a": "Three to five case studies, each with the problem, the evidence, the decision, the result and its limits, plus a front page that shows the best results."
+      },
+      {
+        "q": "Do product managers need a portfolio?",
+        "a": "Not always, but it helps when your work is hard to see from a job title. A good one lets a reader check your claims in a few minutes."
+      },
+      {
+        "q": "How do you show confidential work in a PM portfolio?",
+        "a": "Describe the problem and the method, leave client names out, and publish only figures you are allowed to share. Say when a number is modelled."
+      },
+      {
+        "q": "How long should a PM case study be?",
+        "a": "Long enough to show the decision, usually a few hundred words and one diagram. Put the result first so a skimmer gets it in seconds."
+      }
+    ]
+  },
+  {
+    "title": "What does an AI product manager do? A working view",
+    "description": "What does an AI product manager do? Decide what the model may do alone, write the evaluation first, design the hand-off to people, measure the product.",
+    "slug": "what-does-an-ai-product-manager-do",
+    "date": "2026-11-28",
+    "updated": "2026-11-28",
+    "pillar": "agents",
+    "persona": "career-pm",
+    "targetKeyword": "what does an ai product manager do",
+    "secondaryKeywords": [
+      "ai product manager",
+      "what is an ai product manager",
+      "ai product manager skills",
+      "how to become an ai product manager"
+    ],
+    "anchorProject": "upcore-lead-scoring",
+    "cover": {
+      "caption": "Decide what the agent may do",
+      "type": "outreach"
+    },
+    "faq": [
+      {
+        "q": "What is an AI product manager?",
+        "a": "A product manager whose product depends on AI models: they decide what the model may do, how quality is measured and what happens when it is wrong."
+      },
+      {
+        "q": "How is an AI PM different from other product managers?",
+        "a": "Same core job, plus three extra duties: defining acceptable error, building evaluations before launch and designing the hand-off to people."
+      },
+      {
+        "q": "Do AI product managers need to code?",
+        "a": "Not to train models, but building small prototypes yourself speeds up learning. I prototype with Claude Code, React and Supabase."
+      },
+      {
+        "q": "How do you become an AI product manager?",
+        "a": "Ship one small AI feature end to end, measure it with a written test set, and publish what you learned, including what failed."
+      }
+    ]
+  },
+  {
+    "title": "A product discovery process that carries into delivery",
+    "description": "The product discovery process behind 23+ client deliveries: 20+ structured conversations, a 500+ response survey and an evidence framework.",
+    "slug": "discovery-to-roadmap",
+    "date": "2026-05-06",
+    "updated": "2026-11-28",
+    "pillar": "pm",
+    "persona": "career-pm",
+    "targetKeyword": "product discovery process",
+    "secondaryKeywords": [
+      "product discovery framework",
+      "product discovery questions",
+      "enterprise product discovery",
+      "opportunity prioritization"
+    ],
+    "anchorProject": "upcore-discovery",
+    "faq": [
+      {
+        "q": "What did the Upcore discovery work include?",
+        "a": "Structured client conversations, a survey with 500+ responses, an evidence framework and a top-three opportunity brief."
+      },
+      {
+        "q": "Does a prioritized opportunity mean a launched product?",
+        "a": "No. Research outputs, client demos and production deployments represent different stages."
+      },
+      {
+        "q": "What does end-to-end delivery ownership mean here?",
+        "a": "I derived solutions and managed their delivery for 23+ clients. Individual engagements vary in scope and stage."
+      }
+    ]
+  },
+  {
+    "title": "Lead routing: a Gold, Silver, Bronze tier system",
+    "description": "Lead routing by tier: Gold, Silver and Bronze leads assigned by source conversion and agent capacity, with pilot targets kept apart from results.",
+    "slug": "lead-routing-gold-silver-bronze",
+    "date": "2026-03-24",
+    "updated": "2026-11-28",
+    "pillar": "pm",
+    "persona": "cro-operator",
+    "targetKeyword": "lead routing",
+    "secondaryKeywords": [
+      "lead routing rules",
+      "lead allocation",
+      "lead management system",
+      "lead response time"
+    ],
+    "anchorProject": "sierra-lead-allocation",
+    "faq": [
+      {
+        "q": "What is a gold-silver-bronze lead scoring system?",
+        "a": "A tiered routing model: highest-intent leads (gold) reach the strongest human rep, mid (silver) take a queue, low (bronze) go to automation."
+      },
+      {
+        "q": "Which lead sources are the most valuable?",
+        "a": "Ours: inbound calls 71.4% CVR and web forms 63.5%, versus cart abandonment at 0.4%. Source masks are not buyer intent."
+      },
+      {
+        "q": "Does lead routing lower days-to-close?",
+        "a": "The design targeted 5.2 to 3.5 days to close; the public case does not supply a measured post-rollout result."
+      }
+    ]
+  },
+  {
+    "title": "How to reduce checkout abandonment: 73.1% to 53.9%",
+    "description": "How checkout abandonment fell from 73.1% to 53.9% across 480K sessions: diagnose the step, remove the friction, then report the result and its limits.",
+    "slug": "checkout-abandonment-73-to-54",
+    "date": "2026-01-27",
+    "updated": "2026-11-28",
+    "pillar": "growth",
+    "persona": "cro-operator",
+    "targetKeyword": "reduce checkout abandonment",
+    "secondaryKeywords": [
+      "how to reduce cart abandonment",
+      "checkout abandonment rate",
+      "shopping cart abandonment",
+      "checkout optimization"
+    ],
+    "anchorProject": "cart-checkout",
+    "faq": [
+      {
+        "q": "What does 73.1% to 53.9% mean?",
+        "a": "It is a reported 19.2 percentage-point change in abandonment, approximately 26% relative reduction."
+      },
+      {
+        "q": "Are cart and checkout abandonment interchangeable?",
+        "a": "No. They can use different entry events and populations; define the denominator before comparing rates."
+      },
+      {
+        "q": "Does a before-and-after improvement prove causality?",
+        "a": "Not by itself. Traffic mix, seasonality and other changes must be considered alongside the intervention."
+      }
+    ]
+  },
+  {
     "title": "DhanPlan: monthly planning with visible assumptions",
     "description": "How DhanPlan connects Indian savings instruments, retirement withdrawals, gap-solving and stress scenarios in a versioned monthly model.",
     "slug": "dhanplan-retirement-calculator",
@@ -204,35 +374,6 @@
     ]
   },
   {
-    "title": "Discovery that continues into solution delivery",
-    "description": "Building discovery at Upcore Technologies: structured research, opportunity prioritization and end-to-end solution delivery ownership for 23+ clients.",
-    "slug": "discovery-to-roadmap",
-    "date": "2026-05-06",
-    "updated": "2026-10-07",
-    "pillar": "pm",
-    "persona": "career-pm",
-    "targetKeyword": "enterprise product discovery",
-    "secondaryKeywords": [
-      "solution delivery",
-      "opportunity prioritization"
-    ],
-    "anchorProject": "upcore-discovery",
-    "faq": [
-      {
-        "q": "What did the Upcore discovery work include?",
-        "a": "Structured client conversations, a survey with 500+ responses, an evidence framework and a top-three opportunity brief."
-      },
-      {
-        "q": "Does a prioritized opportunity mean a launched product?",
-        "a": "No. Research outputs, client demos and production deployments represent different stages."
-      },
-      {
-        "q": "What does end-to-end delivery ownership mean here?",
-        "a": "I derived solutions and managed their delivery for 23+ clients. Individual engagements vary in scope and stage."
-      }
-    ]
-  },
-  {
     "title": "Notification design: priority, relevance and restraint",
     "description": "A lifecycle-messaging architecture for LiveKeeping: 27+ triggers, priority tiers, regional relevance and a three-slot daily cap.",
     "slug": "push-notification-architecture",
@@ -321,36 +462,6 @@
     ]
   },
   {
-    "title": "Lead routing: observed signals and explicit pilot targets",
-    "description": "Designing a tiered lead-allocation system at Sierra Living Concepts, separating observed source performance from pilot targets.",
-    "slug": "lead-routing-gold-silver-bronze",
-    "date": "2026-03-24",
-    "updated": "2026-10-07",
-    "pillar": "pm",
-    "persona": "cro-operator",
-    "targetKeyword": "sales lead routing",
-    "secondaryKeywords": [
-      "lead management system",
-      "sales lead qualification",
-      "lead response time"
-    ],
-    "anchorProject": "sierra-lead-allocation",
-    "faq": [
-      {
-        "q": "What is a gold-silver-bronze lead scoring system?",
-        "a": "A tiered routing model: highest-intent leads (gold) reach the strongest human rep, mid (silver) take a queue, low (bronze) go to automation."
-      },
-      {
-        "q": "Which lead sources are the most valuable?",
-        "a": "Ours: inbound calls 71.4% CVR and web forms 63.5%, versus cart abandonment at 0.4%. Source masks are not buyer intent."
-      },
-      {
-        "q": "Does lead routing lower days-to-close?",
-        "a": "The design targeted 5.2 to 3.5 days to close; the public case does not supply a measured post-rollout result."
-      }
-    ]
-  },
-  {
     "title": "Lead forms: diagnose the field, improve the journey",
     "description": "A Sierra Living Concepts form redesign: field-level diagnosis, inline validation and category-specific modules, with reported results in context.",
     "slug": "lead-form-overhaul-124",
@@ -407,36 +518,6 @@
       {
         "q": "What should happen after a null result?",
         "a": "Record the result and what it rules out. Use that learning to choose the next decision rather than hide the experiment."
-      }
-    ]
-  },
-  {
-    "title": "Checkout friction: from one metric to specific fixes",
-    "description": "A Sierra Living Concepts checkout investigation across 480K sessions, with reported abandonment moving from 73.1% to 53.9%.",
-    "slug": "checkout-abandonment-73-to-54",
-    "date": "2026-01-27",
-    "updated": "2026-10-07",
-    "pillar": "growth",
-    "persona": "cro-operator",
-    "targetKeyword": "checkout optimization",
-    "secondaryKeywords": [
-      "checkout abandonment",
-      "checkout UX",
-      "reduce checkout abandonment"
-    ],
-    "anchorProject": "cart-checkout",
-    "faq": [
-      {
-        "q": "What does 73.1% to 53.9% mean?",
-        "a": "It is a reported 19.2 percentage-point change in abandonment, approximately 26% relative reduction."
-      },
-      {
-        "q": "Are cart and checkout abandonment interchangeable?",
-        "a": "No. They can use different entry events and populations; define the denominator before comparing rates."
-      },
-      {
-        "q": "Does a before-and-after improvement prove causality?",
-        "a": "Not by itself. Traffic mix, seasonality and other changes must be considered alongside the intervention."
       }
     ]
   }
