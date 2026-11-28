@@ -140,13 +140,16 @@ LiveKeeping's reporting workflow was deployed and used daily. The lead-form resu
 - Images and video are imported from `src/assets`, so the build hashes their
   names and they are cached for a year. Run `node tools/optimize-images.mjs`
   after replacing a source in `assets-src/` (not deployed).
-- Fonts are self-hosted; never load fonts or CSS from a CDN. They arrive
-  after the first paint and swap in over metric-matched Arial fallbacks, so
-  any new face needs its own fallback in `src/styles/fonts.css`.
+- Fonts are self-hosted, subset to the characters the site uses
+  (`tools/subset-fonts.sh`, originals in `assets-src/fonts/`) and preloaded,
+  about 38 KB in all. They use `font-display: optional` with fallbacks scaled
+  to their metrics in `src/styles/fonts.css`, so text never reflows after it
+  appears. Never load fonts or CSS from a CDN. If new copy uses a character
+  outside the subset, add it to the script and rerun it.
 - Prerendering waits for every lazy route and Suspense boundary, then inlines
-  the CSS each page uses. The first paint needs nothing but the HTML and its
-  hero image. The full stylesheet, the fonts and the app bundle load after
-  the page has painted and loaded, or on the first tap, scroll or key press,
+  the CSS each page uses. The first paint needs only the HTML, the preloaded
+  fonts and the hero image. The full stylesheet and the app bundle load after the page has
+  painted and loaded, or on the first tap, scroll or key press,
   and React hydrates the markup in place.
 - So every page must read and look right before JavaScript runs: no content
   that only appears after hydration above the fold, and no links that need

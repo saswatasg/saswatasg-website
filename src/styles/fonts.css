@@ -1,25 +1,45 @@
 /* Type: Satoshi for display, Inter (variable, every weight real) for text.
-   Both are self-hosted. Prerendered pages load them after the first paint, so
-   each family swaps in over a fallback scaled to its metrics (the "Fallback"
-   faces below, which the prerender also inlines). The scaling is measured on
-   Arial; Liberation Sans and Arimo (Linux, ChromeOS) share Arial's metrics
-   and Roboto (Android) is within 0.3% of them, so lines keep their length and
-   the swap does not move the layout. Where none of these exist, the landing
-   page keeps the system font and the web fonts arrive with the first in-app
-   navigation (see wb-system-type in scripts/prerender.mjs). */
+   Both are self-hosted, preloaded and declared in each prerendered page's
+   head, so they are normally ready for the first paint. They use
+   font-display: optional: on a connection too slow to deliver them in time,
+   the page keeps a fallback scaled to their metrics (the "Fallback" faces
+   below) instead of swapping fonts while someone reads. The scaling is
+   measured on Arial; Liberation Sans and Arimo share Arial's metrics and
+   Roboto is within 0.3% of them. */
+/* Inter (OFL 1.1) and Satoshi, subset by tools/subset-fonts.sh to the
+   characters the site uses (Inter at weights 400-900). The rupee sign has its
+   own tiny file, downloaded only on pages that use it. */
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: optional;
+  src: url("../assets/fonts/inter-latin-wght.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: optional;
+  src: url("../assets/fonts/inter-latin-ext-wght.woff2") format("woff2-variations");
+  unicode-range: U+20B9;
+}
 @font-face {
   font-family: "Satoshi";
   src: url("../assets/fonts/satoshi-700.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: "Satoshi";
   src: url("../assets/fonts/satoshi-900.woff2") format("woff2");
   font-weight: 800 900;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: "Satoshi Fallback";

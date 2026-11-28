@@ -2,7 +2,6 @@ import React, { startTransition } from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "@/App";
-import "@fontsource-variable/inter/wght.css";
 import "@/styles/fonts.css";
 import "@/index.css";
 import "@/styles/workbench-editorial.css";

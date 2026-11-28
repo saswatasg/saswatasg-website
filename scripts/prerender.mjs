@@ -96,13 +96,13 @@ async function assetResolver() {
     });
 }
 
-// Every page is complete HTML with its own CSS inlined, so nothing else is
-// needed for the first paint. The full stylesheet (with the web fonts) and the
-// app bundle wait until the page has painted and loaded, or until the visitor
-// first taps, clicks, scrolls or types; React then hydrates the markup in
-// place. Fetching them any earlier would compete with the page's own text and
-// images. Returning visitors have the stylesheet cached, so it is applied
-// straight away and the fonts never swap.
+// Every page is complete HTML with its own CSS and font faces inlined, so the
+// first paint needs only the HTML, the fonts (preloaded) and the hero image.
+// The full stylesheet and the app bundle wait until the page has painted and
+// loaded, or until the visitor first taps, clicks, scrolls or types; React
+// then hydrates the markup in place. Fetching them any earlier would compete
+// with the page's own text and images. Returning visitors have the stylesheet
+// cached, so it is applied straight away.
 function deferAppAssets(html) {
   const entry = html.match(/<script type="module" crossorigin src="([^"]+)"><\/script>\s*/);
   if (!entry) throw new Error("[prerender] app entry script not found");
@@ -110,7 +110,7 @@ function deferAppAssets(html) {
   const sheet = html.match(/<link rel="stylesheet" href="([^"]+)" media="print" onload="this.media='all'">\s*/);
   if (!sheet) throw new Error("[prerender] async stylesheet link not found");
   for (const match of [entry, sheet, ...chunks]) html = html.replace(match[0], "");
-  const head = `<style>${fallbackFaces}html.wb-system-type{--font-text:"Inter Fallback",system-ui,sans-serif;--font-display:"Satoshi Fallback","Inter Fallback",system-ui,sans-serif}</style>
+  const head = `<style>${webFontFaces}${fallbackFaces}</style>
 <script>
 (function () {
   try {
@@ -149,29 +149,11 @@ function deferAppAssets(html) {
     modules.forEach(function (href) { add("link", { rel: "modulepreload", crossOrigin: "", href: href }); });
     var link = document.getElementById("wb-sheet");
     if (link && link.sheet) return start();
-    // Never leave the page without its app if the stylesheet stalls.
-    setTimeout(start, 3000);
-    if (link) return waitFor(link);
-    fallbacksMatch(function (matched) {
-      // Without a metric-matched fallback, swapping in the web fonts now would
-      // rewrap the text the visitor is reading; keep the system font here.
-      if (!matched) document.documentElement.classList.add("wb-system-type");
-      waitFor(add("link", { rel: "stylesheet", href: sheet, id: "wb-sheet" }));
-    });
-  }
-  function waitFor(link) {
+    if (!link) link = add("link", { rel: "stylesheet", href: sheet, id: "wb-sheet" });
     link.addEventListener("load", start, { once: true });
     link.addEventListener("error", start, { once: true });
-  }
-  function fallbacksMatch(done) {
-    var faces = [];
-    try {
-      document.fonts.forEach(function (face) {
-        if (/Fallback/.test(face.family)) faces.push(face.load().then(function () { return true; }, function () { return false; }));
-      });
-    } catch (e) {}
-    if (!faces.length) return done(true);
-    Promise.all(faces).then(function (found) { done(found.every(Boolean)); }, function () { done(true); });
+    // Never leave the page without its app if the stylesheet stalls.
+    setTimeout(start, 3000);
   }
   events.forEach(function (e) { addEventListener(e, boot, { capture: true, passive: true }); });
   // Only the page scrolling counts; inner scrollers fire scroll events on load.
@@ -182,6 +164,7 @@ function deferAppAssets(html) {
 })();
 </script>`;
   return html
+    .replace("</title>", `</title>\n${fontPreloads}`)
     .replace("</head>", `${head}\n</head>`)
     .replace("</body>", `${loader}\n</body>`);
 }
@@ -222,6 +205,8 @@ const beasties = new Beasties({
 });
 let resolveAssets = (html) => html;
 let fallbackFaces = "";
+let webFontFaces = "";
+let fontPreloads = "";
 
 // Vite 4 opens a WebSocket port even with hmr:false in middleware mode.
 // Attach it to an unlistened server so prerendering never binds a network port.
@@ -252,6 +237,19 @@ try {
     .map((rule) => rule.replace(/\s+/g, " ").replace(/\s*([{};:,])\s*/g, "$1"))
     .join("");
   if (!fallbackFaces.includes("Inter Fallback")) throw new Error("[prerender] fallback font faces not found");
+  // The web font faces come from the built stylesheet (hashed URLs). Satoshi
+  // and Inter's Latin file are preloaded; Latin Extended loads only if used.
+  const builtCss = (await fs.readdir(path.join(dist, "assets"))).find((f) => /^index-[0-9a-f]{8}\.css$/.test(f));
+  const css = await fs.readFile(path.join(dist, "assets", builtCss), "utf-8");
+  webFontFaces = (css.match(/@font-face\{[^}]*\}/g) || [])
+    .filter((rule) => /font-family:\s*"?(Satoshi|Inter Variable)"?;/.test(rule))
+    .join("");
+  const fontUrls = [...webFontFaces.matchAll(/url\(([^)]+\.woff2)\)/g)].map((m) => m[1].replace(/["']/g, ""));
+  const preloaded = fontUrls.filter((url) => /\/(satoshi-(700|900)|inter-latin-wght)-[0-9a-f]{8}\.woff2$/.test(url));
+  if (preloaded.length !== 3) throw new Error(`[prerender] expected 3 font preloads, found ${preloaded.length}`);
+  fontPreloads = preloaded
+    .map((url) => `<link rel="preload" href="${url}" as="font" type="font/woff2" crossorigin>`)
+    .join("\n");
 
   const { posts: blogPosts } = await vite.ssrLoadModule(
     "/src/data/blogPosts.js",

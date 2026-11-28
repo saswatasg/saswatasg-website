@@ -14,10 +14,6 @@ export const isLanding = () => landing;
 // renders, so that page already gets its entrance.
 export const leaveLanding = () => {
   landing = false;
-  // A landing page shown in the system font (no metric-matched fallback on
-  // this device) switches to the web fonts as the visitor moves on.
-  if (typeof document !== "undefined")
-    document.documentElement.classList.remove("wb-system-type");
 };
 
 // True when an element mounting now should play its entrance animation.
