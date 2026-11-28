@@ -1,7 +1,10 @@
+// `published` is the date each case study first went live on the site (from
+// git history); the RSS feed uses it.
 const caseStudies = [
   {
     id: "upcore-inventory-leveling",
     slug: "upcore-inventory-leveling",
+    published: "2026-10-07",
     featured: false,
     company: "Upcore Technologies",
     year: "Enterprise workflows · Client demo",
@@ -25,6 +28,7 @@ const caseStudies = [
     id: "upcore-discovery",
     featured: true,
     slug: "upcore-discovery",
+    published: "2026-10-07",
     company: "Upcore Technologies",
     year: "Enterprise discovery · Delivery ownership",
     title: "From client problem to delivered solution",
@@ -47,6 +51,7 @@ const caseStudies = [
     id: "livekeeping-compliance-gap",
     featured: true,
     slug: "livekeeping-compliance-gap",
+    published: "2026-05-21",
     company: "LiveKeeping",
     year: "B2B SaaS · Analytical",
     title: "Understand the compliance adoption gap",
@@ -68,6 +73,7 @@ const caseStudies = [
   {
     id: "cart-checkout",
     slug: "cart-checkout",
+    published: "2026-05-21",
     featured: true,
     company: "Sierra Living Concepts",
     year: "D2C E-Commerce",
@@ -90,6 +96,7 @@ const caseStudies = [
   {
     id: "livekeeping-send-greetings",
     slug: "livekeeping-send-greetings",
+    published: "2026-05-21",
     company: "LiveKeeping",
     year: "AI Integration · Feature PM",
     title: "Make customer greetings useful again",
@@ -111,6 +118,7 @@ const caseStudies = [
   {
     id: "livekeeping-notifications",
     slug: "livekeeping-notifications",
+    published: "2026-05-21",
     company: "LiveKeeping",
     year: "Systems Design · Notification Strategy",
     title: "Give notifications a clear priority",
@@ -137,6 +145,7 @@ const caseStudies = [
   {
     id: "category-discovery",
     slug: "category-discovery",
+    published: "2026-05-21",
     company: "Sierra Living Concepts",
     year: "D2C Discovery",
     title: "Help shoppers find the right category",
@@ -158,6 +167,7 @@ const caseStudies = [
   {
     id: "lead-form",
     slug: "lead-form",
+    published: "2026-05-21",
     company: "Sierra Living Concepts",
     year: "Form Optimization",
     title: "Make the lead form easier to complete",
@@ -179,6 +189,7 @@ const caseStudies = [
   {
     id: "sierra-lead-allocation",
     slug: "sierra-lead-allocation",
+    published: "2026-05-21",
     company: "Sierra Living Concepts",
     year: "Sales Operations",
     title: "Route leads according to observed intent",
@@ -205,6 +216,7 @@ const caseStudies = [
   {
     id: "livekeeping-report-automation",
     slug: "livekeeping-report-automation",
+    published: "2026-05-21",
     company: "LiveKeeping",
     year: "Internal Tooling",
     title: "Bring daily reporting into one view",
@@ -226,6 +238,7 @@ const caseStudies = [
   {
     id: "upcore-lead-scoring",
     slug: "upcore-lead-scoring",
+    published: "2026-05-21",
     company: "Upcore Technologies",
     year: "B2B GTM · Method study",
     title: "Create a shared lead qualification scorecard",

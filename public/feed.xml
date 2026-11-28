@@ -1,19 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Saswata S. Sengupta — Blog</title>
+    <title>Writing by Saswata S. Sengupta</title>
     <link>https://saswatasg.com/blog</link>
     <description>Product decisions, client delivery, growth work and experiments with clear evidence boundaries.</description>
     <language>en-us</language>
     <atom:link href="https://saswatasg.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 28 Nov 2026 08:52:22 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 12 Oct 2026 00:00:00 GMT</lastBuildDate>
     <item>
-      <title><![CDATA[DhanPlan: monthly planning with visible assumptions]]></title>
-      <link>https://saswatasg.com/blog/dhanplan-retirement-calculator</link>
-      <guid isPermaLink="true">https://saswatasg.com/blog/dhanplan-retirement-calculator</guid>
-      <description><![CDATA[How DhanPlan connects Indian savings instruments, retirement withdrawals, gap-solving and stress scenarios in a versioned monthly model.]]></description>
-      <category>Blog</category>
-      <pubDate>Thu, 02 Jul 2026 00:00:00 GMT</pubDate>
+      <title><![CDATA[Upcore Technologies: From client problem to delivered solution]]></title>
+      <link>https://saswatasg.com/case-studies/upcore-discovery</link>
+      <guid isPermaLink="true">https://saswatasg.com/case-studies/upcore-discovery</guid>
+      <description><![CDATA[Built the discovery practice and derived solutions while managing delivery end to end for 23+ clients.]]></description>
+      <category>Case study</category>
+      <pubDate>Wed, 07 Oct 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title><![CDATA[Upcore Technologies: Plan purchases around real dependencies]]></title>
+      <link>https://saswatasg.com/case-studies/upcore-inventory-leveling</link>
+      <guid isPermaLink="true">https://saswatasg.com/case-studies/upcore-inventory-leveling</guid>
+      <description><![CDATA[A working procurement demo connecting shared component demand, available stock and lead-time scheduling. Built on mock data.]]></description>
+      <category>Case study</category>
+      <pubDate>Wed, 07 Oct 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title><![CDATA[Building Topshe: a voice assistant in the browser]]></title>
@@ -30,6 +38,14 @@
       <description><![CDATA[Task orchestration, campaign state and lessons from building a self-hosted outreach experiment.]]></description>
       <category>Blog</category>
       <pubDate>Tue, 14 Jul 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title><![CDATA[DhanPlan: monthly planning with visible assumptions]]></title>
+      <link>https://saswatasg.com/blog/dhanplan-retirement-calculator</link>
+      <guid isPermaLink="true">https://saswatasg.com/blog/dhanplan-retirement-calculator</guid>
+      <description><![CDATA[How DhanPlan connects Indian savings instruments, retirement withdrawals, gap-solving and stress scenarios in a versioned monthly model.]]></description>
+      <category>Blog</category>
+      <pubDate>Thu, 02 Jul 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title><![CDATA[A data deep-dive that ends in a product decision]]></title>
@@ -54,6 +70,78 @@
       <description><![CDATA[A workflow investigation at LiveKeeping identified 17:1 and 19:1 adoption gaps and informed executive product discussions.]]></description>
       <category>Blog</category>
       <pubDate>Tue, 26 May 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title><![CDATA[LiveKeeping: Bring daily reporting into one view]]></title>
+      <link>https://saswatasg.com/case-studies/livekeeping-report-automation</link>
+      <guid isPermaLink="true">https://saswatasg.com/case-studies/livekeeping-report-automation</guid>
+      <description><![CDATA[Deployed a Google Apps Script workflow combining Kibana, MongoDB and GA4 in an 88-row report used daily by the team.]]></description>
+      <category>Case study</category>
+      <pubDate>Thu, 21 May 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title><![CDATA[LiveKeeping: Give notifications a clear priority]]></title>
+      <link>https://saswatasg.com/case-studies/livekeeping-notifications</link>
+      <guid isPermaLink="true">https://saswatasg.com/case-studies/livekeeping-notifications</guid>
+      <description><![CDATA[Designed lifecycle messaging with 27+ triggers, priority rules, a daily cap and regional relevance.]]></description>
+      <category>Case study</category>
+      <pubDate>Thu, 21 May 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title><![CDATA[LiveKeeping: Make customer greetings useful again]]></title>
+      <link>https://saswatasg.com/case-studies/livekeeping-send-greetings</link>
+      <guid isPermaLink="true">https://saswatasg.com/case-studies/livekeeping-send-greetings</guid>
+      <description><![CDATA[Integrated Google Gemini Flash image AI into a dormant Pro+ feature. Built a geo-segmented festival calendar across 5 Indian regions.]]></description>
+      <category>Case study</category>
+      <pubDate>Thu, 21 May 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title><![CDATA[LiveKeeping: Understand the compliance adoption gap]]></title>
+      <link>https://saswatasg.com/case-studies/livekeeping-compliance-gap</link>
+      <guid isPermaLink="true">https://saswatasg.com/case-studies/livekeeping-compliance-gap</guid>
+      <description><![CDATA[For every E-Way Bill generated in LiveKeeping, 17 were going to Tally. I found this in 100K+ API logs and took it to the CEO.]]></description>
+      <category>Case study</category>
+      <pubDate>Thu, 21 May 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title><![CDATA[Sierra Living Concepts: Help shoppers find the right category]]></title>
+      <link>https://saswatasg.com/case-studies/category-discovery</link>
+      <guid isPermaLink="true">https://saswatasg.com/case-studies/category-discovery</guid>
+      <description><![CDATA[Replaced commodity category pages with story-driven, trust-led journeys. 1.1M BigQuery events. 376 in-session intercepts.]]></description>
+      <category>Case study</category>
+      <pubDate>Thu, 21 May 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title><![CDATA[Sierra Living Concepts: Make the lead form easier to complete]]></title>
+      <link>https://saswatasg.com/case-studies/lead-form</link>
+      <guid isPermaLink="true">https://saswatasg.com/case-studies/lead-form</guid>
+      <description><![CDATA[Rebuilt a static form into category-specific modules with inline validation. Reported submission volume increased 124% in 28 days.]]></description>
+      <category>Case study</category>
+      <pubDate>Thu, 21 May 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title><![CDATA[Sierra Living Concepts: Remove friction from checkout]]></title>
+      <link>https://saswatasg.com/case-studies/cart-checkout</link>
+      <guid isPermaLink="true">https://saswatasg.com/case-studies/cart-checkout</guid>
+      <description><![CDATA[480,000 sessions. Funnel instrumentation, session evidence and targeted mobile checkout improvements.]]></description>
+      <category>Case study</category>
+      <pubDate>Thu, 21 May 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title><![CDATA[Sierra Living Concepts: Route leads according to observed intent]]></title>
+      <link>https://saswatasg.com/case-studies/sierra-lead-allocation</link>
+      <guid isPermaLink="true">https://saswatasg.com/case-studies/sierra-lead-allocation</guid>
+      <description><![CDATA[Used observed source conversion rates to design a Gold/Silver/Bronze routing model for four agents. Pilot targets remain distinct from measured source rates.]]></description>
+      <category>Case study</category>
+      <pubDate>Thu, 21 May 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title><![CDATA[Upcore Technologies: Create a shared lead qualification scorecard]]></title>
+      <link>https://saswatasg.com/case-studies/upcore-lead-scoring</link>
+      <guid isPermaLink="true">https://saswatasg.com/case-studies/upcore-lead-scoring</guid>
+      <description><![CDATA[A five-dimension, 100-point scorecard applied to the live pipeline, with four actionable qualification tiers.]]></description>
+      <category>Case study</category>
+      <pubDate>Thu, 21 May 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
       <title><![CDATA[Daily reporting: three sources, one dependable view]]></title>
@@ -126,94 +214,6 @@
       <description><![CDATA[A Sierra Living Concepts checkout investigation across 480K sessions, with reported abandonment moving from 73.1% to 53.9%.]]></description>
       <category>Blog</category>
       <pubDate>Tue, 27 Jan 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title><![CDATA[Cart & Checkout — –26% abandonment]]></title>
-      <link>https://saswatasg.com/case-studies/cart-checkout</link>
-      <guid isPermaLink="true">https://saswatasg.com/case-studies/cart-checkout</guid>
-      <description><![CDATA[Case study: Cart & Checkout — –26% abandonment]]></description>
-      <category>Case Study</category>
-      <pubDate>Sat, 28 Nov 2026 08:52:22 GMT</pubDate>
-    </item>
-    <item>
-      <title><![CDATA[Category Pages — +34% qualified leads]]></title>
-      <link>https://saswatasg.com/case-studies/category-discovery</link>
-      <guid isPermaLink="true">https://saswatasg.com/case-studies/category-discovery</guid>
-      <description><![CDATA[Case study: Category Pages — +34% qualified leads]]></description>
-      <category>Case Study</category>
-      <pubDate>Sat, 28 Nov 2026 08:52:22 GMT</pubDate>
-    </item>
-    <item>
-      <title><![CDATA[Lead Form Overhaul — +124% submission volume]]></title>
-      <link>https://saswatasg.com/case-studies/lead-form</link>
-      <guid isPermaLink="true">https://saswatasg.com/case-studies/lead-form</guid>
-      <description><![CDATA[Case study: Lead Form Overhaul — +124% submission volume]]></description>
-      <category>Case Study</category>
-      <pubDate>Sat, 28 Nov 2026 08:52:22 GMT</pubDate>
-    </item>
-    <item>
-      <title><![CDATA[Inventory Leveling — Upcore client demo]]></title>
-      <link>https://saswatasg.com/case-studies/upcore-inventory-leveling</link>
-      <guid isPermaLink="true">https://saswatasg.com/case-studies/upcore-inventory-leveling</guid>
-      <description><![CDATA[Case study: Inventory Leveling — Upcore client demo]]></description>
-      <category>Case Study</category>
-      <pubDate>Sat, 28 Nov 2026 08:52:22 GMT</pubDate>
-    </item>
-    <item>
-      <title><![CDATA[Discovery & Solution Delivery — 23+ clients]]></title>
-      <link>https://saswatasg.com/case-studies/upcore-discovery</link>
-      <guid isPermaLink="true">https://saswatasg.com/case-studies/upcore-discovery</guid>
-      <description><![CDATA[Case study: Discovery & Solution Delivery — 23+ clients]]></description>
-      <category>Case Study</category>
-      <pubDate>Sat, 28 Nov 2026 08:52:22 GMT</pubDate>
-    </item>
-    <item>
-      <title><![CDATA[Lead Qualification — Five dimensions, four tiers]]></title>
-      <link>https://saswatasg.com/case-studies/upcore-lead-scoring</link>
-      <guid isPermaLink="true">https://saswatasg.com/case-studies/upcore-lead-scoring</guid>
-      <description><![CDATA[Case study: Lead Qualification — Five dimensions, four tiers]]></description>
-      <category>Case Study</category>
-      <pubDate>Sat, 28 Nov 2026 08:52:22 GMT</pubDate>
-    </item>
-    <item>
-      <title><![CDATA[Lead Allocation — Gold/Silver/Bronze]]></title>
-      <link>https://saswatasg.com/case-studies/sierra-lead-allocation</link>
-      <guid isPermaLink="true">https://saswatasg.com/case-studies/sierra-lead-allocation</guid>
-      <description><![CDATA[Case study: Lead Allocation — Gold/Silver/Bronze]]></description>
-      <category>Case Study</category>
-      <pubDate>Sat, 28 Nov 2026 08:52:22 GMT</pubDate>
-    </item>
-    <item>
-      <title><![CDATA[Compliance Gap — 17:1 Tally vs LiveKeeping]]></title>
-      <link>https://saswatasg.com/case-studies/livekeeping-compliance-gap</link>
-      <guid isPermaLink="true">https://saswatasg.com/case-studies/livekeeping-compliance-gap</guid>
-      <description><![CDATA[Case study: Compliance Gap — 17:1 Tally vs LiveKeeping]]></description>
-      <category>Case Study</category>
-      <pubDate>Sat, 28 Nov 2026 08:52:22 GMT</pubDate>
-    </item>
-    <item>
-      <title><![CDATA[Send Greetings + Nano Banana AI]]></title>
-      <link>https://saswatasg.com/case-studies/livekeeping-send-greetings</link>
-      <guid isPermaLink="true">https://saswatasg.com/case-studies/livekeeping-send-greetings</guid>
-      <description><![CDATA[Case study: Send Greetings + Nano Banana AI]]></description>
-      <category>Case Study</category>
-      <pubDate>Sat, 28 Nov 2026 08:52:22 GMT</pubDate>
-    </item>
-    <item>
-      <title><![CDATA[Push Notification Architecture]]></title>
-      <link>https://saswatasg.com/case-studies/livekeeping-notifications</link>
-      <guid isPermaLink="true">https://saswatasg.com/case-studies/livekeeping-notifications</guid>
-      <description><![CDATA[Case study: Push Notification Architecture]]></description>
-      <category>Case Study</category>
-      <pubDate>Sat, 28 Nov 2026 08:52:22 GMT</pubDate>
-    </item>
-    <item>
-      <title><![CDATA[Daily Report Automation]]></title>
-      <link>https://saswatasg.com/case-studies/livekeeping-report-automation</link>
-      <guid isPermaLink="true">https://saswatasg.com/case-studies/livekeeping-report-automation</guid>
-      <description><![CDATA[Case study: Daily Report Automation]]></description>
-      <category>Case Study</category>
-      <pubDate>Sat, 28 Nov 2026 08:52:22 GMT</pubDate>
     </item>
   </channel>
 </rss>

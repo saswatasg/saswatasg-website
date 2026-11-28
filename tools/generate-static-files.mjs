@@ -1,6 +1,7 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
+import caseStudies from '../src/data/caseStudies.js';
 
 const root = process.cwd();
 const SITE_URL = 'https://saswatasg.com';
@@ -103,50 +104,51 @@ ${urlTags.join('\n')}
 }
 
 async function writeFeed(posts) {
-  const caseStudies = [
-    { slug: 'cart-checkout', title: 'Cart & Checkout — –26% abandonment' },
-    { slug: 'category-discovery', title: 'Category Pages — +34% qualified leads' },
-    { slug: 'lead-form', title: 'Lead Form Overhaul — +124% submission volume' },
-    { slug: 'upcore-inventory-leveling', title: 'Inventory Leveling — Upcore client demo' },
-    { slug: 'upcore-discovery', title: 'Discovery & Solution Delivery — 23+ clients' },
-    { slug: 'upcore-lead-scoring', title: 'Lead Qualification — Five dimensions, four tiers' },
-    { slug: 'sierra-lead-allocation', title: 'Lead Allocation — Gold/Silver/Bronze' },
-    { slug: 'livekeeping-compliance-gap', title: 'Compliance Gap — 17:1 Tally vs LiveKeeping' },
-    { slug: 'livekeeping-send-greetings', title: 'Send Greetings + Nano Banana AI' },
-    { slug: 'livekeeping-notifications', title: 'Push Notification Architecture' },
-    { slug: 'livekeeping-report-automation', title: 'Daily Report Automation' },
-  ];
-  const postItems = posts.map(
-    (post) => `    <item>
-      <title><![CDATA[${post.title}]]></title>
-      <link>${SITE_URL}/blog/${post.slug}</link>
-      <guid isPermaLink="true">${SITE_URL}/blog/${post.slug}</guid>
-      <description><![CDATA[${post.description}]]></description>
-      <category>Blog</category>
-      <pubDate>${new Date(post.date).toUTCString()}</pubDate>
-    </item>`
+  // Case studies come from the same data as the Work page, with the date each
+  // first went live, so the feed only changes when the content does.
+  const caseStudyEntries = caseStudies.map((cs) => ({
+    title: `${cs.company}: ${cs.title}`,
+    link: `${SITE_URL}/case-studies/${cs.slug}`,
+    description: cs.description,
+    category: 'Case study',
+    date: clampToToday(cs.published),
+    updated: clampToToday(cs.published),
+  }));
+  const postEntries = posts.map((post) => ({
+    title: post.title,
+    link: `${SITE_URL}/blog/${post.slug}`,
+    description: post.description,
+    category: 'Blog',
+    date: post.date,
+    updated: post.updated,
+  }));
+  const entries = [...postEntries, ...caseStudyEntries].sort(
+    (a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title),
   );
-  const caseStudyItems = caseStudies.map(
-    (cs) => `    <item>
-      <title><![CDATA[${cs.title}]]></title>
-      <link>${SITE_URL}/case-studies/${cs.slug}</link>
-      <guid isPermaLink="true">${SITE_URL}/case-studies/${cs.slug}</guid>
-      <description><![CDATA[Case study: ${cs.title}]]></description>
-      <category>Case Study</category>
-      <pubDate>${new Date().toUTCString()}</pubDate>
-    </item>`
-  );
-  const items = [...postItems, ...caseStudyItems].join('\n');
+  const rfc822 = (isoDate) => new Date(`${isoDate}T00:00:00Z`).toUTCString();
+  const lastChanged = entries.reduce((latest, e) => (e.updated > latest ? e.updated : latest), '');
+  const items = entries
+    .map(
+      (e) => `    <item>
+      <title><![CDATA[${e.title}]]></title>
+      <link>${e.link}</link>
+      <guid isPermaLink="true">${e.link}</guid>
+      <description><![CDATA[${e.description}]]></description>
+      <category>${e.category}</category>
+      <pubDate>${rfc822(e.date)}</pubDate>
+    </item>`,
+    )
+    .join('\n');
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Saswata S. Sengupta — Blog</title>
+    <title>Writing by Saswata S. Sengupta</title>
     <link>${SITE_URL}/blog</link>
     <description>Product decisions, client delivery, growth work and experiments with clear evidence boundaries.</description>
     <language>en-us</language>
     <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+    <lastBuildDate>${rfc822(lastChanged)}</lastBuildDate>
 ${items}
   </channel>
 </rss>
