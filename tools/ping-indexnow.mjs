@@ -4,8 +4,18 @@ import { resolve } from 'node:path';
 const SITE = 'https://saswatasg.com';
 // The key is public by design (it is served as /<key>.txt). Use the env var
 // when set, otherwise the key file already in public/.
+// content/seo/engine.json "indexNowKey" names the current key; the newest
+// key wins, while older key files stay published for engines that cached them.
+const engineKey = (() => {
+  try {
+    return JSON.parse(readFileSync(resolve(process.cwd(), 'content/seo/engine.json'), 'utf8')).indexNowKey;
+  } catch {
+    return undefined;
+  }
+})();
 const INDEXNOW_KEY =
   process.env.INDEXNOW_KEY ||
+  engineKey ||
   readdirSync(resolve(process.cwd(), 'public'))
     .map((f) => f.match(/^([a-f0-9]{32})\.txt$/))
     .find(Boolean)?.[1];
