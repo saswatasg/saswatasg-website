@@ -120,7 +120,12 @@ run('gh', ['pr', 'merge', prUrl, '--squash', '--delete-branch']);
 run('git', ['checkout', 'main']);
 run('git', ['fetch', engine.liveRemote, 'main']);
 run('git', ['reset', '--hard', `${engine.liveRemote}/main`]);
-run('git', ['branch', '-D', branch]);
+// `gh pr merge --delete-branch` usually removes the local branch already.
+try {
+  run('git', ['branch', '-D', branch]);
+} catch {
+  // Already gone: nothing to clean up.
+}
 const mergeSha = run('git', ['rev-parse', 'HEAD']).trim();
 await waitForVercel(mergeSha, 'production');
 log(`live at ${engine.site}/blog/${slug}`);
