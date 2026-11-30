@@ -13,8 +13,9 @@ const report = async (file) =>
     `[images] ${file} ${((await stat(file)).size / 1024).toFixed(1)} KB`,
   );
 
-// Portrait: hero and About show it at up to ~360 CSS px wide.
-for (const width of [360, 540, 720]) {
+// Portrait: hero and About show it at up to ~360 CSS px wide; 420 fits the
+// ~220 CSS px phone hero on 1.75-2x screens.
+for (const width of [360, 420, 540, 720]) {
   const base = sharp("assets-src/portrait.png").resize({ width });
   await base
     .clone()
@@ -36,3 +37,16 @@ await sharp("assets-src/chat/avatar-states-transparent.png")
   .webp({ quality: 82, alphaQuality: 90, effort: 6 })
   .toFile(`${out}/chat-avatar-poses.webp`);
 await report(`${out}/chat-avatar-poses.webp`);
+
+// Home build posters (BuildsBento): WebP at the two widths the cards need.
+// Phones show them ~320 CSS px wide, desktops up to ~540.
+for (const name of ["dhanplan", "meldstead", "lintel", "pixel"]) {
+  for (const width of [640, 960]) {
+    const file = `src/assets/builds/${name}-${width}.webp`;
+    await sharp(`src/assets/builds/${name}.jpg`)
+      .resize({ width })
+      .webp({ quality: 74, effort: 6 })
+      .toFile(file);
+    await report(file);
+  }
+}

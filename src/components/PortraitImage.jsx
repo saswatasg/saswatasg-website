@@ -1,16 +1,18 @@
 import React from "react";
 import avif360 from "@/assets/img/portrait-360.avif";
+import avif420 from "@/assets/img/portrait-420.avif";
 import avif540 from "@/assets/img/portrait-540.avif";
 import avif720 from "@/assets/img/portrait-720.avif";
 import webp360 from "@/assets/img/portrait-360.webp";
+import webp420 from "@/assets/img/portrait-420.webp";
 import webp540 from "@/assets/img/portrait-540.webp";
 import webp720 from "@/assets/img/portrait-720.webp";
 
 // Responsive portrait (built by tools/optimize-images.mjs): AVIF with a WebP
 // fallback, sized for the hero and About frames.
 const sets = {
-  avif: `${avif360} 360w, ${avif540} 540w, ${avif720} 720w`,
-  webp: `${webp360} 360w, ${webp540} 540w, ${webp720} 720w`,
+  avif: `${avif360} 360w, ${avif420} 420w, ${avif540} 540w, ${avif720} 720w`,
+  webp: `${webp360} 360w, ${webp420} 420w, ${webp540} 540w, ${webp720} 720w`,
 };
 const srcSet = (type) => sets[type];
 

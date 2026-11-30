@@ -144,6 +144,8 @@ export default function HeroSection() {
                     <PortraitImage
                       priority
                       alt="Saswata S. Sengupta wearing round glasses and a black shirt"
+                      // Phones show the print about 220 CSS px wide.
+                      sizes="(max-width: 599px) 240px, (max-width: 699px) 72vw, 380px"
                     />
                   </div>
                   <figcaption>

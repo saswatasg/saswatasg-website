@@ -7,12 +7,16 @@ import { openSourceProjects } from "@/data/projectsData";
 import AnimatedHeading from "@/components/motion/AnimatedHeading";
 import { trackEvent } from "@/utils/analytics";
 import dhanplanVideo from "@/assets/builds/dhanplan.mp4";
-import dhanplanPoster from "@/assets/builds/dhanplan.jpg";
+import dhanplanPoster from "@/assets/builds/dhanplan-960.webp";
+import dhanplanPoster640 from "@/assets/builds/dhanplan-640.webp";
 import meldsteadVideo from "@/assets/builds/meldstead.mp4";
-import meldsteadPoster from "@/assets/builds/meldstead.jpg";
-import lintelPoster from "@/assets/builds/lintel.jpg";
+import meldsteadPoster from "@/assets/builds/meldstead-960.webp";
+import meldsteadPoster640 from "@/assets/builds/meldstead-640.webp";
+import lintelPoster from "@/assets/builds/lintel-960.webp";
+import lintelPoster640 from "@/assets/builds/lintel-640.webp";
 import pixelVideo from "@/assets/builds/pixel.mp4";
-import pixelPoster from "@/assets/builds/pixel.jpg";
+import pixelPoster from "@/assets/builds/pixel-960.webp";
+import pixelPoster640 from "@/assets/builds/pixel-640.webp";
 import useMobileCarousel from "@/hooks/useMobileCarousel";
 import CarouselDots from "@/components/CarouselDots";
 
@@ -28,6 +32,7 @@ const builds = [
     metric: productEvidence.dhanplan.metrics[0],
     video: dhanplanVideo,
     poster: dhanplanPoster,
+    poster640: dhanplanPoster640,
     layout: "wide",
   },
   {
@@ -39,6 +44,7 @@ const builds = [
     metric: productEvidence.meldstead.metrics[0],
     video: meldsteadVideo,
     poster: meldsteadPoster,
+    poster640: meldsteadPoster640,
     layout: "wide",
   },
   {
@@ -49,6 +55,7 @@ const builds = [
     line: "A Mac app in the notch: voice typing, meeting notes, a teleprompter and focus.",
     video: null,
     poster: lintelPoster,
+    poster640: lintelPoster640,
     layout: "wide",
   },
   {
@@ -59,6 +66,7 @@ const builds = [
     line: "A web studio for a 32×32 Bluetooth display.",
     video: pixelVideo,
     poster: pixelPoster,
+    poster640: pixelPoster640,
     layout: "small",
   },
 ];
@@ -73,7 +81,12 @@ const moreBuilds = openSourceProjects.filter(
 );
 
 // Muted loops play only while visible, and never for reduced motion or Save-Data.
-function LoopVideo({ src, poster, label }) {
+// Posters come in two widths: phones use the 640px one, larger and sharper
+// screens the 960px one.
+const POSTER_SIZES = "(max-width: 767px) 86vw, (max-width: 899px) 50vw, 540px";
+const posterSet = (build) => `${build.poster640} 640w, ${build.poster} 960w`;
+
+function LoopVideo({ src, poster, posterSrcSet, label }) {
   const ref = useRef(null);
   const reduced = useReducedMotion();
   useEffect(() => {
@@ -95,6 +108,8 @@ function LoopVideo({ src, poster, label }) {
     <>
       <img
         src={poster}
+        srcSet={posterSrcSet}
+        sizes={POSTER_SIZES}
         alt=""
         width="960"
         height="600"
@@ -128,11 +143,14 @@ function BentoCard({ build }) {
           <LoopVideo
             src={build.video}
             poster={build.poster}
+            posterSrcSet={posterSet(build)}
             label={`${build.name} in use`}
           />
         ) : (
           <img
             src={build.poster}
+            srcSet={posterSet(build)}
+            sizes={POSTER_SIZES}
             alt={`${build.name} website`}
             width="960"
             height="600"
