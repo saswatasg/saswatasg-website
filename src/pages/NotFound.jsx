@@ -10,13 +10,13 @@ const NotFound = () => {
   return (
     <>
       <PageMeta title="Page not found | Saswata S. Sengupta" description="This page could not be found. Explore the work or return to the homepage." noindex={true} />
-      <div className="min-h-[70vh] flex items-center justify-center px-4 py-16">
+      <div className="min-h-[70vh] flex items-center justify-center px-4 pt-28 pb-16">
         <motion.div
           initial={enter ? { opacity: 0, y: 20 } : false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="bg-white border-2 border-black rounded-2xl p-10 md:p-14 text-center max-w-lg w-full"
-          style={{ boxShadow: '10px 10px 0px 0px #0A0A0A' }}
+          style={{ boxShadow: 'var(--wb-shadow-raised)' }}
         >
           <div className="w-20 h-20 bg-lemon/60 rounded-2xl border-2 border-black flex items-center justify-center mx-auto mb-5 -rotate-2">
             <FileQuestion className="w-10 h-10 text-ink" />
@@ -33,22 +33,13 @@ const NotFound = () => {
           <p className="mt-2 text-sm text-ink/60 font-medium max-w-sm mx-auto">
             Explore case studies, client solutions and independent builds.
           </p>
-          <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
-            <div className="relative inline-flex group">
-              <div className="absolute inset-0 rounded-lg border-2 border-black bg-coral translate-x-[3px] translate-y-[3px]" />
-              <Link
-                to="/work"
-                className="relative z-10 bg-ink text-white rounded-lg border-2 border-black px-5 py-2.5 text-sm font-black inline-flex items-center gap-2 min-h-[44px] transition-transform duration-150 group-hover:translate-x-[3px] group-hover:translate-y-[3px]"
-              >
-                <Search className="w-4 h-4" />
-                See the work
-              </Link>
-            </div>
-            <Link
-              to="/"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-black rounded-lg border-2 border-black bg-white text-ink hover:bg-canvas min-h-[44px]"
-            >
-              <ArrowLeft className="w-4 h-4" />
+          <div className="wb-hero-actions">
+            <Link to="/work" className="wb-button wb-button-coral">
+              <Search size={16} aria-hidden="true" />
+              See the work
+            </Link>
+            <Link to="/" className="wb-button wb-button-paper">
+              <ArrowLeft size={16} aria-hidden="true" />
               Back to home
             </Link>
           </div>

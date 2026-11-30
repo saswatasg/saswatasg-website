@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from "react";
 import { useToast } from "@/components/ui/use-toast";
 import { Loader2, Send } from "lucide-react";
 import { trackEvent, getUTM } from "@/utils/analytics";
-import { supabase } from "@/lib/supabaseClient";
 import { deliverContactMessage } from "@/utils/contactDelivery";
 
 const INTENTS = ["talk it through", "get a second opinion", "build it together"];
@@ -10,8 +9,8 @@ const MAX_MESSAGE_LENGTH = 1000;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // The contact form as a letter: blanks to fill in, then it folds into an
-// envelope and gets a postmark. Delivery is unchanged: FormSubmit first, with
-// a copy stored in Supabase (utils/contactDelivery).
+// envelope and gets a postmark. Delivery: the site's own sender (api/contact,
+// Resend), with the FormSubmit relay as the fallback (utils/contactDelivery).
 const ContactForm = () => {
   const { toast } = useToast();
   const [name, setName] = useState("");
@@ -25,6 +24,7 @@ const ContactForm = () => {
   const [deliveryStatus, setDeliveryStatus] = useState("");
   const [sentTo, setSentTo] = useState("");
   const area = useRef(null);
+  const trap = useRef(null);
 
   const problems = {
     "letter-name": name.trim() ? "" : "Add your name so I know who’s writing.",
@@ -74,8 +74,23 @@ const ContactForm = () => {
     setDeliveryStatus("Sealing your letter…");
     let error = null;
     try {
-      await deliverContactMessage(
-        {
+      await deliverContactMessage({
+        letter: {
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          message: letter,
+          website: trap.current?.value || "",
+          page: [
+            "/contact",
+            utm.utm_source && `source: ${utm.utm_source}`,
+            utm.utm_medium && `medium: ${utm.utm_medium}`,
+            utm.utm_campaign && `campaign: ${utm.utm_campaign}`,
+          ]
+            .filter(Boolean)
+            .join(" · "),
+        },
+        relay: {
           name: name.trim(),
           email: email.trim(),
           phone: phone.trim(),
@@ -89,26 +104,7 @@ const ContactForm = () => {
           _utm_campaign: utm.utm_campaign || "",
           _referrer: utm.referrer || "",
         },
-        {
-          store: (signal) =>
-            supabase
-              .from("contact_submissions")
-              .insert([
-                {
-                  name: name.slice(0, 100),
-                  email: email.slice(0, 100),
-                  phone: phone.slice(0, 20),
-                  message: letter.slice(0, 2000),
-                  utm_source: utm.utm_source || null,
-                  utm_medium: utm.utm_medium || null,
-                  utm_campaign: utm.utm_campaign || null,
-                  referrer: utm.referrer || null,
-                  landing_page: utm.landing_page || null,
-                },
-              ])
-              .abortSignal(signal),
-        },
-      );
+      });
     } catch (e) {
       error = e;
     }
@@ -153,6 +149,11 @@ const ContactForm = () => {
   return (
     <div className={`wb-letter-desk ${sentTo ? "is-sent" : ""}`}>
       <form className="wb-letter" onSubmit={handleSubmit} noValidate aria-busy={isSubmitting} aria-labelledby="letter-title">
+        {/* Left empty by people; bots that fill every field are dropped. */}
+        <div className="wb-letter-trap" aria-hidden="true">
+          <label htmlFor="letter-website">Website</label>
+          <input ref={trap} id="letter-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+        </div>
         <div className="wb-letter-head">
           <h2 id="letter-title" className="wb-label">A LETTER TO SASWATA</h2>
           <span className="wb-letter-date">{today}</span>

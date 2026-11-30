@@ -16,6 +16,8 @@ import PageMeta from "@/components/PageMeta";
 import { PageEnd } from "@/components/workbench/PageHeader";
 import CredentialsSection from "@/components/workbench/CredentialsSection";
 import PortraitImage from "@/components/PortraitImage";
+import useMobileCarousel from "@/hooks/useMobileCarousel";
+import CarouselDots from "@/components/CarouselDots";
 const chapters = [
   {
     company: "Understand the actual problem",
@@ -165,13 +167,14 @@ const route = [
 ];
 
 function RouteStubs() {
+  const carousel = useMobileCarousel(route.length);
   return (
     <section className="wb-route" aria-labelledby="about-route-title">
       <div className="wb-section-title">
         <span className="wb-label">THE ROUTE SO FAR</span>
         <h2 id="about-route-title">From Jalpaiguri to Upcore, one ticket at a time.</h2>
       </div>
-      <ol className="wb-route-stubs">
+      <ol ref={carousel.ref} className="wb-route-stubs wb-mc">
         {route.map((stop) => (
           <li key={stop.no} className={`wb-stub wb-tone-${stop.tone}`}>
             <div className="wb-stub-main">
@@ -187,6 +190,7 @@ function RouteStubs() {
           </li>
         ))}
       </ol>
+      <CarouselDots {...carousel} label="The route so far" />
     </section>
   );
 }
@@ -232,6 +236,7 @@ function FlipFact({ fact }) {
 }
 
 export default function About() {
+  const factsCarousel = useMobileCarousel(facts.length);
   return (
     <>
       <PageMeta
@@ -306,7 +311,7 @@ export default function About() {
             <span className="wb-label">THE SHORT VERSION</span>
             <h2 id="about-facts-title">A few things worth knowing.</h2>
           </div>
-          <div className="wb-facts-grid">
+          <div ref={factsCarousel.ref} className="wb-facts-grid wb-mc">
             {facts.map((fact) => {
               if (!fact.wide) return <FlipFact key={fact.key} fact={fact} />;
               const Icon = fact.icon;
@@ -332,6 +337,7 @@ export default function About() {
               );
             })}
           </div>
+          <CarouselDots {...factsCarousel} label="A few things worth knowing" />
         </section>
         <CredentialsSection />
         <PageEnd title="What question are you working on?" />

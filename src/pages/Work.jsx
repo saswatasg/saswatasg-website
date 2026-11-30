@@ -9,6 +9,8 @@ import CasePreviewCard from "@/components/workbench/CasePreviewCard";
 import caseStudies from "@/data/caseStudies";
 import { allProjects, softwareSchema } from "@/data/projectsData";
 import { useEntrance } from "@/utils/landing";
+import useMobileCarousel from "@/hooks/useMobileCarousel";
+import CarouselDots from "@/components/CarouselDots";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -57,6 +59,7 @@ const Work = () => {
   const enter = useEntrance();
 
   const featured = useMemo(() => caseStudies.filter((cs) => cs.featured), []);
+  const featuredCarousel = useMobileCarousel(featured.length);
 
   return (
     <>
@@ -95,11 +98,12 @@ const Work = () => {
           </h2>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div ref={featuredCarousel.ref} className="grid md:grid-cols-3 gap-6 wb-mc">
           {featured.map((cs, index) => (
             <CasePreviewCard key={cs.id} study={cs} index={index} />
           ))}
         </div>
+        <CarouselDots {...featuredCarousel} label="Selected case studies" />
 
         {/* Everything else, as an index grouped by company */}
         <section className="wb-work-index" aria-labelledby="work-index-title">

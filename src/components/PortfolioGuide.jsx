@@ -201,7 +201,7 @@ export default function PortfolioGuide() {
             title="Ask Saswata’s AI guide"
             aria-label="Chat with Saswata’s AI guide"
           >
-            <ChatAvatar state={avatarState} className="guide-avatar-art" />
+            <ChatAvatar state={avatarState} className="guide-avatar-art" alive />
           </button>
         </Dialog.Trigger>
       </div>

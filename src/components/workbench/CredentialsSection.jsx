@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight, Award, BrainCircuit, BarChart3, Workflow } from "lucide-react";
 import { credentials } from "@/data/credentials";
 import { academicProjects } from "@/data/professionalProfile";
+import useMobileCarousel from "@/hooks/useMobileCarousel";
+import CarouselDots from "@/components/CarouselDots";
 const groups = [
   {
     name: "Applied AI",
@@ -57,6 +59,7 @@ function EvidenceLink({ item }) {
   );
 }
 export default function CredentialsSection() {
+  const carousel = useMobileCarousel(groups.length);
   return (
     <>
       <section
@@ -72,7 +75,7 @@ export default function CredentialsSection() {
             build and improve products.
           </p>
         </div>
-        <div className="wb-credential-groups">
+        <div ref={carousel.ref} className="wb-credential-groups wb-mc">
           {groups.map((group) => {
             const Icon = group.icon;
             return (
@@ -108,6 +111,7 @@ export default function CredentialsSection() {
             );
           })}
         </div>
+        <CarouselDots {...carousel} label="Certifications" />
         <details className="wb-credential-catalog">
           <summary>
             <Award size={20} />

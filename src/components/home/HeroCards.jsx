@@ -88,13 +88,24 @@ function useReplayWhenSeen(ref) {
     const el = ref.current;
     if (!el || typeof IntersectionObserver === "undefined") return undefined;
     let first = true;
+    let wake = null;
     const io = new IntersectionObserver(
       ([entry]) => {
         if (first) {
           first = false;
-          // Already on screen when the app started: it counted at first paint.
           if (entry.isIntersecting) {
             io.disconnect();
+            // Wide screens counted at first paint. Narrow ones keep the first
+            // screen still, then count once the visitor starts to scroll or
+            // touches the page.
+            if (window.matchMedia("(min-width: 900px)").matches) return;
+            wake = () => {
+              el.classList.add("is-replay");
+              window.removeEventListener("scroll", wake);
+              window.removeEventListener("pointerdown", wake);
+            };
+            window.addEventListener("scroll", wake, { passive: true, once: true });
+            window.addEventListener("pointerdown", wake, { passive: true, once: true });
             return;
           }
           el.classList.add("is-waiting");
@@ -110,7 +121,13 @@ function useReplayWhenSeen(ref) {
       { threshold: 0 },
     );
     io.observe(el);
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      if (wake) {
+        window.removeEventListener("scroll", wake);
+        window.removeEventListener("pointerdown", wake);
+      }
+    };
   }, [ref]);
 }
 

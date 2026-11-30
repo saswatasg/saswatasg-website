@@ -6,63 +6,68 @@ import {
 
 afterEach(() => vi.useRealTimers());
 
+const json = (status, body) => ({
+  ok: status >= 200 && status < 300,
+  status,
+  json: async () => body,
+});
+const parts = { letter: { name: "Ana" }, relay: { name: "Ana" } };
+
 describe("contact delivery", () => {
-  it("sends immediately even when the archive stalls, then cancels the archive", async () => {
-    vi.useFakeTimers();
-    let archiveSignal;
-    const fetcher = vi.fn().mockResolvedValue({
-      ok: true,
-      json: async () => ({ success: "true" }),
-    });
-    await deliverContactMessage(
-      { message: "Hello" },
-      {
-        fetcher,
-        store: (signal) => {
-          archiveSignal = signal;
-          return new Promise(() => {});
-        },
-      },
-    );
+  it("uses the site's own sender when it confirms delivery", async () => {
+    const fetcher = vi.fn().mockResolvedValue(json(200, { success: true }));
+    await expect(deliverContactMessage(parts, { fetcher })).resolves.toBe("letter");
     expect(fetcher).toHaveBeenCalledOnce();
-    expect(archiveSignal.aborted).toBe(false);
-    await vi.advanceTimersByTimeAsync(4000);
-    expect(archiveSignal.aborted).toBe(true);
-    expect(vi.getTimerCount()).toBe(0);
+    expect(fetcher.mock.calls[0][0]).toBe("/api/contact");
   });
 
-  it("rejects a stalled email service and aborts its request", async () => {
+  it("falls back to the relay when the sender is not set up", async () => {
+    const fetcher = vi
+      .fn()
+      .mockResolvedValueOnce(json(503, { error: "not_configured" }))
+      .mockResolvedValueOnce(json(200, { success: "true" }));
+    await expect(deliverContactMessage(parts, { fetcher })).resolves.toBe("relay");
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    expect(fetcher.mock.calls[1][0]).toContain("formsubmit.co/ajax/");
+  });
+
+  it("falls back to the relay when the sender is unreachable", async () => {
+    const fetcher = vi
+      .fn()
+      .mockRejectedValueOnce(new Error("Offline"))
+      .mockResolvedValueOnce(json(200, { success: true }));
+    await expect(deliverContactMessage(parts, { fetcher })).resolves.toBe("relay");
+  });
+
+  it("does not resend through the relay when the sender rejects the letter", async () => {
+    const fetcher = vi.fn().mockResolvedValue(json(429, { error: "A little pause" }));
+    await expect(deliverContactMessage(parts, { fetcher })).rejects.toThrow("A little pause");
+    expect(fetcher).toHaveBeenCalledOnce();
+  });
+
+  it("rejects a stalled relay and aborts its request", async () => {
     vi.useFakeTimers();
-    let deliverySignal;
-    const delivery = deliverContactMessage(
-      {},
-      {
-        store: async () => ({}),
-        fetcher: (_, { signal }) => {
-          deliverySignal = signal;
-          return new Promise(() => {});
-        },
-      },
-    );
+    let relaySignal;
+    const fetcher = vi.fn((url, { signal }) => {
+      if (url === "/api/contact") return Promise.resolve(json(503, {}));
+      relaySignal = signal;
+      return new Promise(() => {});
+    });
+    const delivery = deliverContactMessage(parts, { fetcher });
     const assertion = expect(delivery).rejects.toThrow("took too long");
     await vi.advanceTimersByTimeAsync(12000);
     await assertion;
-    expect(deliverySignal.aborted).toBe(true);
+    expect(relaySignal.aborted).toBe(true);
   });
 
-  it("does not claim success when a successful HTTP response refuses delivery", async () => {
-    await expect(
-      deliverContactMessage(
-        {},
-        {
-          store: async () => ({}),
-          fetcher: async () => ({
-            ok: true,
-            json: async () => ({ success: false }),
-          }),
-        },
-      ),
-    ).rejects.toThrow("did not confirm delivery");
+  it("does not claim success when the relay refuses delivery", async () => {
+    const fetcher = vi
+      .fn()
+      .mockResolvedValueOnce(json(404, {}))
+      .mockResolvedValueOnce(json(200, { success: false }));
+    await expect(deliverContactMessage(parts, { fetcher })).rejects.toThrow(
+      "did not confirm delivery",
+    );
   });
 
   it("releases the deadline timer when a request fails early", async () => {

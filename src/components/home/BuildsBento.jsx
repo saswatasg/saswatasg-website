@@ -13,6 +13,8 @@ import meldsteadPoster from "@/assets/builds/meldstead.jpg";
 import lintelPoster from "@/assets/builds/lintel.jpg";
 import pixelVideo from "@/assets/builds/pixel.mp4";
 import pixelPoster from "@/assets/builds/pixel.jpg";
+import useMobileCarousel from "@/hooks/useMobileCarousel";
+import CarouselDots from "@/components/CarouselDots";
 
 // Independent products only; client and employer work lives on /work and /builds.
 const builds = [
@@ -188,6 +190,7 @@ function MoreCard() {
 }
 
 export default function BuildsBento() {
+  const carousel = useMobileCarousel(builds.length + 1);
   return (
     <section className="wb-bento" aria-labelledby="wb-bento-title">
       <header className="wb-bento-heading">
@@ -204,12 +207,13 @@ export default function BuildsBento() {
           Explore Builds <ArrowUpRight size={16} />
         </Link>
       </header>
-      <div className="wb-bento-grid">
+      <div ref={carousel.ref} className="wb-bento-grid wb-mc">
         {builds.map((build) => (
           <BentoCard build={build} key={build.id} />
         ))}
         <MoreCard />
       </div>
+      <CarouselDots {...carousel} label="Builds" />
     </section>
   );
 }

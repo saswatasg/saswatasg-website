@@ -1448,6 +1448,15 @@ a.wb-index-row:hover .wb-index-value svg {
   align-items: start;
   margin-top: 56px;
 }
+/* The anti-bot field: off screen, out of the tab order and hidden from
+   assistive technology. */
+.wb-letter-trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
 .wb-letter {
   position: relative;
   padding: 36px clamp(22px, 4vw, 56px) 30px clamp(34px, 5vw, 72px);

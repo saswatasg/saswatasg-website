@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Shape contract. Loaded last so one-off radii cannot drift back in.
+   - Containers are square: cards, panels, sections, frames, the footer,
+     and images inside them.
+   - Controls and small labels take 4px corners (--wb-control-radius):
+     buttons, inputs, tags, chips, URL bars, stamps.
+   - Circles are only for avatars, dots, status lights and diagram marks
+     (Tailwind's rounded-full and the explicit circles stay untouched).
+   ========================================================================== */
+
+/* The footer no longer arrives as a rounded "sheet" over the page. */
+.workbench-shell {
+  --sheet-radius: 0px;
+}
+.workbench-shell .site-footer {
+  box-shadow: none;
+}
+.workbench-shell .site-footer::before {
+  margin: 0;
+  border-radius: 0;
+}
+
+/* Containers. */
+.workbench-shell
+  :is(
+    .site-footer,
+    .wb-page-end,
+    .wb-faq,
+    .wb-toc,
+    .wb-topic-evidence,
+    .wb-rec,
+    .wb-live,
+    .wb-note-preview,
+    .wb-note-preview img
+  ),
+.workbench-shell
+  :is(div, section, article, aside, header, nav, figure, li, details, img, picture, video):is(
+    .rounded-sm,
+    .rounded,
+    .rounded-md,
+    .rounded-lg,
+    .rounded-xl,
+    .rounded-2xl,
+    .rounded-3xl
+  ) {
+  border-radius: 0 !important;
+}
+
+/* Controls and small labels. */
+.workbench-shell
+  :is(
+    .skip-link,
+    .wb-rec-relation,
+    .wb-index-kind,
+    .wb-live-url,
+    .wb-live-visit,
+    .wb-stamp,
+    .wb-topic-links a
+  ),
+.workbench-shell
+  :is(a, button, span, input, textarea, select, label, summary):is(
+    .rounded-sm,
+    .rounded,
+    .rounded-md,
+    .rounded-lg,
+    .rounded-xl,
+    .rounded-2xl,
+    .rounded-3xl
+  ) {
+  border-radius: var(--wb-control-radius) !important;
+}

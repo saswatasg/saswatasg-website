@@ -109,7 +109,8 @@ export default function Header() {
           aria-label="Saswata S. Sengupta, home"
           aria-current={location.pathname === "/" ? "page" : undefined}
         >
-          <span className="wb-brand-mark" aria-hidden="true">S</span>
+          {/* The "S" is drawn by CSS, so the link's name is exactly its visible words. */}
+          <span className="wb-brand-mark" aria-hidden="true" />
           <span className="wb-brand-name">Saswata S. Sengupta</span>
         </Link>
         <nav className="wb-desktop-nav" aria-label="Primary">

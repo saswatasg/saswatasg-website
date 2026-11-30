@@ -10,6 +10,7 @@ import "@/styles/workbench-system.css";
 import "@/styles/workbench-credentials.css";
 import "@/styles/motion-polish.css";
 import "@/styles/sheets.css";
+import "@/styles/shape-contract.css";
 
 const container = document.getElementById("root");
 const app = (

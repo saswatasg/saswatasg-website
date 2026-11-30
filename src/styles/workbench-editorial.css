@@ -310,9 +310,7 @@
   position: relative;
   align-self: start;
   isolation: isolate;
-  perspective: 1000px;
   padding: 0 0 36px;
-  will-change: transform;
 }
 .wb-portrait-burst {
   position: absolute;
@@ -335,26 +333,15 @@
   padding: 12px 12px 0;
   box-shadow: 8px 9px 0 #0a0a0a;
   transform: rotate(-3deg);
-  transform-style: preserve-3d;
-  will-change: transform;
   margin: 0;
 }
-.wb-editorial-portrait:before {
-  content: "";
-  position: absolute;
-  inset: -9px -12px 12px 12px;
-  border: 2px solid #0a0a0a;
-  background: #f5f2ec;
-  z-index: -1;
-  transform: rotate(5deg);
-}
+/* A clean studio print: flat amber backdrop and one crisp sun behind the
+   head. No texture, no second print, no pointer tilt. */
 .wb-portrait-photo {
   position: relative;
   overflow: hidden;
   aspect-ratio: 0.87;
-  background: #e1d9c9;
-  background-image: radial-gradient(#0a0a0a22 0.8px, transparent 0.8px);
-  background-size: 4px 4px;
+  background: #f2c85b;
   border: 1px solid #0a0a0a;
   display: flex;
   align-items: flex-end;
@@ -366,8 +353,7 @@
   border-radius: 50%;
   left: -10%;
   top: 25%;
-  background: #f2c85b;
-  box-shadow: 0 0 0 16px #f2c85b30;
+  background: #f8e2a4;
 }
 .wb-portrait-photo img {
   position: relative;

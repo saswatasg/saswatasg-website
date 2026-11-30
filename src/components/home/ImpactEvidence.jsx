@@ -2,6 +2,8 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import AnimatedHeading from "@/components/motion/AnimatedHeading";
+import useMobileCarousel from "@/hooks/useMobileCarousel";
+import CarouselDots from "@/components/CarouselDots";
 const stories = [
   {
     company: "Upcore Technologies",
@@ -150,12 +152,13 @@ function StoryGraphic({ type }) {
   );
 }
 export default function ImpactEvidence() {
+  const carousel = useMobileCarousel(stories.length);
   return (
     <section
       className="wb-selected-work"
       aria-labelledby="wb-selected-work-title"
     >
-      <div className="wb-section-heading">
+      <div className="wb-section-heading has-action">
         <div>
           <span className="wb-label">SELECTED WORK</span>
           <AnimatedHeading id="wb-selected-work-title">
@@ -164,8 +167,11 @@ export default function ImpactEvidence() {
             <em>Decisions that matter.</em>
           </AnimatedHeading>
         </div>
+        <Link to="/work" className="wb-button wb-button-paper">
+          Explore all work <ArrowUpRight size={16} />
+        </Link>
       </div>
-      <div className="wb-story-grid">
+      <div ref={carousel.ref} className="wb-story-grid wb-mc">
         {stories.map((story) => (
           <article
             className="wb-work-story"
@@ -197,11 +203,7 @@ export default function ImpactEvidence() {
           </article>
         ))}
       </div>
-      <div className="wb-selected-work-bottom">
-        <Link to="/work" className="wb-button wb-button-paper">
-          Explore all work <ArrowUpRight size={16} />
-        </Link>
-      </div>
+      <CarouselDots {...carousel} label="Selected work" />
     </section>
   );
 }

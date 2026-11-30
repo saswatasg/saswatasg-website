@@ -5,6 +5,8 @@ import PageMeta from "@/components/PageMeta";
 import BuildDiagram from "@/components/workbench/BuildDiagram";
 import LivePreview, { LIVE_PREVIEWS } from "@/components/workbench/LivePreview";
 import { openSourceProjects } from "@/data/projectsData";
+import useMobileCarousel from "@/hooks/useMobileCarousel";
+import CarouselDots from "@/components/CarouselDots";
 
 const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
@@ -175,6 +177,7 @@ function BuildIndex({ groups }) {
 
 export default function Builds() {
   const shelf = openSourceProjects.filter((project) => SHELF[project.name]);
+  const shelfCarousel = useMobileCarousel(shelf.length);
   const groups = INDEX_GROUPS.map(([group, label]) => [
     label,
     openSourceProjects.filter((project) => !SHELF[project.name] && project.group === group),
@@ -197,11 +200,12 @@ export default function Builds() {
             <span className="wb-label">ON THE SHELF</span>
             <h2 id="builds-shelf-title">Products I built and run myself.</h2>
           </div>
-          <div className="wb-shelf-grid">
+          <div ref={shelfCarousel.ref} className="wb-shelf-grid wb-mc">
             {shelf.map((project, i) => (
               <ShelfCard key={project.name} project={project} priority={i === 0} />
             ))}
           </div>
+          <CarouselDots {...shelfCarousel} label="On the shelf" />
         </section>
         <BuildIndex groups={groups} />
         <PageEnd />

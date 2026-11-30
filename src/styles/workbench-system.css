@@ -2358,6 +2358,19 @@
   transform: none;
   filter: drop-shadow(1px 3px 0 #0a0a0a30);
 }
+/* An idle launcher bobs gently once it has greeted (ChatAvatar alive). */
+.guide-avatar-art[data-state="idle"][data-alive] {
+  animation: guide-character-bob 3.2s ease-in-out infinite;
+}
+@keyframes guide-character-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
 .guide-avatar-art[data-state="attention"] {
   animation: guide-character-greeting 1.8s ease-in-out infinite;
 }
@@ -3153,6 +3166,9 @@
 }
 
 /* Header brand: a monogram mark in place of a house icon. */
+.workbench-shell .wb-brand-mark::before {
+  content: "S";
+}
 .workbench-shell .wb-brand-mark {
   display: inline-grid;
   place-items: center;

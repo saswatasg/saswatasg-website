@@ -55,47 +55,35 @@ function Ticker() {
   );
 }
 
-// The polaroid leans a few degrees toward the pointer. Only for a mouse or
-// trackpad, and never with reduced motion.
-function usePortraitTilt(stage) {
+// A tapped or clicked letter hops. Hover already lifts letters on desktop;
+// this gives touch screens the same small reward.
+function useLetterPoke(wordmark) {
   useEffect(() => {
-    const el = stage.current;
-    if (!el) return undefined;
-    const ok = window.matchMedia(
-      "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (min-width: 900px)",
-    );
-    if (!ok.matches) return undefined;
-    const hero = el.closest(".wb-hero");
-    let frame = 0;
-    const move = (event) => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        const box = el.getBoundingClientRect();
-        const x = (event.clientX - (box.left + box.width / 2)) / window.innerWidth;
-        const y = (event.clientY - (box.top + box.height / 2)) / window.innerHeight;
-        el.style.setProperty("--tilt-x", `${(x * 10).toFixed(2)}deg`);
-        el.style.setProperty("--tilt-y", `${(-y * 8).toFixed(2)}deg`);
-      });
+    const el = wordmark.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const poke = (event) => {
+      const letter = event.target.closest?.(".wb-wm-letter");
+      if (!letter) return;
+      letter.classList.remove("is-poked");
+      void letter.offsetWidth; // restart the hop on a quick second tap
+      letter.classList.add("is-poked");
     };
-    const reset = () => {
-      el.style.setProperty("--tilt-x", "0deg");
-      el.style.setProperty("--tilt-y", "0deg");
+    const done = (event) => {
+      if (event.animationName === "wb-letter-poke") event.target.classList.remove("is-poked");
     };
-    hero.addEventListener("pointermove", move, { passive: true });
-    hero.addEventListener("pointerleave", reset);
+    el.addEventListener("pointerdown", poke);
+    el.addEventListener("animationend", done);
     return () => {
-      cancelAnimationFrame(frame);
-      hero.removeEventListener("pointermove", move);
-      hero.removeEventListener("pointerleave", reset);
+      el.removeEventListener("pointerdown", poke);
+      el.removeEventListener("animationend", done);
     };
-  }, [stage]);
+  }, [wordmark]);
 }
 
 // The hero: name, positioning, portrait and the three numbers that prove it.
 export default function HeroSection() {
-  const stage = useRef(null);
-  usePortraitTilt(stage);
+  const wordmark = useRef(null);
+  useLetterPoke(wordmark);
   return (
     <>
         <section className="wb-hero" aria-label="Meet Saswata">
@@ -105,8 +93,9 @@ export default function HeroSection() {
           <div className="wb-hero-inner">
             <div className="wb-masthead">
               <h1>
-                {/* Letters settle in on load and lift on hover (motion-polish.css). */}
-                <span className="wb-wordmark" aria-hidden="true">
+                {/* Letters settle in on load (wide screens), lift on hover and
+                    hop when tapped (motion-polish.css, useLetterPoke). */}
+                <span className="wb-wordmark" aria-hidden="true" ref={wordmark}>
                   {WORDMARK.map((letter, i) => (
                     <span key={i} className="wb-wm-letter" style={{ "--i": i }}>
                       {letter}
@@ -148,7 +137,7 @@ export default function HeroSection() {
                 </div>
                 <ProofCard className="wb-proof-mobile" />
               </div>
-              <div className="wb-portrait-stage" ref={stage}>
+              <div className="wb-portrait-stage">
                 <figure className="wb-editorial-portrait">
                   <div className="wb-portrait-photo">
                     <span className="wb-portrait-disc" aria-hidden="true" />

@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { postsBySlug } from "@/data/blogPosts";
-import AnimatedHeading from "@/components/motion/AnimatedHeading";
+import { PageEnd } from "@/components/workbench/PageHeader";
 const notes = [
   {
     slug: "discovery-to-roadmap",
@@ -19,7 +19,7 @@ const notes = [
 ];
 export default function LatestWriting() {
   return (
-    <section className="wb-home-closing" aria-labelledby="wb-closing-title">
+    <section className="wb-home-closing" aria-label="More writing and the next conversation">
       <div className="wb-closing-notes">
         <div className="wb-closing-note-heading">
           <span className="wb-label">A LITTLE MORE OF THE THINKING</span>
@@ -57,21 +57,10 @@ export default function LatestWriting() {
           })}
         </div>
       </div>
-      <div className="wb-closing-conversation">
-        <div>
-          <span className="wb-label">THE NEXT CONVERSATION</span>
-          <AnimatedHeading id="wb-closing-title">
-            Let’s compare notes.
-          </AnimatedHeading>
-          <p>
-            On a product challenge, an AI workflow or something worth building.
-          </p>
-        </div>
-        <Link to="/contact" className="wb-button wb-button-coral">
-          Start a conversation
-          <ArrowUpRight size={20} />
-        </Link>
-      </div>
+      <PageEnd
+        title="Let’s compare notes."
+        description="On a product challenge, an AI workflow or something worth building."
+      />
     </section>
   );
 }

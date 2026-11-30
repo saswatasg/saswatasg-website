@@ -213,7 +213,7 @@ export default function WhatIDoSection() {
       className="wb-process"
       aria-labelledby="wb-process-title"
     >
-      <div className="wb-section-heading wb-process-heading">
+      <div className="wb-section-heading wb-process-heading has-action">
         <div>
           <span className="wb-label">HOW I WORK</span>
           <AnimatedHeading id="wb-process-title">
@@ -221,11 +221,14 @@ export default function WhatIDoSection() {
             <br />
             <em>Build what matters.</em>
           </AnimatedHeading>
+          <p>
+            A practical loop from the first question to the next iteration. Here’s
+            what I bring to each stage.
+          </p>
         </div>
-        <p>
-          A practical loop from the first question to the next iteration. Here’s
-          what I bring to each stage.
-        </p>
+        <Link to="/experience" className="wb-button wb-button-paper">
+          My professional journey <ArrowUpRight size={16} />
+        </Link>
       </div>
       <div className="wb-process-workspace">
         <div
@@ -321,11 +324,6 @@ export default function WhatIDoSection() {
             </Link>
           </motion.div>
         </motion.div>
-      </div>
-      <div className="wb-process-bottom">
-        <Link to="/experience" className="wb-button wb-button-paper">
-          My professional journey <ArrowUpRight size={16} />
-        </Link>
       </div>
     </section>
   );
