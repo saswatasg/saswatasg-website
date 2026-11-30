@@ -1,0 +1,160 @@
+---
+title: "Lead scoring model: a 100-point, four-tier scorecard"
+description: "A lead scoring model that ends in actions, not a number: the 100-point, four-tier scorecard behind my outbound pipelines, with a template and its limits."
+slug: "lead-scoring-model"
+date: 2026-11-30
+updated: 2026-11-30
+pillar: growth
+persona: founder
+targetKeyword: "lead scoring model"
+secondaryKeywords:
+  - "what is lead scoring"
+  - "ai lead scoring"
+  - "lead scoring system"
+  - "lead qualification framework"
+anchorProject: upcore-lead-scoring
+cover:
+  caption: "Score, tier, then act"
+  type: routing
+faq:
+  - q: "What is lead scoring?"
+    a: "Lead scoring is a way of ranking prospects by giving points for how well they fit your customer profile and how much buying intent they show. The total decides who gets attention first and what the team does next."
+  - q: "How does lead scoring work?"
+    a: "Lead scoring works by turning evidence about a prospect into points on a fixed scale, then mapping score bands to actions. In my outbound work the scale is 100 points and the bands are four tiers: Hot, Warm, Educate and Park."
+  - q: "What is the difference between lead scoring and lead qualification?"
+    a: "Lead qualification is the decision about whether a prospect is worth pursuing now. Lead scoring is one method for making that decision consistently, by rating every prospect against the same written criteria."
+  - q: "How many points should a lead scoring model use?"
+    a: "A 100-point scale is enough for most teams, because people read it without training. The number of tiers matters more than the size of the scale: every tier needs its own next action, or it should not exist."
+  - q: "Is AI lead scoring better than a rule-based model?"
+    a: "AI lead scoring is better only once you have enough closed outcomes to train or check it. Before that, a rule-based scorecard is easier to explain and correct. An AI model can still do the research that feeds the scorecard."
+  - q: "How often should you update a lead scoring model?"
+    a: "Review a lead scoring model whenever tier volumes stop matching what the sales team can handle, and at least once a quarter. Compare the tiers against real outcomes and change weights only when the evidence says so."
+---
+
+import AnswerBox from "@/components/blog/AnswerBox";
+import FAQ from "@/components/blog/FAQ";
+import Figure from "@/components/blog/Figure";
+
+<AnswerBox>
+  A lead scoring model turns what you know about a prospect into points, then
+  into a tier that tells the team what to do next. At Upcore Technologies I
+  built one with five dimensions, a 100-point scale and four tiers: Hot, Warm,
+  Educate and Park. It sits inside three outbound pipelines that reach 150+
+  prospects a week, and cost-to-book in that workflow fell 36%. The score is a
+  priority, not a probability of closing.
+</AnswerBox>
+
+<Figure
+  src="/blog-assets/lead-scoring-model/score-to-action.svg"
+  alt="Prospect evidence flows into a 100-point score, which maps to four tiers named Hot, Warm, Educate and Park, each with its own next action."
+  caption="The score matters only because each tier triggers a different next action."
+/>
+
+## What is a lead scoring model?
+
+A lead scoring model is a written set of rules that gives each prospect points for fit and intent, then uses the total to decide who gets attention first. Most guides stop at that definition. The part that changes results comes after the total: what each score band makes the team do.
+
+The standard version has two halves. Fit covers who the prospect is: industry, company size, role. Engagement covers what they have done: visits, replies, demo requests. HubSpot's own documentation uses exactly this split, with [fit scores, engagement scores and combined scores](https://knowledge.hubspot.com/scoring/understand-the-lead-scoring-tool), plus score decay so that old activity counts for less.
+
+That structure is sound. My disagreement is with what usually happens next: one threshold, one action. Above the line a lead is "sales ready". Below it, nothing in particular happens.
+
+## Why does a single threshold waste most of the list?
+
+A single threshold wastes most of the list because it defines only one action, so every prospect under the line gets the same non-answer. A prospect who fits well but has no budget this quarter is treated like a prospect who will never fit.
+
+I read several of the pages that rank for this topic before writing. They explain fit against behaviour, negative scoring and predictive models well. None of the ones I read showed a scorecard from the author's own pipeline with its outcome numbers. None said how to size a tier to the team's capacity, or what to do when a field is unknown.
+
+Those three gaps are where the work was for me. A score is a ranking device. The tiers are the product.
+
+## How I built a 100-point lead scoring model with four tiers
+
+At Upcore Technologies, outreach to enterprise prospects started as manual LinkedIn prospecting. I rebuilt it into a scored, tiered outbound system. The scorecard has five dimensions on a 100-point scale and is applied to the live pipeline. The [lead scoring case study](/case-studies/upcore-lead-scoring) has the published detail.
+
+Four tiers turn the score into a decision:
+
+| Tier | What it means | Next action |
+|---|---|---|
+| Hot | Priority for a commercial conversation | A person starts that conversation first |
+| Warm | A prospect to develop further | Develop the relationship before any pitch |
+| Educate | Needs more context before progressing | Give context, not a sales call |
+| Park | Revisit instead of prioritising now | Revisit later |
+
+Three design rules did most of the work.
+
+**Every tier has an owner and an action.** Educate and Park exist so that "not now" has somewhere to go. Without them, a team either chases prospects who are not ready or silently drops them.
+
+**Tiers are sized to capacity.** Capacity planning for 3 BDRs was part of the same design. If the Hot tier holds more prospects than people can contact well in a week, it is not a priority list. It is a backlog with a flattering name.
+
+**Unknown stays unknown.** Missing information is recorded as unknown. It is never filled with a hopeful guess. Each rating should trace back to the piece of prospect information behind it, so anyone on the team can review why a prospect is Hot.
+
+The third rule matters more once AI agents do the research. In a separate piece of work, I built guardrails for AI-generated sales conversations. They caught fabricated headcount assumptions and an unearned savings claim, passing 5 of 5 assertions across 3 test cases against a 40% baseline. That is a small evaluation set, not a production reliability rate. It was enough to show that a model will happily invent the exact fields a scorecard depends on.
+
+### What the system produced
+
+The scorecard runs inside three AI-assisted outbound pipelines. Together they reach 150+ prospects a week and book 12+ meetings and 7 demos or proposals weekly. The reply rate was 32% on the first 116 messages. Cost-to-book fell 36% across the broader outbound workflow.
+
+I keep two caveats attached to those numbers. The 32% covers only the first 116 messages and is not a sustained rate. And the 36% belongs to the whole rebuilt workflow: scoring, tiering, agent research and capacity planning shipped together. I cannot say how much the scorecard alone contributed.
+
+## A lead scoring system you can copy
+
+The exact dimensions and weights of the Upcore scorecard are not published, so this is a generic starting template, not a copy of it. The dimension names and points below are illustrative. Change them to match your own closed deals.
+
+| Dimension | Question it answers | Points |
+|---|---|---|
+| Fit | Does the company match the profile of customers you serve well? | 25 |
+| Need | Is there evidence of the problem you solve? | 25 |
+| Authority | Can this person decide, or reach the person who does? | 20 |
+| Timing | Is there a reason to act in the next quarter? | 15 |
+| Engagement | Have they responded or taken a step on their own? | 15 |
+
+Then build it in this order. The order is the method.
+
+1. **Write the tier actions first.** Decide the three or four things your team can actually do with a prospect. If you cannot name a different action for a tier, delete the tier.
+2. **Count capacity for the top action.** Work out how many new conversations your people can start well each week. That number caps the top tier.
+3. **Choose dimensions you can evidence.** Every dimension needs a source: a form field, a public fact or a reply. A dimension nobody can verify becomes a guess with a number on it.
+4. **Write anchors for each dimension.** Describe what full, half and zero points look like in one line each, so two people score the same prospect the same way.
+5. **Score your last closed deals, won and lost.** If lost deals score as high as won ones, the weights are wrong. Fix them before going live.
+6. **Set cut-offs from capacity, not from round numbers.** Move the Hot line until weekly Hot volume fits what step 2 allows.
+7. **Score unknowns as zero and flag them.** Then make "find the missing answer" a task for the Warm tier.
+8. **Review tier volumes and outcomes on a schedule.** A tier that grows every week without converting is telling you something about a weight.
+
+Scoring decides priority. Who handles each lead, and how fast, is a separate routing problem. I covered that side in [lead routing with Gold, Silver and Bronze tiers](/blog/lead-routing-gold-silver-bronze), where website-form leads converted at 63.5% and cart-abandonment leads at 0.4% in the analysed data. A source gap that wide is a reason to route differently, and the [lead allocation case study](/case-studies/sierra-lead-allocation) shows the design.
+
+## Is AI lead scoring worth it at small volume?
+
+AI lead scoring is worth it only when you have enough closed outcomes to train or check a model, and most new pipelines do not. A fresh outbound motion starts with zero closed deals, so there is nothing for a predictive model to learn from.
+
+The vendors say so in their own prerequisites. Microsoft's predictive lead scoring needs an organisation to have created and closed at least 40 qualified and 40 disqualified leads in the training window, according to its [setup documentation](https://learn.microsoft.com/en-us/dynamics365/sales/configure-predictive-lead-scoring). HubSpot's AI scores ask for a minimum of 50 contacts, 25 converted and 25 not, on the same documentation page linked above. Those are floors, not comfort levels.
+
+A different kind of AI is useful much earlier: language models that do the research. On 26 November, Latent Space published a conversation with Clay's Head of AI on [how Clay builds go-to-market agents](https://latent.space/p/how-clay-builds-gtm-agents-jeff-barg-head-of-ai/). The write-up says he considers qualification itself close to solved on Clay's evaluations. The open problems it lists are orchestration, cost per qualified lead and reading long agent traces.
+
+That fits the argument of this article. Classifying a company against a profile is becoming the cheap part. OpenAI's [ChatGPT for Sales launch](https://openai.com/index/introducing-chatgpt-for-sales) points the same way: it builds a prioritised account list with a reason for each account, and describes no scoring method at all.
+
+So the method is still yours to write. If a model can label ten thousand companies overnight, the scarce resource is the hour of a person who can hold a good conversation. A scorecard is how you decide where that hour goes. My recommendation is simple: let agents gather evidence, keep the weights and tiers as rules people can read, and move to a trained model only when the outcomes exist to judge it.
+
+## How do you know the model works?
+
+You know a lead scoring model works when higher tiers convert at a higher rate than lower tiers, and when the top tier's volume fits the team's capacity. Both conditions need checking. A model can rank well and still bury the team.
+
+Four checks are enough to start:
+
+- **Tier order.** Do Hot prospects book more meetings per contact than Warm, and Warm more than Educate? If not, a weight is misleading you.
+- **Tier volume.** Is the weekly Hot count within what people can handle? If it keeps overflowing, raise the cut-off.
+- **Movement.** Do prospects move from Educate to Warm after they get the material? If nobody ever moves, the tier is a waiting room.
+- **Unknown rate.** How many scores rest on missing fields? A high share means the research step needs work before the weights do.
+
+Pick one outcome metric and hold it steady. The one I report is cost-to-book, because it captures both the meetings and the effort spent getting them. I wrote more about choosing one product metric in [what an AI product manager does](/blog/what-does-an-ai-product-manager-do).
+
+## Where this lead scoring model breaks
+
+A points score is not a probability. A prospect at 80 is not twice as likely to buy as one at 40. The numbers only rank, and treating them as forecasts will mislead a revenue plan.
+
+The weights are judgment. Until enough deals close to test them, a scorecard encodes what the team believes about its buyers. That is still better than each person holding a private version of the same beliefs, but it is not validation.
+
+My own evidence has edges. The scorecard is an operational system applied to a live pipeline, not a controlled experiment. The 36% fall in cost-to-book came from the whole workflow. The reply rate covers the first 116 messages. Nothing here proves that scoring alone caused the improvement.
+
+Scorecards also drift. A new vertical, a new offer or a new channel changes what a good prospect looks like. If tier volumes shift and nobody changed the rules, the market changed them for you.
+
+And a scorecard can hide bias behind arithmetic. If a dimension rewards the kind of company you already sell to, you will keep finding more of the same. Scoring a few deliberate outliers each month is a cheap way to test that. More of my growth work, with its numbers and their limits, is in the [growth writing](/blog/topic/growth) and on the [work page](/work).
+
+<FAQ items={frontmatter.faq} />

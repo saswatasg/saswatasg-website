@@ -6,7 +6,15 @@
     <description>Product decisions, client delivery, growth work and experiments with clear evidence boundaries.</description>
     <language>en-us</language>
     <atom:link href="https://saswatasg.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 28 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title><![CDATA[Lead scoring model: a 100-point, four-tier scorecard]]></title>
+      <link>https://saswatasg.com/blog/lead-scoring-model</link>
+      <guid isPermaLink="true">https://saswatasg.com/blog/lead-scoring-model</guid>
+      <description><![CDATA[A lead scoring model that ends in actions, not a number: the 100-point, four-tier scorecard behind my outbound pipelines, with a template and its limits.]]></description>
+      <category>Blog</category>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+    </item>
     <item>
       <title><![CDATA[Product manager portfolio: how to build one that shows proof]]></title>
       <link>https://saswatasg.com/blog/product-manager-portfolio</link>

@@ -1,5 +1,52 @@
 [
   {
+    "title": "Lead scoring model: a 100-point, four-tier scorecard",
+    "description": "A lead scoring model that ends in actions, not a number: the 100-point, four-tier scorecard behind my outbound pipelines, with a template and its limits.",
+    "slug": "lead-scoring-model",
+    "date": "2026-11-30",
+    "updated": "2026-11-30",
+    "pillar": "growth",
+    "persona": "founder",
+    "targetKeyword": "lead scoring model",
+    "secondaryKeywords": [
+      "what is lead scoring",
+      "ai lead scoring",
+      "lead scoring system",
+      "lead qualification framework"
+    ],
+    "anchorProject": "upcore-lead-scoring",
+    "cover": {
+      "caption": "Score, tier, then act",
+      "type": "routing"
+    },
+    "faq": [
+      {
+        "q": "What is lead scoring?",
+        "a": "Lead scoring is a way of ranking prospects by giving points for how well they fit your customer profile and how much buying intent they show. The total decides who gets attention first and what the team does next."
+      },
+      {
+        "q": "How does lead scoring work?",
+        "a": "Lead scoring works by turning evidence about a prospect into points on a fixed scale, then mapping score bands to actions. In my outbound work the scale is 100 points and the bands are four tiers: Hot, Warm, Educate and Park."
+      },
+      {
+        "q": "What is the difference between lead scoring and lead qualification?",
+        "a": "Lead qualification is the decision about whether a prospect is worth pursuing now. Lead scoring is one method for making that decision consistently, by rating every prospect against the same written criteria."
+      },
+      {
+        "q": "How many points should a lead scoring model use?",
+        "a": "A 100-point scale is enough for most teams, because people read it without training. The number of tiers matters more than the size of the scale: every tier needs its own next action, or it should not exist."
+      },
+      {
+        "q": "Is AI lead scoring better than a rule-based model?",
+        "a": "AI lead scoring is better only once you have enough closed outcomes to train or check it. Before that, a rule-based scorecard is easier to explain and correct. An AI model can still do the research that feeds the scorecard."
+      },
+      {
+        "q": "How often should you update a lead scoring model?",
+        "a": "Review a lead scoring model whenever tier volumes stop matching what the sales team can handle, and at least once a quarter. Compare the tiers against real outcomes and change weights only when the evidence says so."
+      }
+    ]
+  },
+  {
     "title": "Product manager portfolio: how to build one that shows proof",
     "description": "How to build a product manager portfolio a sceptical reader can check: lead with results, structure case studies, and label every number honestly.",
     "slug": "product-manager-portfolio",

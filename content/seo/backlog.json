@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "scoring": "fit 0-40 + demand 0-25 + winnability 0-20 + timeliness 0-15; draft at minScoreToDraft or above. See content/seo/strategy.md.",
   "items": [
     {
@@ -79,7 +79,8 @@
         "United States": 140,
         "what is lead scoring": 140,
         "ai lead scoring": 140,
-        "head term: lead scoring": 1000
+        "head term: lead scoring": 1000,
+        "source": "OpenRush research_keywords 2026-11-30 (lead scoring 1,000; lead scoring model 140; models 140; ai lead scoring 140; lead scoring system 70)"
       },
       "intent": "informational",
       "proof": [
@@ -92,9 +93,10 @@
         "timeliness": 12,
         "total": 76
       },
-      "status": "ready",
+      "status": "published",
       "found": "2026-11-28",
-      "notes": "Anchor on the 5-dimension, 100-point, 4-tier framework (Hot, Warm, Educate, Park). Do not reuse the Gold/Silver/Bronze routing post; link to it instead. | 2026-11-29: timeliness 10->12. ChatGPT for Sales (OpenAI, 17 Nov 2026) and Latent Space on Clay GTM agents (26 Nov 2026), where Clay says model-based lead qualification is \"close to solved\". Angle: the classifier is the easy part; the tiers, weights and routing that act on the score are where cost-to-book moved. Lead qualification framework: 30/mo (OpenRush)."
+      "notes": "Anchor on the 5-dimension, 100-point, 4-tier framework (Hot, Warm, Educate, Park). Do not reuse the Gold/Silver/Bronze routing post; link to it instead. | 2026-11-29: timeliness 10->12. ChatGPT for Sales (OpenAI, 17 Nov 2026) and Latent Space on Clay GTM agents (26 Nov 2026), where Clay says model-based lead qualification is \"close to solved\". Angle: the classifier is the easy part; the tiers, weights and routing that act on the score are where cost-to-book moved. Lead qualification framework: 30/mo (OpenRush). | 2026-11-30: published. SERP (OpenRush inspect_serp) is vendor guides plus an AI Overview citing ZoomInfo, Twilio, Oracle; none show an own-pipeline scorecard, capacity sizing or unknown-field handling. The five dimension names and weights are not in facts.md, so the post gives a generic template labelled illustrative.",
+      "slug": "lead-scoring-model"
     },
     {
       "id": "product-discovery-questions",
@@ -163,14 +165,20 @@
         "ai agent evaluation metrics",
         "ai guardrails",
         "how to test ai agents",
-        "llm evaluation"
+        "llm evaluation",
+        "ai evals",
+        "what are ai evals"
       ],
       "cluster": "ai-pm",
       "volume": {
         "United States": 260,
         "ai agent evaluation framework": 110,
         "ai agent evaluation metrics": 30,
-        "source": "OpenRush research_keywords 2026-11-29"
+        "source": "OpenRush research_keywords 2026-11-29",
+        "ai evals": 1000,
+        "evals in ai": 320,
+        "what are ai evals": 210,
+        "ai evals source": "OpenRush research_keywords 2026-11-30"
       },
       "intent": "informational",
       "proof": [
@@ -178,14 +186,14 @@
       ],
       "score": {
         "fit": 26,
-        "demand": 18,
-        "winnability": 10,
+        "demand": 22,
+        "winnability": 8,
         "timeliness": 12,
-        "total": 66
+        "total": 68
       },
       "status": "idea",
       "found": "2026-11-28",
-      "notes": "Guardrail result is a small evaluation set (5 of 5 assertions, 3 test cases, versus 40% baseline). Say so plainly. Check demand before drafting. | 2026-11-29: re-keyed to \"ai agent evaluation\" (260/mo, framework 110). Results are vendor guides (Kore.ai, Algolia, Toloka). Evidence is thin: guardrail checks 5 of 5 assertions vs 40% baseline on a small evaluation set, 28 reconciliation tests on the inventory agent demo, film risk baselines. Needs an honest small-evals-for-PMs angle before drafting; timely with HN \"LLM agents work for their parent companies\" and the Clay trace-debugging discussion."
+      "notes": "Guardrail result is a small evaluation set (5 of 5 assertions, 3 test cases, versus 40% baseline). Say so plainly. Check demand before drafting. | 2026-11-29: re-keyed to \"ai agent evaluation\" (260/mo, framework 110). Results are vendor guides (Kore.ai, Algolia, Toloka). Evidence is thin: guardrail checks 5 of 5 assertions vs 40% baseline on a small evaluation set, 28 reconciliation tests on the inventory agent demo, film risk baselines. Needs an honest small-evals-for-PMs angle before drafting; timely with HN \"LLM agents work for their parent companies\" and the Clay trace-debugging discussion. | 2026-11-30: \"ai evals\" head is 1,000/mo and rising (2,400 in Oct 2026); \"what are ai evals\" 210. Demand 18->22, winnability 10->8 (Anthropic, Braintrust, Product Talk own it). Total 68 but kept at idea: fit is the limit (one small evaluation set, 28 demo tests). Do not draft until the angle is \"the smallest eval a PM can write\" built only on those two artefacts."
     },
     {
       "id": "ecommerce-ab-testing",
@@ -349,6 +357,36 @@
       "status": "needs-research",
       "found": "2026-11-29",
       "notes": "\"feature adoption\" is already a secondary keyword of ai-send-greetings-168. Better as a refresh of e-invoice-adoption-gap (17:1 and 19:1 adoption gaps) than a new post. Volume too low on its own."
+    },
+    {
+      "id": "mcp-server-for-claude",
+      "keyword": "mcp server for claude",
+      "related": [
+        "mcp server for ai",
+        "best mcp server for claude",
+        "what does mcp server stand for"
+      ],
+      "cluster": "ai-pm",
+      "volume": {
+        "United States": 170,
+        "mcp server for ai": 170,
+        "what does mcp server stand for": 170,
+        "source": "OpenRush research_keywords 2026-11-30"
+      },
+      "intent": "informational",
+      "proof": [
+        "/builds"
+      ],
+      "score": {
+        "fit": 26,
+        "demand": 16,
+        "winnability": 8,
+        "timeliness": 12,
+        "total": 62
+      },
+      "status": "idea",
+      "found": "2026-11-30",
+      "notes": "Meldstead ships an MCP connector for Claude, ChatGPT and Cursor (180+ beta users). Intent is mostly navigational and developer-led. HN this week: Google Workspace MCP limits (426 points), Notion MCP upsell instructions, Snap MCP gateway. Possible angle: what a PM decides when exposing a product over MCP. Needs more published detail on the Meldstead connector in facts.md before drafting."
     }
   ]
 }

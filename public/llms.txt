@@ -13,6 +13,7 @@
 - [Case study deep-dives](https://saswatasg.com/case-studies/cart-checkout): checkout, enterprise discovery, inventory planning and workflow design
 
 ## Blog posts
+- [Lead scoring model: a 100-point, four-tier scorecard](https://saswatasg.com/blog/lead-scoring-model): A lead scoring model that ends in actions, not a number: the 100-point, four-tier scorecard behind my outbound pipelines, with a template and its limits.
 - [Product manager portfolio: how to build one that shows proof](https://saswatasg.com/blog/product-manager-portfolio): How to build a product manager portfolio a sceptical reader can check: lead with results, structure case studies, and label every number honestly.
 - [What does an AI product manager do? A working view](https://saswatasg.com/blog/what-does-an-ai-product-manager-do): What does an AI product manager do? Decide what the model may do alone, write the evaluation first, design the hand-off to people, measure the product.
 - [A product discovery process that carries into delivery](https://saswatasg.com/blog/discovery-to-roadmap): The product discovery process behind 23+ client deliveries: 20+ structured conversations, a 500+ response survey and an evidence framework.
