@@ -13,8 +13,6 @@ const stories = [
       "Enterprise interest in AI does not automatically reveal a useful product opportunity.",
     contribution:
       "Built the discovery practice, derived solutions and managed their delivery end to end for 23+ clients.",
-    result: "23+ clients · Solution delivery ownership",
-    detail: "Discovery → solution definition → delivery",
     to: "/case-studies/upcore-discovery",
     link: "Explore discovery and delivery",
     graphic: "discovery",
@@ -29,8 +27,6 @@ const stories = [
       "Paying subscribers were using external tools for core compliance workflows.",
     contribution:
       "Investigated 100K+ API logs, surfaced the native-module adoption gap and brought the evidence to leadership.",
-    result: "17:1 E-Way Bill adoption gap identified",
-    detail: "Workflow diagnosis → executive decision",
     to: "/case-studies/livekeeping-compliance-gap",
     link: "Explore the case study",
     graphic: "workflow",
@@ -45,8 +41,6 @@ const stories = [
       "Customers reached checkout but encountered friction before completing their purchase.",
     contribution:
       "Combined GA4 funnel data with session evidence, then redesigned fields, validation and trust cues.",
-    result: "Checkout abandonment: 73% → 54%",
-    detail: "Behavioral evidence → UX changes → outcome",
     to: "/case-studies/cart-checkout",
     link: "Explore the case study",
     graphic: "checkout",
@@ -172,7 +166,7 @@ export default function ImpactEvidence() {
         </div>
       </div>
       <div className="wb-story-grid">
-        {stories.map((story, i) => (
+        {stories.map((story) => (
           <article
             className="wb-work-story"
             key={story.company}
@@ -183,7 +177,6 @@ export default function ImpactEvidence() {
             >
               <div className="wb-story-domain">
                 <span className="wb-label">{story.domain}</span>
-                <span className="wb-label">0{i + 1}</span>
               </div>
               <strong>{story.company}</strong>
               <span className="wb-story-role">{story.role}</span>
@@ -196,10 +189,6 @@ export default function ImpactEvidence() {
                 <span className="wb-label">MY CONTRIBUTION</span>
                 <p>{story.contribution}</p>
               </div>
-              <div className="wb-story-result">
-                <strong>{story.result}</strong>
-                <span>{story.detail}</span>
-              </div>
               <Link className="wb-inline-link" to={story.to}>
                 {story.link}
                 <ArrowUpRight size={16} />
@@ -210,7 +199,7 @@ export default function ImpactEvidence() {
       </div>
       <div className="wb-selected-work-bottom">
         <Link to="/work" className="wb-button wb-button-paper">
-          Explore all work <ArrowUpRight size={17} />
+          Explore all work <ArrowUpRight size={16} />
         </Link>
       </div>
     </section>

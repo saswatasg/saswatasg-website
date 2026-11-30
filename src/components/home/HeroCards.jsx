@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 
@@ -8,18 +8,22 @@ import { ArrowUpRight } from "lucide-react";
 export const proof = [
   {
     value: "73% → 54%",
+    // Struck through by the red pen, then counted down from 73 to 54.
+    count: { struck: "73%", from: 73, to: 54, suffix: "%" },
     label: "Checkout abandonment",
     company: "Sierra Living Concepts",
     to: "/case-studies/cart-checkout",
   },
   {
     value: "17:1",
+    count: { from: 0, to: 17, suffix: ":1" },
     label: "Adoption gap surfaced",
     company: "LiveKeeping (IndiaMART)",
     to: "/case-studies/livekeeping-compliance-gap",
   },
   {
     value: "23+",
+    count: { from: 0, to: 23, suffix: "+" },
     label: "Clients, discovery to delivery",
     company: "Upcore Technologies",
     to: "/case-studies/upcore-discovery",
@@ -45,25 +49,80 @@ export function PositionCard() {
         I find the problem nobody’s measuring, then ship the fix that moves the
         number that matters.
       </p>
-      <span className="wb-card-pin">DISCOVER → DELIVER</span>
     </div>
   );
 }
 
-export function ProofCard({ className = "" }) {
+// The visible number is drawn by CSS (a registered custom property counted
+// through counter()), so the prerendered page already shows the final value
+// and browsers without support simply show it still. Screen readers and
+// search engines read the plain value beside it.
+function CountedValue({ count }) {
   return (
-    <div className={`wb-proof-panel ${className}`.trim()}>
+    <span className="wb-count-wrap" aria-hidden="true">
+      {count.struck && (
+        <>
+          <s className="wb-pen-strike">{count.struck}</s>
+          <span className="wb-count-arrow">→</span>
+        </>
+      )}
+      <span
+        className="wb-count"
+        // Reserve the final width so counting never nudges the label beside it.
+        style={{
+          "--from": count.from,
+          "--to": count.to,
+          "--w": `${String(count.to).length + count.suffix.length}`,
+        }}
+        data-suffix={count.suffix}
+      />
+    </span>
+  );
+}
+
+// The count plays on first paint. If the card is below the fold at that
+// moment (phones), it plays again the first time it scrolls into view,
+// while still unseen, so nobody watches a finished number jump back.
+function useReplayWhenSeen(ref) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") return undefined;
+    const box = el.getBoundingClientRect();
+    if (box.top < window.innerHeight && box.bottom > 0) return undefined;
+    el.classList.add("is-waiting");
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        el.classList.remove("is-waiting");
+        el.classList.add("is-replay");
+        io.disconnect();
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [ref]);
+}
+
+export function ProofCard({ className = "" }) {
+  const card = useRef(null);
+  useReplayWhenSeen(card);
+  return (
+    <div ref={card} className={`wb-proof-panel ${className}`.trim()}>
       <span className="wb-label">THE PROOF, IN THREE NUMBERS</span>
       <ul className="wb-proof-list">
         {proof.map((item) => (
           <li key={item.to}>
             <Link to={item.to}>
-              <strong className="wb-proof-value">{item.value}</strong>
+              <strong className="wb-proof-value">
+                <span className="sr-only">{item.value}</span>
+                <CountedValue count={item.count} />
+              </strong>
               <span className="wb-proof-text">
                 <b>{item.label}</b>
                 {item.company}
               </span>
-              <ArrowUpRight size={15} aria-hidden="true" />
+              <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </li>
         ))}

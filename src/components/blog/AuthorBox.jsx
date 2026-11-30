@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Linkedin, Github, AtSign } from 'lucide-react';
+import { Linkedin, Github } from 'lucide-react';
+import XLogo from '@/components/icons/XLogo';
 // Served from public/: small enough that Vite would inline it into the bundle.
 const portraitAvif = '/img/portrait-96.avif';
 const portraitWebp = '/img/portrait-96.webp';
@@ -54,13 +55,13 @@ const AuthorBox = ({ variant = 'full' }) => {
         </p>
         <div className="flex items-center gap-3 mt-2">
           <a href="https://www.linkedin.com/in/saswatasg/" target="_blank" rel="noopener noreferrer me" className="flex items-center gap-1 text-xs font-bold text-purple hover:text-ink transition-colors">
-            <Linkedin className="w-3.5 h-3.5" aria-hidden="true" /> LinkedIn
+            <Linkedin className="w-4 h-4" aria-hidden="true" /> LinkedIn
           </a>
           <a href="https://x.com/saswatasg" target="_blank" rel="noopener noreferrer me" className="flex items-center gap-1 text-xs font-bold text-purple hover:text-ink transition-colors">
-            <AtSign className="w-3.5 h-3.5" aria-hidden="true" /> X
+            <XLogo size={16} /> X
           </a>
           <a href="https://github.com/saswatasg" target="_blank" rel="noopener noreferrer me" className="flex items-center gap-1 text-xs font-bold text-purple hover:text-ink transition-colors">
-            <Github className="w-3.5 h-3.5" aria-hidden="true" /> GitHub
+            <Github className="w-4 h-4" aria-hidden="true" /> GitHub
           </a>
         </div>
       </div>

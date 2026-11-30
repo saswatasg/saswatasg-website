@@ -6,7 +6,7 @@ import {
   ArrowUpRight,
   Search,
   Compass,
-  GitPullRequest,
+  PackageCheck,
   BarChart3,
   Check,
   RotateCcw,
@@ -49,7 +49,7 @@ const steps = [
   {
     name: "Ship",
     short: "Turn the decision into something people can use.",
-    icon: GitPullRequest,
+    icon: PackageCheck,
     color: "var(--wb-clay)",
     question: "How do we make the idea useful?",
     description:
@@ -122,7 +122,7 @@ function WorkingGraphic({ index, reduced }) {
               animate={{ scale: 1, rotate: -3 }}
               transition={{ type: "spring", damping: 14 }}
             >
-              Build next <ArrowUpRight size={14} />
+              Build next <ArrowUpRight size={16} />
             </motion.span>
             <span className="wb-priority-dot">Revisit</span>
             <span className="wb-priority-dot">Simplify</span>
@@ -140,7 +140,7 @@ function WorkingGraphic({ index, reduced }) {
             >
               <span>0{i + 1}</span>
               <strong>{label}</strong>
-              <Check size={15} />
+              <Check size={16} />
             </motion.div>
           ))}
           <span className="wb-art-annotation">
@@ -254,7 +254,7 @@ export default function WhatIDoSection() {
                 <span className="wb-process-index">0{i + 1}</span>
                 <div>
                   <span className="wb-process-step-title">
-                    <StepIcon size={17} />
+                    <StepIcon size={16} />
                     {item.name}
                     <ArrowUpRight size={16} />
                   </span>
@@ -264,7 +264,7 @@ export default function WhatIDoSection() {
             );
           })}
           <div className="wb-process-loop">
-            <RotateCcw size={15} />
+            <RotateCcw size={16} />
             <span>Learn. Refine. Go again.</span>
             {!reduced && (
               <button
@@ -277,7 +277,7 @@ export default function WhatIDoSection() {
                     : "Pause working process"
                 }
               >
-                {timer.paused ? <Play size={14} /> : <Pause size={14} />}{" "}
+                {timer.paused ? <Play size={16} /> : <Pause size={16} />}{" "}
                 {timer.paused ? "Play" : "Pause"}
               </button>
             )}
@@ -303,7 +303,7 @@ export default function WhatIDoSection() {
           >
             <div className="wb-process-detail-top">
               <span className="wb-label">
-                <Icon size={14} /> {step.name.toUpperCase()} / 0{active + 1}
+                <Icon size={16} /> {step.name.toUpperCase()} / 0{active + 1}
               </span>
               <span className="wb-label">THE WORKING NOTES</span>
             </div>
@@ -317,14 +317,14 @@ export default function WhatIDoSection() {
             </div>
             <Link to={`/${step.kind}/${step.link}`} className="wb-inline-link">
               {step.linkLabel}
-              <ArrowUpRight size={17} />
+              <ArrowUpRight size={16} />
             </Link>
           </motion.div>
         </motion.div>
       </div>
       <div className="wb-process-bottom">
         <Link to="/experience" className="wb-button wb-button-paper">
-          My professional journey <ArrowUpRight size={17} />
+          My professional journey <ArrowUpRight size={16} />
         </Link>
       </div>
     </section>

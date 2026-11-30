@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Boxes } from "lucide-react";
+import { ArrowUpRight, FlaskConical } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import { productEvidence } from "@/data/professionalProfile";
 import { openSourceProjects } from "@/data/projectsData";
@@ -145,7 +145,7 @@ function BentoCard({ build }) {
           {build.status}
         </span>
         <h3>
-          {build.name} <ArrowUpRight size={18} aria-hidden="true" />
+          {build.name} <ArrowUpRight size={20} aria-hidden="true" />
         </h3>
         <p>{build.line}</p>
         {build.metric && (
@@ -193,7 +193,7 @@ export default function BuildsBento() {
       <header className="wb-bento-heading">
         <div>
           <span className="wb-label">
-            <Boxes size={15} aria-hidden="true" /> FROM MY BUILD LAB
+            <FlaskConical size={16} aria-hidden="true" /> FROM MY BUILD LAB
           </span>
           <AnimatedHeading id="wb-bento-title">
             Made to be <em>used.</em>
@@ -201,7 +201,7 @@ export default function BuildsBento() {
           <p>Products I designed and built myself, outside my day job.</p>
         </div>
         <Link to="/builds" className="wb-shelf-explore">
-          Explore Builds <ArrowUpRight size={17} />
+          Explore Builds <ArrowUpRight size={16} />
         </Link>
       </header>
       <div className="wb-bento-grid">

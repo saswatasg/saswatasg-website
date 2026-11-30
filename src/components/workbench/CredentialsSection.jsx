@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Award, Code2, BarChart3, Settings2 } from "lucide-react";
+import { ArrowUpRight, Award, BrainCircuit, BarChart3, Workflow } from "lucide-react";
 import { credentials } from "@/data/credentials";
 import { academicProjects } from "@/data/professionalProfile";
 const groups = [
   {
     name: "Applied AI",
     issuer: "Anthropic Academy",
-    icon: Code2,
+    icon: BrainCircuit,
     tone: "blue",
     titles: [
       "Claude Code in Action",
@@ -35,7 +35,7 @@ const groups = [
   {
     name: "Product operations",
     issuer: "Zoho",
-    icon: Settings2,
+    icon: Workflow,
     tone: "gold",
     titles: ["Zoho CRM for Administrators"],
     application: "CRM configuration, lead routing and workflow design.",
@@ -52,7 +52,7 @@ function EvidenceLink({ item }) {
       aria-label={`${item.evidenceLabel || "View certificate"}: ${item.title}`}
     >
       {item.evidenceLabel || "View certificate"}{" "}
-      <ArrowUpRight size={14} aria-hidden="true" />
+      <ArrowUpRight size={16} aria-hidden="true" />
     </a>
   );
 }
@@ -81,7 +81,7 @@ export default function CredentialsSection() {
                 className={`wb-surface wb-tone-${group.tone}`}
               >
                 <div className="wb-credential-heading">
-                  <Icon size={25} />
+                  <Icon size={24} />
                   <span className="wb-label">{group.issuer}</span>
                 </div>
                 <h3>{group.name}</h3>

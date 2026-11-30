@@ -38,7 +38,7 @@ export default function Recommendations() {
           <p className="wb-recs-intro">
             {recommendations.length} recommendations from a manager, a designer who
             reported to me, a teammate and people I worked with across companies.
-            Quoted in full, as written on LinkedIn.
+            One sentence from each, as written on LinkedIn; open a card for the full text.
           </p>
         </div>
         <a
@@ -54,16 +54,14 @@ export default function Recommendations() {
         {recommendations.map((rec, i) => (
           <figure
             key={rec.name}
-            className={`wb-rec ${i === 0 ? "is-featured" : ""}`}
+            className="wb-rec"
             style={{ "--wb-rec-tone": `var(--wb-${TONES[i % TONES.length]})` }}
           >
             <span className="wb-rec-relation">{rec.relation}</span>
-            <blockquote cite={rec.linkedin}>
-              {rec.paragraphs.map((para) => (
-                <p key={para.slice(0, 32)}>
-                  <Marked text={para} highlight={rec.highlight} />
-                </p>
-              ))}
+            <blockquote cite={rec.linkedin} className="wb-rec-quote">
+              <p>
+                <span className="wb-rec-mark">“{rec.highlight}”</span>
+              </p>
             </blockquote>
             <figcaption>
               <span className="wb-rec-initials" aria-hidden="true">
@@ -72,7 +70,7 @@ export default function Recommendations() {
               <span className="wb-rec-who">
                 <a href={rec.linkedin} target="_blank" rel="noopener noreferrer">
                   {rec.name}
-                  <ArrowUpRight size={13} aria-hidden="true" />
+                  <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
                 <span>
                   {rec.role}, {rec.company}
@@ -80,6 +78,17 @@ export default function Recommendations() {
               </span>
               <time className="wb-rec-date">{rec.date}</time>
             </figcaption>
+            {/* The full text stays in the page; it opens in place. */}
+            <details className="wb-rec-full">
+              <summary>Read the full recommendation</summary>
+              <div>
+                {rec.paragraphs.map((para) => (
+                  <p key={para.slice(0, 32)}>
+                    <Marked text={para} highlight={rec.highlight} />
+                  </p>
+                ))}
+              </div>
+            </details>
           </figure>
         ))}
       </div>

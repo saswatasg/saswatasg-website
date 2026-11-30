@@ -123,6 +123,26 @@
       "permanent": true
     },
     {
+      "source": "/blog/ai-era-product-manager",
+      "destination": "/blog/what-does-an-ai-product-manager-do",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-recruiter-agent-build",
+      "destination": "/blog/topic/ai-agents",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/slc-cart-checkout-redesign",
+      "destination": "/case-studies/cart-checkout",
+      "permanent": true
+    },
+    {
+      "source": "/testimonials",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/pay",
       "destination": "/work",
       "permanent": true

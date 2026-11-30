@@ -1,88 +1,77 @@
-import React, { useState } from "react";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+import React, { useRef, useState } from "react";
 import { useToast } from "@/components/ui/use-toast";
-import { Loader2, ArrowRight } from "lucide-react";
+import { Loader2, Send } from "lucide-react";
 import { trackEvent, getUTM } from "@/utils/analytics";
 import { supabase } from "@/lib/supabaseClient";
-import { cn } from "@/lib/utils";
 import { deliverContactMessage } from "@/utils/contactDelivery";
 
+const INTENTS = ["talk it through", "get a second opinion", "build it together"];
+const MAX_MESSAGE_LENGTH = 1000;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// The contact form as a letter: blanks to fill in, then it folds into an
+// envelope and gets a postmark. Delivery is unchanged: FormSubmit first, with
+// a copy stored in Supabase (utils/contactDelivery).
 const ContactForm = () => {
   const { toast } = useToast();
   const [name, setName] = useState("");
+  const [company, setCompany] = useState("");
+  const [message, setMessage] = useState("");
+  const [intent, setIntent] = useState(INTENTS[0]);
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [emailError, setEmailError] = useState("");
-  const [deliveryStatus, setDeliveryStatus] = useState("");
-  // Field errors appear once someone tries to send, then update as they type.
   const [showErrors, setShowErrors] = useState(false);
-  const MAX_MESSAGE_LENGTH = 1000;
+  const [deliveryStatus, setDeliveryStatus] = useState("");
+  const [sentTo, setSentTo] = useState("");
+  const area = useRef(null);
 
-  const validateEmail = (value) => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (value && !emailRegex.test(value)) {
-      setEmailError(
-        "That email won’t deliver. Check the domain, for example ana@company.com",
-      );
-      trackEvent("contact_form", "field_error", "email");
-      return false;
-    }
-    setEmailError("");
-    return true;
-  };
-
-  const handleEmailBlur = (e) => {
-    validateEmail(e.target.value);
-  };
-  const handlePhoneChange = (e) => {
-    const val = e.target.value;
-    if (val === "" || /^[0-9\s\+\-]+$/.test(val)) setPhone(val);
-  };
-  const handleMessageChange = (e) => {
-    if (e.target.value.length <= MAX_MESSAGE_LENGTH) setMessage(e.target.value);
-  };
-
-  const nameProblem = name.trim() ? "" : "Add your name so I know who’s writing.";
-  const emailProblem =
-    emailError ||
-    (!email.trim()
+  const problems = {
+    "letter-name": name.trim() ? "" : "Add your name so I know who’s writing.",
+    "letter-message":
+      message.trim().length >= 10 ? "" : "Add a little context: at least 10 characters.",
+    "letter-email": !email.trim()
       ? "Add an email so I can reply."
-      : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
+      : EMAIL.test(email.trim())
         ? ""
-        : "That email won’t deliver. Check the domain, for example ana@company.com");
-  const messageProblem =
-    message.trim().length >= 10
-      ? ""
-      : "Add a little context: at least 10 characters.";
-  const isFormValid = !nameProblem && !emailProblem && !messageProblem;
-  const fieldError = (problem) => (showErrors ? problem : "");
+        : "That email won’t deliver. Check the domain, for example ana@company.com",
+  };
+  const firstProblem = Object.keys(problems).find((id) => problems[id]);
+  const shown = (id) => (showErrors ? problems[id] : "");
+  const invalid = (id) => (shown(id) ? { "aria-invalid": true, "aria-describedby": "letter-errors" } : {});
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const grow = (el) => {
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${el.scrollHeight}px`;
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
     if (isSubmitting) return;
-    if (!isFormValid) {
+    if (firstProblem) {
       setShowErrors(true);
-      const first = nameProblem
-        ? "contact-name"
-        : emailProblem
-          ? "contact-email"
-          : "contact-message";
-      document.getElementById(first)?.focus();
+      document.getElementById(firstProblem)?.focus();
       trackEvent("contact_form", "validation_failed");
-      if (!name.trim()) trackEvent("contact_form", "field_error", "name");
-      if (!email.trim() || emailError)
-        trackEvent("contact_form", "field_error", "email");
-      if (message.trim().length < 10)
-        trackEvent("contact_form", "field_error", "message");
+      Object.entries(problems).forEach(([id, problem]) => {
+        if (problem) trackEvent("contact_form", "field_error", id.replace("letter-", ""));
+      });
       return;
     }
     const utm = getUTM();
+    // Company and intent travel inside the message, so both delivery paths
+    // keep their existing fields.
+    const letter = [
+      message.trim(),
+      "",
+      company.trim() ? `Company: ${company.trim()}` : "",
+      `Would love to: ${intent}`,
+    ]
+      .filter((line, i, all) => line || (i > 0 && all[i - 1]))
+      .join("\n");
     trackEvent("contact_form", "submit", name, 1);
     setIsSubmitting(true);
-    setDeliveryStatus("Sending your message…");
+    setDeliveryStatus("Sealing your letter…");
     let error = null;
     try {
       await deliverContactMessage(
@@ -90,8 +79,8 @@ const ContactForm = () => {
           name: name.trim(),
           email: email.trim(),
           phone: phone.trim(),
-          message: message.trim(),
-          _subject: "New message from portfolio contact form",
+          message: letter,
+          _subject: "New letter from the portfolio contact page",
           _replyto: email.trim(),
           _template: "table",
           _captcha: "false",
@@ -109,7 +98,7 @@ const ContactForm = () => {
                   name: name.slice(0, 100),
                   email: email.slice(0, 100),
                   phone: phone.slice(0, 20),
-                  message: message.slice(0, 2000),
+                  message: letter.slice(0, 2000),
                   utm_source: utm.utm_source || null,
                   utm_medium: utm.utm_medium || null,
                   utm_campaign: utm.utm_campaign || null,
@@ -126,7 +115,7 @@ const ContactForm = () => {
     setIsSubmitting(false);
     if (error) {
       setDeliveryStatus(
-        "Delivery could not be confirmed. Your message is still here; email saswatasg@gmail.com instead.",
+        "Delivery could not be confirmed. Your letter is still here; email saswatasg@gmail.com instead.",
       );
       toast({
         title: "Message delivery could not be confirmed.",
@@ -134,206 +123,129 @@ const ContactForm = () => {
         variant: "destructive",
         duration: 5000,
       });
-    } else {
-      setDeliveryStatus("Message sent. I’ll reply by email.");
-      trackEvent("contact_form", "success", undefined, 1);
-      toast({
-        title: "Your message has been sent.",
-        description: "Thanks for reaching out. I’ll reply by email.",
-        duration: 5000,
-      });
-      setName("");
-      setEmail("");
-      setPhone("");
-      setMessage("");
-      setEmailError("");
-      setShowErrors(false);
+      return;
     }
+    trackEvent("contact_form", "success", undefined, 1);
+    setDeliveryStatus("Letter sent. I’ll reply by email.");
+    setSentTo(name.trim().split(/\s+/)[0]);
   };
 
+  const writeAnother = () => {
+    setName("");
+    setCompany("");
+    setMessage("");
+    setIntent(INTENTS[0]);
+    setEmail("");
+    setPhone("");
+    setShowErrors(false);
+    setDeliveryStatus("");
+    setSentTo("");
+  };
+
+  const today = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const errors = showErrors ? Object.values(problems).filter(Boolean) : [];
+
   return (
-    <div
-    >
-      <div className="bg-white border-2 border-black rounded-2xl p-8 md:p-12 lg:p-14 w-full max-w-2xl mx-auto">
-        <h2 className="text-xl font-display font-black text-ink mb-1">
-          Send me a message
-        </h2>
-        <p className="text-sm text-ink/70 font-medium mb-8">
-          Share a little context and the best email to reach you.
+    <div className={`wb-letter-desk ${sentTo ? "is-sent" : ""}`}>
+      <form className="wb-letter" onSubmit={handleSubmit} noValidate aria-busy={isSubmitting} aria-labelledby="letter-title">
+        <div className="wb-letter-head">
+          <h2 id="letter-title" className="wb-label">A LETTER TO SASWATA</h2>
+          <span className="wb-letter-date">{today}</span>
+        </div>
+        <p className="wb-letter-line wb-letter-greeting">Dear Saswata,</p>
+        <p className="wb-letter-line">
+          I’m{" "}
+          <label className="sr-only" htmlFor="letter-name">Your name</label>
+          <input id="letter-name" className="wb-blank" placeholder="your name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={100} required {...invalid("letter-name")} />
+          {" "}from{" "}
+          <label className="sr-only" htmlFor="letter-company">Company or project (optional)</label>
+          <input id="letter-company" className="wb-blank" placeholder="company or project" autoComplete="organization" value={company} onChange={(e) => setCompany(e.target.value)} maxLength={100} />
+          .
         </p>
-
-        <form
-          onSubmit={handleSubmit}
-          className="space-y-4"
-          noValidate
-          aria-busy={isSubmitting}
-        >
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label
-                htmlFor="contact-name"
-                className="text-xs font-black tracking-widest text-ink/70"
-              >
-                NAME *
-              </label>
-              <Input
-                id="contact-name"
-                autoComplete="name"
-                type="text"
-                placeholder="What should I call you?"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-                aria-required="true"
-                aria-invalid={!!fieldError(nameProblem)}
-                aria-describedby={fieldError(nameProblem) ? "name-error" : undefined}
-                className={cn(
-                  "mt-1 rounded-lg border-2 border-black",
-                  fieldError(nameProblem) && "border-red-500 focus-visible:ring-red-500",
-                )}
-              />
-              {fieldError(nameProblem) && (
-                <p id="name-error" className="text-red-700 text-xs font-bold mt-1">
-                  {nameProblem}
-                </p>
-              )}
-            </div>
-            <div>
-              <label
-                htmlFor="contact-email"
-                className="text-xs font-black tracking-widest text-ink/70"
-              >
-                EMAIL *
-              </label>
-              <Input
-                id="contact-email"
-                autoComplete="email"
-                type="email"
-                placeholder="ana@company.com"
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  if (emailError) validateEmail(e.target.value);
-                }}
-                onBlur={handleEmailBlur}
-                required
-                aria-required="true"
-                aria-invalid={!!(emailError || fieldError(emailProblem))}
-                aria-describedby={
-                  emailError || fieldError(emailProblem) ? "email-error" : "email-hint"
-                }
-                className={cn(
-                  "mt-1 rounded-lg border-2 border-black",
-                  (emailError || fieldError(emailProblem)) &&
-                    "border-red-500 focus-visible:ring-red-500",
-                )}
-              />
-              {emailError || fieldError(emailProblem) ? (
-                <p
-                  id="email-error"
-                  role="alert"
-                  className="text-red-700 text-xs font-bold mt-1"
-                >
-                  {emailError || emailProblem}
-                </p>
-              ) : (
-                <p
-                  id="email-hint"
-                  className="text-[11px] font-bold text-ink/50 mt-1"
-                >
-                  A work email is fine. I only reply; no marketing.
-                </p>
-              )}
-            </div>
-          </div>
-          <div>
-            <label
-              htmlFor="contact-phone"
-              className="text-xs font-black tracking-widest text-ink/70"
-            >
-              PHONE <span className="font-bold text-ink/40">(optional)</span>
-            </label>
-            <Input
-              id="contact-phone"
-              autoComplete="tel"
-              type="tel"
-              placeholder="+91 90000 00000"
-              value={phone}
-              onChange={handlePhoneChange}
-              aria-describedby="phone-hint"
-              className="mt-1 rounded-lg border-2 border-black"
-            />
-            <p
-              id="phone-hint"
-              className="text-[11px] font-bold text-ink/50 mt-1"
-            >
-              Only if you’d like me to call back.
-            </p>
-          </div>
-          <div>
-            <label
-              htmlFor="contact-message"
-              className="text-xs font-black tracking-widest text-ink/70"
-            >
-              MESSAGE *
-            </label>
-            <Textarea
-              id="contact-message"
-              aria-describedby={
-                fieldError(messageProblem)
-                  ? "contact-message-error contact-message-hint"
-                  : "contact-message-hint"
-              }
-              aria-invalid={!!fieldError(messageProblem)}
-              placeholder="Tell me about the project, problem or question you have in mind."
-              rows={5}
-              value={message}
-              onChange={handleMessageChange}
-              required
-              aria-required="true"
-              className={cn(
-                "mt-1 rounded-xl border-2 border-black",
-                fieldError(messageProblem) && "border-red-500 focus-visible:ring-red-500",
-              )}
-            />
-            {fieldError(messageProblem) && (
-              <p id="contact-message-error" className="text-red-700 text-xs font-bold mt-1">
-                {messageProblem}
-              </p>
+        <p className="wb-letter-line">I’m working on</p>
+        <label className="sr-only" htmlFor="letter-message">What you’re working on</label>
+        <textarea
+          id="letter-message"
+          ref={area}
+          rows={3}
+          className="wb-blank wb-blank-area"
+          placeholder="a product problem, an AI workflow, an idea worth building…"
+          value={message}
+          onChange={(e) => {
+            if (e.target.value.length <= MAX_MESSAGE_LENGTH) setMessage(e.target.value);
+            grow(e.target);
+          }}
+          required
+          {...invalid("letter-message")}
+        />
+        <p className="wb-letter-count" aria-live="polite">{message.length} / {MAX_MESSAGE_LENGTH}</p>
+        <p className="wb-letter-line">
+          and would love to{" "}
+          <label className="sr-only" htmlFor="letter-intent">What you’d like to do</label>
+          <select id="letter-intent" className="wb-blank wb-blank-select" value={intent} onChange={(e) => setIntent(e.target.value)}>
+            {INTENTS.map((option) => (
+              <option key={option}>{option}</option>
+            ))}
+          </select>
+          .
+        </p>
+        <p className="wb-letter-line">
+          You can reach me at{" "}
+          <label className="sr-only" htmlFor="letter-email">Your email</label>
+          <input id="letter-email" type="email" inputMode="email" className="wb-blank wb-blank-wide" placeholder="you@company.com" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={100} required {...invalid("letter-email")} />
+          <span className="wb-letter-optional">
+            {" "}or call on{" "}
+            <label className="sr-only" htmlFor="letter-phone">Phone (optional)</label>
+            <input id="letter-phone" type="tel" inputMode="tel" className="wb-blank" placeholder="phone (optional)" autoComplete="tel" value={phone} onChange={(e) => { if (e.target.value === "" || /^[0-9\s+-]+$/.test(e.target.value)) setPhone(e.target.value); }} maxLength={20} />
+          </span>
+          .
+        </p>
+        <p className="wb-letter-line wb-letter-signoff">
+          Warmly,
+          <span className="wb-letter-signature">{name.trim() || "you"}</span>
+        </p>
+        <div id="letter-errors" className="wb-letter-errors" aria-live="polite">
+          {errors.length > 0 && (
+            <ul>
+              {errors.map((problem) => (
+                <li key={problem}>{problem}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <div className="wb-letter-foot">
+          <p className="wb-letter-status" role="status">{deliveryStatus}</p>
+          <button type="submit" className="wb-page-button wb-letter-send" disabled={isSubmitting}>
+            {isSubmitting ? (
+              <>
+                <Loader2 size={16} className="animate-spin" aria-hidden="true" /> Sealing…
+              </>
+            ) : (
+              <>
+                Seal &amp; send <Send size={16} aria-hidden="true" />
+              </>
             )}
-            <p id="contact-message-hint" className="text-xs text-ink/70 mt-1">
-              A little context helps: at least 10 characters.
-            </p>
-            <div className="text-xs font-bold text-ink/60 text-right mt-1">
-              {message.length} / {MAX_MESSAGE_LENGTH}
-            </div>
+          </button>
+        </div>
+      </form>
+      {/* After sending: the letter slips into an envelope and gets a postmark. */}
+      <div className="wb-envelope" aria-hidden={!sentTo}>
+        <div className="wb-envelope-paper" />
+        <div className="wb-envelope-flap" />
+        <div className="wb-postmark">
+          <span>SENT</span>
+          <span>{today}</span>
+          <span>KOLKATA</span>
+        </div>
+        {sentTo && (
+          <div className="wb-envelope-note" role="status">
+            <strong>Thanks, {sentTo}.</strong>
+            <span>Your letter is on its way. I’ll reply by email.</span>
+            <button type="button" className="wb-inline-link" onClick={writeAnother}>
+              Write another letter
+            </button>
           </div>
-
-          <div className="flex justify-end pt-4">
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="wb-page-button wb-contact-submit"
-              >
-                {isSubmitting ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Sending...
-                  </>
-                ) : (
-                  <>
-                    Send message <ArrowRight className="w-4 h-4" />
-                  </>
-                )}
-              </button>
-          </div>
-          <p
-            role="status"
-            aria-live="polite"
-            className="text-sm font-medium text-ink"
-          >
-            {deliveryStatus}
-          </p>
-        </form>
+        )}
       </div>
     </div>
   );

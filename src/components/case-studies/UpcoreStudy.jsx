@@ -77,7 +77,7 @@ export default function UpcoreStudy({ study }) {
               <span className="text-lemon text-xs font-bold">0{i + 1}</span>
               <p className="font-display font-bold mt-3 flex items-center justify-between gap-2 text-white">
                 {step}
-                <ArrowRight size={17} className="shrink-0" aria-hidden="true" />
+                <ArrowRight size={16} className="shrink-0" aria-hidden="true" />
               </p>
             </li>
           ))}
@@ -150,7 +150,7 @@ export default function UpcoreStudy({ study }) {
         className="inline-flex items-center gap-2 font-bold mt-8 hover:underline"
       >
         {content.relatedLabel}
-        <ArrowRight size={17} />
+        <ArrowRight size={16} />
       </Link>
     </motion.article>
   );

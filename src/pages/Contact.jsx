@@ -6,11 +6,11 @@ import {
   Mail,
   Linkedin,
   Github,
-  AtSign,
   MessageSquare,
   MapPin,
 } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
+import XLogo from "@/components/icons/XLogo";
 import { openScheduleBooking } from "@/utils/openCalendar";
 const ContactForm = React.lazy(
   () => import("@/components/contact/ContactForm"),
@@ -31,7 +31,7 @@ const links = [
     tone: "sage",
   },
   {
-    icon: AtSign,
+    icon: XLogo,
     label: "Follow on X",
     detail: "Notes on products and building",
     href: "https://x.com/saswatasg",
@@ -63,7 +63,7 @@ export default function Contact() {
               Bring the context. We’ll find the conversation.
             </p>
             <span className="wb-location">
-              <MapPin size={15} /> Kolkata, India · IST
+              <MapPin size={16} /> Kolkata, India · IST
             </span>
           </div>
           <div
@@ -72,7 +72,7 @@ export default function Contact() {
           >
             <span className="wb-label">INCOMING / A NEW POSSIBILITY</span>
             <div className="wb-art-message">
-              <MessageSquare size={30} />
+              <MessageSquare size={24} />
               <strong>“I have an idea…”</strong>
             </div>
             <div className="wb-art-reply">
@@ -80,7 +80,7 @@ export default function Contact() {
               <strong>Let’s make it clearer.</strong>
             </div>
             <div className="wb-art-envelope">
-              <Mail size={78} strokeWidth={1.3} />
+              <Mail size={78} />
               <span>
                 YOUR CONTEXT
                 <br />
@@ -89,76 +89,54 @@ export default function Contact() {
             </div>
           </div>
         </header>
-        <section
-          className="wb-booking-invite"
-          aria-labelledby="contact-booking"
-        >
-          <div className="wb-invite-icon">
-            <CalendarDays size={30} />
-          </div>
-          <div>
-            <span className="wb-label">PREFER A CONVERSATION?</span>
-            <h2 id="contact-booking">Meet Saswata.</h2>
-            <p>
-              Choose a time that works for you. The calendar opens right here.
-            </p>
-          </div>
-          <button className="wb-page-button" onClick={openScheduleBooking}>
-            Book an appointment <ArrowUpRight size={18} />
-          </button>
-        </section>
-        <div className="wb-contact-main">
-          <section aria-label="Send a message">
+        <div className="wb-contact-desk">
+          <section aria-label="Write a letter">
             <Suspense
               fallback={
-                <div
-                  className="wb-surface h-96"
-                  aria-label="Loading contact form"
-                />
+                <div className="wb-letter wb-letter-loading" aria-label="Loading the letter" />
               }
             >
               <ContactForm />
             </Suspense>
           </section>
-          <aside className="wb-contact-paths">
-            <div className="wb-contact-paths-heading">
-              <span className="wb-label">OR TAKE A DIFFERENT ROUTE</span>
-              <h2>Find me here.</h2>
+          {/* The other ways to reach me, written on the back of a postcard. */}
+          <aside className="wb-postcard" aria-labelledby="postcard-title">
+            <div className="wb-postcard-stamp" aria-hidden="true">
+              <span>KOL</span>
+              <strong>IST</strong>
             </div>
-            <a
-              className="wb-connect-link wb-tone-gold"
-              href="mailto:saswatasg@gmail.com"
-            >
-              <span className="wb-connect-icon">
-                <Mail size={25} />
-              </span>
-              <span>
-                <strong>Email me directly</strong>
-                <small>saswatasg@gmail.com</small>
-              </span>
-              <ArrowUpRight size={19} />
-            </a>
-            {links.map(({ icon: Icon, label, detail, href, tone }) => (
-              <a
-                key={label}
-                className={`wb-connect-link wb-tone-${tone}`}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span className="wb-connect-icon">
-                  <Icon size={25} />
-                </span>
-                <span>
-                  <strong>{label}</strong>
-                  <small>{detail}</small>
-                </span>
-                <ArrowUpRight size={19} />
-              </a>
-            ))}
-            <Link className="wb-contact-explore" to="/work">
-              Want some context first? Explore the work{" "}
-              <ArrowUpRight size={16} />
+            <p className="wb-label">OR TAKE A DIFFERENT ROUTE</p>
+            <h2 id="postcard-title">Prefer to talk?</h2>
+            <p className="wb-postcard-text">
+              Choose a time that works for you. The calendar opens right here.
+            </p>
+            <button type="button" className="wb-page-button" onClick={openScheduleBooking}>
+              <CalendarDays size={16} aria-hidden="true" /> Book a time
+            </button>
+            <ul className="wb-postcard-lines">
+              <li>
+                <a href="mailto:saswatasg@gmail.com">
+                  <Mail size={20} aria-hidden="true" />
+                  <span>
+                    <strong>Email</strong>
+                    <small>saswatasg@gmail.com</small>
+                  </span>
+                </a>
+              </li>
+              {links.map(({ icon: Icon, label, detail, href }) => (
+                <li key={label}>
+                  <a href={href} target="_blank" rel="noopener noreferrer me">
+                    <Icon size={20} aria-hidden="true" />
+                    <span>
+                      <strong>{label}</strong>
+                      <small>{detail}</small>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <Link className="wb-inline-link wb-postcard-more" to="/work">
+              Want some context first? Explore the work <ArrowUpRight size={16} />
             </Link>
           </aside>
         </div>

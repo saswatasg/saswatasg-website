@@ -3122,3 +3122,63 @@
     background-color: rgba(245, 242, 236, 0.5);
   }
 }
+
+/* Experience: the remaining outcomes open in place (a native disclosure). */
+.workbench-shell .wb-role-more summary {
+  list-style: none;
+  cursor: pointer;
+}
+.workbench-shell .wb-role-more summary::-webkit-details-marker {
+  display: none;
+}
+.workbench-shell .wb-role-more summary::after {
+  content: " +";
+}
+.workbench-shell .wb-role-more[open] summary::after {
+  content: " −";
+}
+.workbench-shell .wb-role-more .wb-role-points {
+  margin-top: 12px;
+}
+
+/* About portrait: the photo bleeds past the frame's sides, like the hero
+   polaroid, so the frame (not the photo's own edge) crops the shoulders. */
+.workbench-shell .wb-about-new .wb-about-person-art {
+  padding: 24px 0 0;
+}
+.workbench-shell .wb-about-person-art img {
+  width: 112%;
+  max-width: none;
+  margin-left: -6%;
+}
+
+/* Header brand: a monogram mark in place of a house icon. */
+.workbench-shell .wb-brand-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: #0a0a0a;
+  color: #f2c85b;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* Floating controls never share a corner: "On this page" sits bottom-left,
+   the AI guide bottom-right. */
+.workbench-shell .wb-page-outline {
+  left: 24px;
+  right: auto;
+}
+@media (max-width: 760px) {
+  .workbench-shell .wb-page-outline {
+    left: 16px;
+    right: auto;
+    bottom: 16px;
+    max-width: calc(100vw - 112px);
+  }
+}

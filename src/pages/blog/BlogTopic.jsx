@@ -74,7 +74,7 @@ export default function BlogTopic() {
                 <li key={cs.to}>
                   <Link to={cs.to}>
                     {cs.label}
-                    <ArrowUpRight size={15} aria-hidden="true" />
+                    <ArrowUpRight size={16} aria-hidden="true" />
                   </Link>
                 </li>
               ))}

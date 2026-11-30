@@ -1,88 +1,15 @@
 /* ==========================================================================
-   One transition language for the whole site: sheets of paper.
-   - Home: every section is a sheet. Each slides over the previous one with a
-     rounded, inked top edge, and the covered sheet recedes (useSheetStack).
-   - Every page: the closing note (PageEnd) and the footer arrive the same
-     way, as rounded sheets laid over the page.
+   Shared page furniture: the closing note (PageEnd), the footer, live site
+   previews, the recommendations wall and a few home-section details.
    ========================================================================== */
 :root {
   --sheet-radius: 36px;
   --sheet-shadow: 0 -22px 44px -30px rgba(10, 10, 10, 0.55);
 }
 
-/* ---------- Home stack ---------- */
-.workbench-shell .wb-stack {
-  counter-reset: sheet;
-}
-.workbench-shell .wb-stack > * {
-  position: relative;
-  background-color: var(--wb-paper);
-  counter-increment: sheet;
-}
-.workbench-shell .wb-stack > * + * {
-  margin-top: calc(var(--sheet-radius) * -1);
-  border-top: var(--wb-border);
-  border-radius: var(--sheet-radius) var(--sheet-radius) 0 0;
-  box-shadow: var(--sheet-shadow);
-}
-/* A numbered tab on each sheet's top edge, like a file divider. */
-.workbench-shell .wb-stack > * + *::before {
-  content: counter(sheet, decimal-leading-zero) " / 06";
-  position: absolute;
-  top: -13px;
-  left: clamp(20px, 5vw, 72px);
-  z-index: 3;
-  padding: 4px 10px;
-  border: var(--wb-border);
-  border-radius: 999px;
-  background: var(--wb-paper);
-  color: var(--wb-ink);
-  font-family: var(--font-text, Inter, sans-serif);
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 0.14em;
-  line-height: 1.2;
-}
-/* The hero's selected-work sheet already carries its own top border. */
-.workbench-shell .wb-stack > .wb-work-sheet {
-  box-shadow: var(--sheet-shadow);
-}
-
-/* Stacked: sheets pin when their bottom meets the screen's bottom edge. */
-.workbench-shell .wb-stack.is-stacked > * {
-  position: sticky;
-  top: min(0px, calc(100vh - var(--sheet-h, 100vh)));
-  transform-origin: 50% 100%;
-  transform: scale(calc(1 - var(--cover, 0) * 0.04));
-  will-change: transform;
-}
-/* The covered sheet dims under an ink wash (opacity would let the sheets
-   beneath show through). */
-.workbench-shell .wb-stack.is-stacked > *::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  border-radius: inherit;
-  background: var(--wb-ink);
-  opacity: calc(var(--cover, 0) * 0.28);
-  pointer-events: none;
-}
-/* Two sheets deep, a sheet can never be seen, so it stops painting. */
-.workbench-shell .wb-stack.is-stacked > [data-buried] {
-  visibility: hidden;
-}
-@supports (height: 100svh) {
-  .workbench-shell .wb-stack.is-stacked > * {
-    top: min(0px, calc(100svh - var(--sheet-h, 100svh)));
-  }
-}
-.workbench-shell .wb-stack.is-stacked > *:last-child {
-  transform: none;
-  will-change: auto;
-}
-.workbench-shell .wb-stack.is-stacked > *:last-child::after {
-  content: none;
+/* Holds the page's place while its code loads (rare: links prefetch). */
+.wb-page-loading {
+  min-height: 70vh;
 }
 
 /* ---------- Every page: closing note and footer arrive as sheets ---------- */
@@ -446,20 +373,114 @@
   opacity: 0.35;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .workbench-shell .wb-stack.is-stacked > * {
-    position: relative;
-    transform: none;
-    opacity: 1;
-  }
-}
-
 @media (max-width: 640px) {
   :root {
     --sheet-radius: 24px;
   }
-  .workbench-shell .wb-stack > * + *::before {
-    top: -12px;
-    left: 20px;
+}
+
+/* ---------- Recommendations: the highlighted sentence, full text on demand ---------- */
+.workbench-shell .wb-recs-wall {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: stretch;
+}
+.workbench-shell .wb-recs-wall > .wb-rec {
+  grid-column: span 2;
+  background: var(--wb-rec-tone);
+}
+.workbench-shell .wb-recs-wall > .wb-rec:nth-child(n + 4) {
+  grid-column: span 3;
+}
+.workbench-shell .wb-rec .wb-rec-relation {
+  background: #fff;
+}
+.workbench-shell .wb-rec-quote p {
+  font-family: var(--font-display, Satoshi, sans-serif);
+  font-size: clamp(19px, 1.6vw, 22px);
+  font-weight: 800;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+  color: var(--wb-ink);
+}
+.workbench-shell .wb-rec-quote .wb-rec-mark {
+  background: linear-gradient(transparent 60%, rgba(255, 255, 255, 0.85) 60%);
+  font-weight: 800;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.workbench-shell .wb-rec figcaption {
+  margin-top: auto;
+}
+.workbench-shell .wb-rec .wb-rec-initials {
+  background: #fff;
+}
+.wb-rec-full {
+  border-top: 1.5px dashed rgba(10, 10, 10, 0.25);
+  padding-top: 12px;
+}
+.wb-rec-full summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--wb-ink);
+}
+.wb-rec-full summary::-webkit-details-marker {
+  display: none;
+}
+.wb-rec-full summary::after {
+  content: "+";
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: var(--wb-border);
+  border-radius: 50%;
+  background: #fff;
+  font-size: 14px;
+  line-height: 1;
+}
+.wb-rec-full[open] summary::after {
+  content: "−";
+}
+.wb-rec-full summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.wb-rec-full > div {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+.wb-rec-full p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(10, 10, 10, 0.82);
+}
+@media (max-width: 960px) {
+  .workbench-shell .wb-recs-wall > .wb-rec,
+  .workbench-shell .wb-recs-wall > .wb-rec:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+  .workbench-shell .wb-recs-wall > .wb-rec:first-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 640px) {
+  .workbench-shell .wb-recs-wall > .wb-rec,
+  .workbench-shell .wb-recs-wall > .wb-rec:nth-child(n + 4),
+  .workbench-shell .wb-recs-wall > .wb-rec:first-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 640px) {
+  /* Long relation labels wrap on phones; a soft box reads better than a pill. */
+  .workbench-shell .wb-rec .wb-rec-relation {
+    border-radius: 10px;
+    line-height: 1.5;
   }
 }

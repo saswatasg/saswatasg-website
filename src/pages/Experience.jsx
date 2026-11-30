@@ -1,25 +1,5 @@
-import { useState } from "react";
-import { useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import PageHeader, { PageEnd } from "@/components/workbench/PageHeader";
-import {
-  Map,
-  Target,
-  Workflow,
-  Search,
-  FileText,
-  BarChart2,
-  Bell,
-  TrendingUp,
-  DollarSign,
-  Route,
-  Mail,
-  Settings,
-  Users,
-  Award,
-  CheckCircle2,
-} from "lucide-react";
-import CareerTimeline from "@/components/workbench/CareerTimeline";
 import PageMeta from "@/components/PageMeta";
 
 const roles = [
@@ -40,46 +20,37 @@ const roles = [
     achievements: [
       {
         text: "Defined solutions and managed end-to-end delivery for 23+ clients.",
-        icon: <Target className="w-4 h-4" />,
         metric: "23+ clients",
       },
       {
         text: "Turned a 500+ response research survey into prioritized agentic AI opportunities.",
-        icon: <Search className="w-4 h-4" />,
         metric: "500+ survey",
       },
       {
         text: "Ran discovery with 20+ prospective enterprise clients across 12 verticals to identify high-impact AI opportunities.",
-        icon: <Map className="w-4 h-4" />,
         metric: "20+",
       },
       {
         text: "Overhauled the webinar sales engine with a full-funnel landing page and email sequence; registrations reached 478 sign-ups a month, up 51% from baseline.",
-        icon: <Target className="w-4 h-4" />,
         metric: "+51%",
       },
       {
         text: "Transitioned enterprise outreach from manual LinkedIn prospecting to data-driven outbounding with lead scoring and capacity planning for 3 BDRs, cutting cost-to-book by 36%.",
-        icon: <DollarSign className="w-4 h-4" />,
         metric: "-36%",
       },
       {
         text: "Built and stress-tested guardrails for AI sales conversations: five of five assertions passed across three test cases, versus a 40% baseline. A small evaluation set, not a production reliability rate.",
-        icon: <CheckCircle2 className="w-4 h-4" />,
         metric: "5 assertions",
       },
       {
         text: "Produced a 16-page 'State of AI Agents' report covering market sizing, tooling landscape, adoption maturity curve, and 8+ case studies across industries.",
-        icon: <FileText className="w-4 h-4" />,
         metric: "16 pages",
       },
       {
         text: "Built revenue model and pricing strategy for AI agent services.",
-        icon: <DollarSign className="w-4 h-4" />,
       },
       {
         text: "Built market intelligence across verticals, tracking agentic AI tooling, competitor positioning and industry-specific automation trends.",
-        icon: <Workflow className="w-4 h-4" />,
       },
     ],
     caseStudies: [
@@ -114,31 +85,25 @@ const roles = [
     achievements: [
       {
         text: "Uncovered a 17:1 E-Way Bill adoption gap between Tally and LiveKeeping; secured a cross-functional investigation through executive reporting.",
-        icon: <Search className="w-4 h-4" />,
         metric: "17:1 ratio",
       },
       {
         text: "Identified a 19:1 E-Invoice adoption gap and brought the evidence into executive reporting.",
-        icon: <FileText className="w-4 h-4" />,
         metric: "19:1",
       },
       {
         text: "Deployed daily reporting across Kibana, MongoDB and GA4, saving 16+ hours of manual reporting work per week.",
-        icon: <BarChart2 className="w-4 h-4" />,
       },
       {
         text: "Analysed 100K+ API logs and classified preventable failures, helping reduce compliance-document rejection rates by 58%.",
-        icon: <CheckCircle2 className="w-4 h-4" />,
         metric: "−58% rejections",
       },
       {
         text: "Revived Pro+ Send Greetings with contextual guidance, behavioural notifications and image AI; reported engagement increased 168% in six weeks.",
-        icon: <TrendingUp className="w-4 h-4" />,
         metric: "+168% engagement",
       },
       {
         text: "Led a company-wide notification strategy overhaul covering all user segments, plan tiers, renewal journeys, and conflict resolution logic across the complete product suite.",
-        icon: <Bell className="w-4 h-4" />,
       },
     ],
     caseStudies: [
@@ -171,47 +136,38 @@ const roles = [
     achievements: [
       {
         text: "Redesigned landing flows: bounce rate dropped from 41.04% to 32.54%",
-        icon: <TrendingUp className="w-4 h-4" />,
         metric: "-20.7%",
       },
       {
         text: "Improved lead-form UX and CTAs: conversion rose from 2.14% to 4.40%.",
-        icon: <Target className="w-4 h-4" />,
         metric: "+105%",
       },
       {
         text: "Reduced checkout abandonment by 26% (73.1% → 53.9%)",
-        icon: <DollarSign className="w-4 h-4" />,
         metric: "–26%",
       },
       {
         text: "Reduced cart abandonment separately from 84.53% to 68.08%, informed by 2,000+ drop-off sessions. Recovery was modelled, not booked revenue.",
-        icon: <TrendingUp className="w-4 h-4" />,
         metric: "−16.45 points",
       },
       {
         text: "Built CRM routing and SLA workflows; reported close rate moved from 58.45% to 71.63%",
-        icon: <Route className="w-4 h-4" />,
         metric: "71.63%",
       },
       {
         text: "Configured pricing tools for 118 SKUs: add-to-cart rate up 18.17%, with a modelled $32K/month uplift",
-        icon: <Settings className="w-4 h-4" />,
         metric: "Modelled $32K",
       },
       {
         text: "Shipped five pricing calculators: custom orders up 34%, with a modelled $152K/month uplift",
-        icon: <Target className="w-4 h-4" />,
         metric: "Modelled $152K",
       },
       {
         text: "Built Salesforce lifecycle journeys, with a modelled $113K/month uplift",
-        icon: <Mail className="w-4 h-4" />,
         metric: "Modelled $113K",
       },
       {
         text: "Shipped 70+ product changes collaborating with design, engineering, and sales teams.",
-        icon: <Users className="w-4 h-4" />,
         metric: "70+",
       },
     ],
@@ -233,12 +189,10 @@ const roles = [
     achievements: [
       {
         text: "Caffena Coffee, Delhi: rebuilt the coffee brand’s acquisition funnel; monthly revenue rose from ₹1.62L to ₹5.78L (+257%) in three months.",
-        icon: <TrendingUp className="w-4 h-4" />,
         metric: "+257%",
       },
       {
         text: "Diwan Plywood, Jaipur: a lead-generation engine producing 478–523 qualified leads a month at ₹277–293 per lead.",
-        icon: <Target className="w-4 h-4" />,
         metric: "478–523 leads/mo",
       },
     ],
@@ -256,16 +210,13 @@ const earlierRoles = [
     achievements: [
       {
         text: "Boosted enrollments by 24% and sales by 154.5%",
-        icon: <TrendingUp className="w-4 h-4" />,
         metric: "+24% / +154%",
       },
       {
         text: "Reduced customer acquisition cost through market and competitor research",
-        icon: <Target className="w-4 h-4" />,
       },
       {
         text: "Awarded Certificate of Excellence for impact",
-        icon: <Award className="w-4 h-4" />,
       },
     ],
   },
@@ -280,12 +231,10 @@ const earlierRoles = [
     achievements: [
       {
         text: "Ran Meta campaigns: traffic up 122%, engagement up 158%",
-        icon: <TrendingUp className="w-4 h-4" />,
         metric: "122% / 158%",
       },
       {
         text: "Designed creatives for social media and awareness events",
-        icon: <Settings className="w-4 h-4" />,
       },
     ],
   },
@@ -299,12 +248,10 @@ const earlierRoles = [
     achievements: [
       {
         text: "Completed 58+ projects for events and commercial work",
-        icon: <CheckCircle2 className="w-4 h-4" />,
         metric: "58+",
       },
       {
         text: "Led a 6-person creative team delivering high-quality results",
-        icon: <Users className="w-4 h-4" />,
       },
     ],
   },
@@ -321,9 +268,9 @@ function Experience() {
           title="A journey from questions to outcomes."
           description="Enterprise AI at Upcore Technologies, B2B SaaS at LiveKeeping, commerce at Sierra Living Concepts, and the consulting and creative work around them."
         />
-        <CareerTimeline roles={roles} />
         <div className="wb-section-title">
-          <h2>The work behind the timeline.</h2>
+          <h2>Product roles, newest first.</h2>
+          <span>Three outcomes each; open a role for the rest</span>
         </div>
         <div className="wb-timeline">
           {roles.map((role, index) => (
@@ -349,9 +296,12 @@ function Experience() {
     </>
   );
 }
+// One card per role: dates and title on the left, the context and three
+// outcomes on the right. The remaining outcomes open in place and stay in
+// the page's HTML either way.
 function RoleCard({ role, index }) {
-  const [expanded, setExpanded] = useState(false);
-  const reduced = useReducedMotion();
+  const shown = role.achievements.slice(0, 3);
+  const more = role.achievements.slice(3);
   return (
     <article
       id={`experience-${index}`}
@@ -364,62 +314,44 @@ function RoleCard({ role, index }) {
         <span>{role.type}</span>
       </header>
       <div>
-        {(expanded || role.achievements.length <= 3) && (
-          <p className="wb-role-context">{role.context}</p>
-        )}
-        <ul id={`role-points-${index}`} className="wb-role-points">
-          {role.achievements.slice(0, expanded ? undefined : 3).map((a, i) => (
-            <li key={i}>
-              <p>{a.text}</p>
-              {a.metric && (expanded || role.achievements.length <= 3) && (
-                <span className="wb-role-metric">{a.metric}</span>
-              )}
-            </li>
+        {role.context && <p className="wb-role-context">{role.context}</p>}
+        <ul className="wb-role-points">
+          {shown.map((a) => (
+            <RolePoint key={a.text} point={a} />
           ))}
         </ul>
-        {role.achievements.length > 3 && (
-          <button
-            className="wb-role-expand"
-            aria-expanded={expanded}
-            aria-controls={`role-points-${index}`}
-            onClick={() => {
-              setExpanded((value) => !value);
-              if (expanded)
-                requestAnimationFrame(() =>
-                  document
-                    .getElementById(`experience-${index}`)
-                    ?.scrollIntoView({
-                      block: "start",
-                      behavior: reduced ? "auto" : "smooth",
-                    }),
-                );
-            }}
-          >
-            {expanded
-              ? "Show less"
-              : `Show more · ${role.achievements.length - 3} ${role.achievements.length - 3 === 1 ? "more point" : "more points"}`}{" "}
-            <span aria-hidden="true">{expanded ? "−" : "+"}</span>
-          </button>
+        {more.length > 0 && (
+          <details className="wb-role-more">
+            <summary className="wb-role-expand">
+              {more.length} more {more.length === 1 ? "outcome" : "outcomes"}
+            </summary>
+            <ul className="wb-role-points">
+              {more.map((a) => (
+                <RolePoint key={a.text} point={a} />
+              ))}
+            </ul>
+          </details>
         )}
         {role.caseStudies && (
-          <nav
-            aria-label={`${role.company} related work`}
-            className="wb-role-links"
-          >
-            {role.caseStudies
-              .slice(
-                0,
-                expanded || role.achievements.length <= 3 ? undefined : 1,
-              )
-              .map((cs) => (
-                <Link key={cs.to} to={cs.to}>
-                  {cs.label} ↗
-                </Link>
-              ))}
+          <nav aria-label={`${role.company} related work`} className="wb-role-links">
+            {role.caseStudies.map((cs) => (
+              <Link key={cs.to} to={cs.to}>
+                {cs.label} ↗
+              </Link>
+            ))}
           </nav>
         )}
       </div>
     </article>
+  );
+}
+
+function RolePoint({ point }) {
+  return (
+    <li>
+      <p>{point.text}</p>
+      {point.metric && <span className="wb-role-metric">{point.metric}</span>}
+    </li>
   );
 }
 export default Experience;

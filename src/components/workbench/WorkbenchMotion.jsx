@@ -39,11 +39,14 @@ export default function WorkbenchMotion() {
   }, [location.pathname, reading]);
   return (
     <>
-      <motion.div
-        className="wb-reading-progress"
-        style={{ scaleX: reduced ? scrollYProgress : progress }}
-        aria-hidden="true"
-      />
+      {/* Only long reads get a progress line. */}
+      {reading && (
+        <motion.div
+          className="wb-reading-progress"
+          style={{ scaleX: reduced ? scrollYProgress : progress }}
+          aria-hidden="true"
+        />
+      )}
       {reading && headings.length > 0 && (
         <details className="wb-page-outline" key={location.pathname}>
           <summary>
@@ -63,7 +66,7 @@ export default function WorkbenchMotion() {
               </a>
             ))}
             <a href="#main-content">
-              <ArrowUp size={14} />
+              <ArrowUp size={16} />
               Back to top
             </a>
           </nav>

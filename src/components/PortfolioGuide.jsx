@@ -179,7 +179,7 @@ export default function PortfolioGuide() {
               <button onClick={() => changeOpen(true)}>
                 Curious how these ideas became real work?
                 <span>
-                  Ask the AI guide <ArrowUpRight size={14} />
+                  Ask the AI guide <ArrowUpRight size={16} />
                 </span>
               </button>
               <button
@@ -190,7 +190,7 @@ export default function PortfolioGuide() {
                   setQuiet(true);
                 }}
               >
-                <X size={14} />
+                <X size={16} />
               </button>
             </motion.div>
           )}
@@ -251,7 +251,7 @@ export default function PortfolioGuide() {
                 setInput("");
               }}
             >
-              <RotateCcw size={14} />
+              <RotateCcw size={16} />
             </button>
             <button
               aria-pressed={quiet}
@@ -285,7 +285,7 @@ export default function PortfolioGuide() {
                       .map((link) => (
                         <Link key={link.url} to={link.url}>
                           {link.label}
-                          <ArrowUpRight size={13} />
+                          <ArrowUpRight size={16} />
                         </Link>
                       ))}
                   </nav>
@@ -297,7 +297,7 @@ export default function PortfolioGuide() {
                 {questions.map((question) => (
                   <button key={question} onClick={() => send(question)}>
                     {question}
-                    <ArrowUpRight size={14} />
+                    <ArrowUpRight size={16} />
                   </button>
                 ))}
               </div>
@@ -338,7 +338,7 @@ export default function PortfolioGuide() {
               autoComplete="off"
             />
             <button disabled={busy || !input.trim()} aria-label="Send question">
-              <Send size={19} />
+              <Send size={20} />
             </button>
           </form>
           <p className="guide-disclosure">

@@ -73,7 +73,7 @@ export default function LivePreview({ name, priority = false }) {
           />
         </picture>
         <span className="wb-live-visit" aria-hidden="true">
-          Visit {host} <ArrowUpRight size={15} />
+          Visit {host} <ArrowUpRight size={16} />
         </span>
       </span>
     </a>

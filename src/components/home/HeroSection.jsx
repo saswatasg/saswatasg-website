@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, ArrowDown, Calendar } from "lucide-react";
+import { ArrowUpRight, Calendar } from "lucide-react";
 import { openScheduleBooking } from "@/utils/openCalendar";
 import { trackEvent } from "@/utils/analytics";
 import ImpactEvidence from "./ImpactEvidence";
@@ -8,9 +8,82 @@ import BuildsBento from "./BuildsBento";
 import { PositionCard, ProofCard } from "./HeroCards";
 import PortraitImage from "@/components/PortraitImage";
 
-// The hero is the first sheet of the home page's paper stack (Home.jsx):
-// as the next sheet slides over it, useSheetStack makes it recede.
+const WORDMARK = "SASWATA".split("");
+
+// Results and places that run along the ticker under the hero. Every figure
+// here also appears, with its context, in a case study or on /builds.
+const TICKER = [
+  "Upcore Technologies",
+  "23+ clients, discovery to delivery",
+  "LiveKeeping (IndiaMART)",
+  "17:1 adoption gap surfaced",
+  "Sierra Living Concepts",
+  "Checkout abandonment 73% → 54%",
+  "480K sessions analysed",
+  "Webinar sign-ups +51%",
+  "DhanPlan · 400+ monthly users",
+  "Meldstead · 180+ beta users",
+];
+
+function Ticker() {
+  const items = (copy) =>
+    TICKER.map((item) => (
+      <li key={`${copy}-${item}`}>
+        <span>{item}</span>
+        <i aria-hidden="true" />
+      </li>
+    ));
+  return (
+    <div className="wb-ticker" role="region" aria-label="Highlights">
+      <div className="wb-ticker-track">
+        <ul>{items("a")}</ul>
+        <ul aria-hidden="true">{items("b")}</ul>
+      </div>
+    </div>
+  );
+}
+
+// The polaroid leans a few degrees toward the pointer. Only for a mouse or
+// trackpad, and never with reduced motion.
+function usePortraitTilt(stage) {
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return undefined;
+    const ok = window.matchMedia(
+      "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (min-width: 900px)",
+    );
+    if (!ok.matches) return undefined;
+    const hero = el.closest(".wb-hero");
+    let frame = 0;
+    const move = (event) => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const box = el.getBoundingClientRect();
+        const x = (event.clientX - (box.left + box.width / 2)) / window.innerWidth;
+        const y = (event.clientY - (box.top + box.height / 2)) / window.innerHeight;
+        el.style.setProperty("--tilt-x", `${(x * 10).toFixed(2)}deg`);
+        el.style.setProperty("--tilt-y", `${(-y * 8).toFixed(2)}deg`);
+      });
+    };
+    const reset = () => {
+      el.style.setProperty("--tilt-x", "0deg");
+      el.style.setProperty("--tilt-y", "0deg");
+    };
+    hero.addEventListener("pointermove", move, { passive: true });
+    hero.addEventListener("pointerleave", reset);
+    return () => {
+      cancelAnimationFrame(frame);
+      hero.removeEventListener("pointermove", move);
+      hero.removeEventListener("pointerleave", reset);
+    };
+  }, [stage]);
+}
+
+// The hero: name, positioning, portrait and the three numbers that prove it.
 export default function HeroSection() {
+  const stage = useRef(null);
+  usePortraitTilt(stage);
   return (
     <>
         <section className="wb-hero" aria-label="Meet Saswata">
@@ -18,16 +91,18 @@ export default function HeroSection() {
             <div className="wb-hero-sheet" />
           </div>
           <div className="wb-hero-inner">
-            <div className="wb-edition">
-              <span>PRODUCT MANAGER</span>
-              <span>ENTERPRISE AI / SAAS / COMMERCE</span>
-            </div>
             <div className="wb-masthead">
               <h1>
-                <span>SASWATA</span>
+                {/* Letters settle in on load and lift on hover (motion-polish.css). */}
+                <span className="wb-wordmark" aria-hidden="true">
+                  {WORDMARK.map((letter, i) => (
+                    <span key={i} className="wb-wm-letter" style={{ "--i": i }}>
+                      {letter}
+                    </span>
+                  ))}
+                </span>
                 <span className="sr-only">
-                  {" "}
-                  S. Sengupta, Product Manager, AI &amp; Growth
+                  Saswata S. Sengupta, Product Manager, AI &amp; Growth
                 </span>
               </h1>
             </div>
@@ -61,7 +136,7 @@ export default function HeroSection() {
                 </div>
                 <ProofCard className="wb-proof-mobile" />
               </div>
-              <div className="wb-portrait-stage">
+              <div className="wb-portrait-stage" ref={stage}>
                 <figure className="wb-editorial-portrait">
                   <div className="wb-portrait-photo">
                     <span className="wb-portrait-disc" aria-hidden="true" />
@@ -71,24 +146,17 @@ export default function HeroSection() {
                     />
                   </div>
                   <figcaption>
-                    <span>SASWATA S. SENGUPTA</span>
-                    <span>BASED IN KOLKATA ↗</span>
+                    <span>BASED IN KOLKATA, INDIA</span>
                   </figcaption>
                 </figure>
-                <span className="wb-portrait-tag">
-                  Curiosity → clarity → shipped.
-                </span>
               </div>
               <div className="wb-hero-right">
                 <ProofCard />
               </div>
             </div>
-            <a href="#impact" className="wb-scroll-cue">
-              <ArrowDown size={16} />
-              <span>THE PROOF IS BELOW</span>
-            </a>
           </div>
         </section>
+        <Ticker />
         <div id="impact" className="wb-work-sheet">
           <ImpactEvidence />
         </div>

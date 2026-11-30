@@ -1257,3 +1257,1051 @@
   min-height: 44px;
   align-items: center;
 }
+
+/* ---------- Work: the full index, like a book's table of contents ---------- */
+.wb-work-index {
+  margin-top: 64px;
+}
+.wb-index-group {
+  margin-top: 36px;
+}
+.wb-index-group > .wb-label {
+  display: block;
+  padding-bottom: 10px;
+  border-bottom: var(--wb-border, 2px solid #0a0a0a);
+}
+.wb-index-list li + li {
+  border-top: 1.5px dashed rgba(10, 10, 10, 0.22);
+}
+.wb-index-row {
+  display: grid;
+  gap: 6px;
+  padding: 16px 12px;
+  margin: 0 -12px;
+  border-radius: 12px;
+  color: var(--wb-ink, #0a0a0a);
+  transition: background 0.2s;
+}
+a.wb-index-row:hover {
+  background: var(--wb-gold, #eee3bd);
+}
+.wb-index-line {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.wb-index-title {
+  font-family: var(--font-display, Satoshi, sans-serif);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.wb-index-kind {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 2px 8px;
+  border: 1.5px solid var(--wb-ink, #0a0a0a);
+  border-radius: 999px;
+  background: #fff;
+  font-family: var(--font-text, Inter, sans-serif);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: 3px;
+}
+.wb-index-leader {
+  flex: 1 1 24px;
+  min-width: 24px;
+  border-bottom: 2px dotted rgba(10, 10, 10, 0.35);
+  transform: translateY(-4px);
+}
+.wb-index-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 1 auto;
+  max-width: 45%;
+  font-family: var(--font-text, Inter, sans-serif);
+  font-size: 14px;
+  font-weight: 800;
+  text-align: right;
+}
+.wb-index-value svg {
+  flex: none;
+  transition: transform 0.2s;
+}
+a.wb-index-row:hover .wb-index-value svg {
+  transform: translate(2px, -2px);
+}
+.wb-index-desc {
+  max-width: 760px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(10, 10, 10, 0.7);
+}
+@media (max-width: 640px) {
+  .wb-index-line {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .wb-index-leader {
+    display: none;
+  }
+  .wb-index-value {
+    max-width: none;
+    width: 100%;
+    text-align: left;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wb-index-row,
+  .wb-index-value svg {
+    transition: none;
+  }
+}
+
+/* ---------- About: a board of facts ---------- */
+.wb-facts {
+  margin-top: 72px;
+}
+.wb-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: row dense;
+  gap: 20px;
+  margin-top: 28px;
+}
+.wb-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+}
+.wb-fact.is-wide {
+  grid-column: span 2;
+  padding: 28px;
+}
+.wb-fact-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+.wb-fact-big {
+  font-family: var(--font-display, Satoshi, sans-serif);
+  font-size: clamp(40px, 4vw, 56px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.wb-fact h3 {
+  font-family: var(--font-display, Satoshi, sans-serif);
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+.wb-fact.is-wide h3 {
+  font-size: clamp(22px, 2.2vw, 28px);
+}
+.wb-fact p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(10, 10, 10, 0.78);
+}
+.wb-fact.is-wide p {
+  font-size: 15px;
+}
+.wb-fact .wb-fact-proof {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--wb-ink, #0a0a0a);
+}
+.wb-fact .wb-inline-link {
+  margin-top: auto;
+  padding-top: 6px;
+}
+@media (max-width: 960px) {
+  .wb-facts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .wb-facts-grid {
+    grid-template-columns: 1fr;
+  }
+  .wb-fact.is-wide {
+    grid-column: auto;
+  }
+}
+.workbench-shell .wb-fact p + p {
+  margin-top: 0;
+}
+
+/* ---------- Contact: a letter, a postcard and an envelope ---------- */
+.wb-contact-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.85fr);
+  gap: 36px;
+  align-items: start;
+  margin-top: 56px;
+}
+.wb-letter {
+  position: relative;
+  padding: 36px clamp(22px, 4vw, 56px) 30px clamp(34px, 5vw, 72px);
+  border: 3px solid #0a0a0a;
+  background-color: #fffdf9;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 49px,
+    rgba(10, 10, 10, 0.08) 49px 50px
+  );
+  background-position: 0 86px;
+  box-shadow: 8px 9px 0 #0a0a0a;
+  transform: rotate(-0.6deg);
+}
+.wb-letter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: clamp(18px, 3vw, 40px);
+  width: 2px;
+  background: rgba(232, 93, 58, 0.4);
+}
+.wb-letter-loading {
+  min-height: 560px;
+}
+.wb-letter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.wb-letter-head .wb-label {
+  margin: 0;
+}
+.wb-letter-date {
+  font: 600 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: rgba(10, 10, 10, 0.6);
+}
+.wb-letter-line {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(19px, 2vw, 24px);
+  font-weight: 700;
+  line-height: 50px;
+  color: #0a0a0a;
+}
+.wb-letter-greeting {
+  font-weight: 900;
+}
+.wb-blank {
+  min-width: 8ch;
+  max-width: 100%;
+  padding: 0 6px;
+  border: 0;
+  border-bottom: 2px dashed rgba(10, 10, 10, 0.45);
+  border-radius: 4px 4px 0 0;
+  background: transparent;
+  color: #a93a1f;
+  font: inherit;
+  font-weight: 800;
+  line-height: 1.3;
+  field-sizing: content;
+  transition: background 0.2s, border-color 0.2s;
+}
+@supports not (field-sizing: content) {
+  .wb-blank {
+    width: 13ch;
+  }
+  .wb-blank-wide {
+    width: 18ch;
+  }
+}
+.wb-blank::placeholder {
+  color: rgba(10, 10, 10, 0.34);
+  font-weight: 600;
+}
+.wb-blank:hover {
+  background: rgba(242, 200, 91, 0.18);
+}
+.wb-blank:focus {
+  outline: none;
+  border-bottom: 2px solid #e85d3a;
+  background: rgba(242, 200, 91, 0.3);
+}
+.wb-blank:focus-visible {
+  box-shadow: 0 2px 0 #0a0a0a;
+}
+.wb-blank[aria-invalid="true"] {
+  border-bottom-color: #c2391d;
+  background: rgba(232, 93, 58, 0.12);
+}
+.wb-blank-area {
+  display: block;
+  width: 100%;
+  min-height: 150px;
+  padding: 0 4px;
+  resize: none;
+  overflow: hidden;
+  font-size: clamp(17px, 1.7vw, 20px);
+  font-weight: 700;
+  line-height: 50px;
+  border-bottom-style: dashed;
+  border-radius: 0;
+}
+.wb-blank-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 26px;
+  cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, #0a0a0a 50%),
+    linear-gradient(135deg, #0a0a0a 50%, transparent 50%);
+  background-position:
+    calc(100% - 13px) 55%,
+    calc(100% - 7px) 55%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+.wb-letter-count {
+  margin: 4px 0 0;
+  text-align: right;
+  font-size: 13px;
+  color: rgba(10, 10, 10, 0.55);
+}
+.wb-letter-optional {
+  color: rgba(10, 10, 10, 0.6);
+  font-size: 0.82em;
+}
+.wb-letter-signoff {
+  margin-top: 6px;
+}
+.wb-letter-signature {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-style: italic;
+  font-weight: 900;
+  font-size: 1.5em;
+  color: #a93a1f;
+  transform: rotate(-3deg);
+  transform-origin: left center;
+}
+.wb-letter-errors ul {
+  margin: 14px 0 0;
+  padding: 12px 16px;
+  border: 2px solid #c2391d;
+  background: #fbe4dc;
+  color: #8f2a14;
+  font-size: 14px;
+  font-weight: 700;
+  list-style: disc inside;
+}
+.wb-letter-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 22px;
+}
+.wb-letter-status {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(10, 10, 10, 0.72);
+}
+.wb-letter-send:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+/* Postcard: the other routes, on gold card with a stamp. */
+.wb-postcard {
+  position: relative;
+  padding: 30px 28px 26px;
+  border: 3px solid #0a0a0a;
+  background: var(--wb-gold, #eee3bd);
+  box-shadow: 8px 9px 0 #0a0a0a;
+  transform: rotate(1.2deg);
+}
+.wb-postcard-stamp {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 62px;
+  height: 74px;
+  border: 2px dashed #0a0a0a;
+  outline: 4px solid var(--wb-gold, #eee3bd);
+  outline-offset: -8px;
+  background: #e85d3a;
+  color: #fffdf9;
+  transform: rotate(6deg);
+  font-family: var(--font-display);
+  line-height: 1;
+}
+.wb-postcard-stamp span {
+  font-size: 13px;
+  font-weight: 800;
+}
+.wb-postcard-stamp strong {
+  font-size: 20px;
+  font-weight: 900;
+}
+.wb-postcard .wb-label {
+  margin: 0;
+}
+.wb-postcard h2 {
+  margin: 10px 90px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.6vw, 32px);
+  font-weight: 900;
+  line-height: 1.05;
+}
+.wb-postcard-text {
+  margin: 10px 0 18px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(10, 10, 10, 0.78);
+}
+.wb-postcard-lines {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid #0a0a0a;
+}
+.wb-postcard-lines a {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 4px;
+  border-bottom: 1.5px dashed rgba(10, 10, 10, 0.35);
+  color: #0a0a0a;
+  transition: background 0.2s;
+}
+.wb-postcard-lines a:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+.wb-postcard-lines strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+}
+.wb-postcard-lines small {
+  display: block;
+  font-size: 13px;
+  color: rgba(10, 10, 10, 0.68);
+}
+.wb-postcard-more {
+  display: inline-flex;
+  margin-top: 18px;
+}
+
+/* Envelope: after sending, the letter slides in, the flap closes and the
+   postmark lands. */
+.wb-envelope {
+  display: none;
+}
+.wb-letter-desk.is-sent .wb-letter {
+  display: none;
+}
+.wb-letter-desk.is-sent .wb-envelope {
+  position: relative;
+  display: block;
+  max-width: 620px;
+  aspect-ratio: 16 / 10;
+  margin: 20px auto 40px;
+  border: 3px solid #0a0a0a;
+  background: #eeddd2;
+  box-shadow: 8px 9px 0 #0a0a0a;
+  perspective: 900px;
+}
+.wb-envelope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: #e8d2c4;
+  clip-path: polygon(0 38%, 50% 72%, 100% 38%, 100% 100%, 0 100%);
+}
+.wb-envelope-paper {
+  position: absolute;
+  top: 10%;
+  left: 9%;
+  right: 9%;
+  height: 72%;
+  z-index: 1;
+  border: 2px solid #0a0a0a;
+  background: #fffdf9
+    repeating-linear-gradient(to bottom, transparent 0 17px, rgba(10, 10, 10, 0.1) 17px 18px);
+  /* Tucked away once sealed; the slide-in animation shows it on the way. */
+  opacity: 0;
+}
+.wb-envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58%;
+  z-index: 3;
+  background: #dcbfae;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+}
+.wb-postmark {
+  position: absolute;
+  top: 9%;
+  right: 7%;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 112px;
+  aspect-ratio: 1;
+  border: 3px double #c2391d;
+  border-radius: 50%;
+  color: #c2391d;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: 0.06em;
+  transform: rotate(-12deg);
+}
+.wb-postmark span:first-child {
+  font-size: 20px;
+}
+.wb-envelope-note {
+  position: absolute;
+  left: 50%;
+  bottom: 9%;
+  z-index: 4;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 84%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+.wb-envelope-note strong {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 900;
+}
+.wb-envelope-note span {
+  font-size: 15px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-sent .wb-envelope-paper {
+    animation: wb-paper-in 0.95s cubic-bezier(0.55, 0, 0.45, 1) 0.1s backwards;
+  }
+  .is-sent .wb-envelope-flap {
+    animation: wb-flap-close 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.75s backwards;
+  }
+  .is-sent .wb-postmark {
+    animation: wb-postmark 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 1.25s backwards;
+  }
+  .is-sent .wb-envelope-note {
+    animation: wb-note-in 0.4s ease-out 1.5s backwards;
+  }
+}
+@keyframes wb-paper-in {
+  from {
+    opacity: 1;
+    transform: translateY(-85%);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes wb-flap-close {
+  from {
+    transform: rotateX(180deg);
+  }
+}
+@keyframes wb-postmark {
+  from {
+    opacity: 0;
+    transform: rotate(-30deg) scale(1.8);
+  }
+}
+@keyframes wb-note-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+}
+@media (max-width: 900px) {
+  .wb-contact-desk {
+    grid-template-columns: 1fr;
+  }
+  .wb-letter,
+  .wb-postcard {
+    transform: none;
+  }
+}
+@media (max-width: 560px) {
+  .wb-letter {
+    padding: 28px 18px 24px 30px;
+    box-shadow: 5px 6px 0 #0a0a0a;
+  }
+  .wb-letter::before {
+    left: 14px;
+  }
+  .wb-letter-line,
+  .wb-blank-area {
+    line-height: 44px;
+  }
+  .wb-letter {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 43px,
+      rgba(10, 10, 10, 0.08) 43px 44px
+    );
+  }
+  .wb-postmark {
+    width: 84px;
+    font-size: 11px;
+  }
+  .wb-envelope-note span {
+    font-size: 13px;
+  }
+}
+/* The letter's blanks are underlines, not boxed fields (beats the global
+   field rule in workbench-system.css). */
+.workbench-shell[data-page-type="page"] #main-content .wb-letter .wb-blank {
+  border: 0;
+  border-bottom: 2px dashed rgba(10, 10, 10, 0.45);
+  border-radius: 4px 4px 0 0;
+  background-color: transparent;
+}
+.workbench-shell[data-page-type="page"] #main-content .wb-letter .wb-blank:hover {
+  background-color: rgba(242, 200, 91, 0.18);
+}
+.workbench-shell[data-page-type="page"] #main-content .wb-letter .wb-blank:focus {
+  border-bottom: 2px solid #e85d3a;
+  background-color: rgba(242, 200, 91, 0.3);
+}
+.workbench-shell[data-page-type="page"] #main-content .wb-letter .wb-blank[aria-invalid="true"] {
+  border-bottom-color: #c2391d;
+  background-color: rgba(232, 93, 58, 0.12);
+}
+.workbench-shell .wb-letter .wb-blank:focus-visible {
+  outline-offset: 2px;
+}
+.workbench-shell[data-page-type="page"] #main-content .wb-letter-head h2.wb-label {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* ---------- About: the route as ticket stubs ---------- */
+.wb-route {
+  margin-top: 72px;
+}
+.wb-route-stubs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+.wb-stub {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  border: 2.5px solid #0a0a0a;
+  background: var(--wb-panel-tone, #fffdf9);
+  box-shadow: 5px 6px 0 #0a0a0a;
+  /* Notches where the stub was torn from the book. */
+  -webkit-mask:
+    radial-gradient(circle 9px at 0 calc(100% - 46px), transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 9px at 100% calc(100% - 46px), transparent 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 9px at 0 calc(100% - 46px), transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 9px at 100% calc(100% - 46px), transparent 98%, #000) right / 51% 100% no-repeat;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wb-stub:nth-child(odd) {
+  transform: rotate(-1.2deg);
+}
+.wb-stub:nth-child(even) {
+  transform: rotate(1.2deg) translateY(8px);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .wb-stub:hover {
+    transform: rotate(0) translateY(-4px);
+  }
+}
+.wb-stub-main {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 18px 16px 16px;
+}
+.wb-stub-years {
+  font: 700 13px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: rgba(10, 10, 10, 0.7);
+}
+.wb-stub strong {
+  font-family: var(--font-display);
+  font-size: clamp(19px, 1.7vw, 22px);
+  font-weight: 900;
+  line-height: 1.1;
+}
+.wb-stub-what {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.wb-stub-detail {
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(10, 10, 10, 0.68);
+}
+.wb-stub-tear {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  height: 46px;
+  padding: 0 16px;
+  border-top: 2px dashed rgba(10, 10, 10, 0.55);
+  background: rgba(255, 255, 255, 0.45);
+  font-family: var(--font-display);
+  line-height: 44px;
+}
+.wb-stub-tear span {
+  font-size: 13px;
+  font-weight: 700;
+}
+.wb-stub-tear b {
+  font-size: 22px;
+  font-weight: 900;
+}
+@media (max-width: 1100px) {
+  .wb-route-stubs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 26px;
+  }
+}
+@media (max-width: 640px) {
+  .wb-route-stubs {
+    grid-template-columns: 1fr;
+  }
+  .wb-stub:nth-child(n) {
+    transform: none;
+  }
+}
+
+/* ---------- About: flip fact cards ---------- */
+.wb-flip {
+  padding: 0;
+  cursor: pointer;
+  perspective: 1100px;
+  outline-offset: 6px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.wb-flip-inner {
+  position: relative;
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wb-flip-face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 210px;
+  padding: 22px;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.wb-flip-back {
+  justify-content: center;
+  transform: rotateY(180deg);
+}
+.wb-flip-back p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+.wb-flip-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  font-size: 13px;
+  font-weight: 800;
+  color: rgba(10, 10, 10, 0.6);
+}
+.wb-flip[data-flipped="true"] .wb-flip-inner,
+.wb-flip:focus-visible .wb-flip-inner {
+  transform: rotateY(180deg);
+}
+@media (hover: hover) {
+  .wb-flip:hover .wb-flip-inner {
+    transform: rotateY(180deg);
+  }
+  .wb-flip[data-flipped="true"]:hover .wb-flip-inner {
+    transform: rotateY(180deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wb-flip-inner {
+    transition: none;
+  }
+}
+
+/* ---------- Builds: the lab shelf ---------- */
+.wb-shelf {
+  margin-top: 56px;
+}
+.wb-shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 28px;
+}
+.workbench-shell .wb-shelf-card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  background: var(--wb-panel-tone, #fffdf9);
+}
+.wb-shelf-visual {
+  position: relative;
+}
+.wb-stamp {
+  position: absolute;
+  top: 44px;
+  right: 14px;
+  z-index: 3;
+  padding: 6px 14px 5px;
+  border: 3px double #c2391d;
+  border-radius: 6px;
+  background: rgba(255, 253, 249, 0.82);
+  color: #c2391d;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-9deg);
+  box-shadow: inset 0 0 0 2px rgba(194, 57, 29, 0.15);
+  pointer-events: none;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .wb-shelf-card:hover .wb-stamp {
+    animation: wb-stamp-thunk 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  /* Tall screenshots scroll through the page while you hover. */
+  .wb-shelf-card .wb-live.is-tall .wb-live-screen img {
+    animation: none;
+    transition: transform 6s cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  .wb-shelf-card:hover .wb-live.is-tall .wb-live-screen img {
+    transform: translateY(calc(-100% + 100cqh));
+  }
+}
+@keyframes wb-stamp-thunk {
+  0% {
+    transform: rotate(-9deg) scale(1);
+  }
+  40% {
+    transform: rotate(-12deg) scale(1.22);
+  }
+  70% {
+    transform: rotate(-8deg) scale(0.94);
+  }
+  100% {
+    transform: rotate(-9deg) scale(1);
+  }
+}
+.wb-shelf-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 8px 6px;
+}
+.wb-shelf-body h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.6vw, 32px);
+  font-weight: 900;
+  line-height: 1.05;
+}
+.wb-shelf-body > p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(10, 10, 10, 0.78);
+}
+.wb-spec {
+  margin: 4px 0 0;
+  border: 2px solid #0a0a0a;
+  background: #fffdf9;
+}
+.wb-spec > div {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 12px;
+  padding: 9px 12px;
+}
+.wb-spec > div + div {
+  border-top: 1.5px dashed rgba(10, 10, 10, 0.3);
+}
+.wb-spec dt {
+  font: 700 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(10, 10, 10, 0.62);
+}
+.wb-spec dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.wb-spec dd b {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 900;
+}
+.wb-spec .wb-spec-note {
+  font-weight: 500;
+  color: rgba(10, 10, 10, 0.72);
+}
+.wb-shelf-body .wb-role-links {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+/* ---------- Builds: the index, with a floating preview ---------- */
+.wb-bindex {
+  margin-top: 80px;
+}
+.wb-bindex-group {
+  margin-top: 32px;
+}
+.wb-bindex-group > .wb-label {
+  display: block;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #0a0a0a;
+}
+.wb-bindex-group ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wb-bindex-row {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr) 250px;
+  align-items: start;
+  gap: 24px;
+  padding: 18px 12px;
+  margin: 0 -12px;
+  border-bottom: 1.5px dashed rgba(10, 10, 10, 0.25);
+  border-radius: 12px;
+  transition: background 0.2s;
+}
+.wb-bindex-row:hover {
+  background: var(--wb-gold, #eee3bd);
+}
+.wb-bindex-name h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1.15;
+}
+.wb-bindex-name span {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(10, 10, 10, 0.62);
+}
+.wb-bindex-desc {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(10, 10, 10, 0.78);
+}
+.wb-bindex-row .wb-role-links {
+  margin: 0;
+  justify-content: flex-end;
+}
+.wb-bindex-float {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  width: 320px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 3px solid #0a0a0a;
+  background: #fffdf9;
+  box-shadow: 7px 8px 0 #0a0a0a;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+.wb-bindex-float.is-on {
+  opacity: 1;
+}
+.wb-bindex-float img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+.wb-bindex-diagram {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 14px;
+  background: var(--wb-sage, #e0e8d9);
+}
+.wb-bindex-diagram svg {
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 960px) {
+  .wb-shelf-grid {
+    grid-template-columns: 1fr;
+  }
+  .wb-bindex-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .wb-bindex-row .wb-role-links {
+    justify-content: flex-start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wb-bindex-row,
+  .wb-bindex-float {
+    transition: none;
+  }
+}

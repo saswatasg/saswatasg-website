@@ -41,7 +41,7 @@ export default function BookingDialog({ initialOpen = false }) {
           }}
         >
           <header className="booking-heading">
-            <CalendarDays size={25} aria-hidden="true" />
+            <CalendarDays size={24} aria-hidden="true" />
             <div>
               <Dialog.Title>Book a call with Saswata</Dialog.Title>
               <Dialog.Description>
@@ -49,13 +49,13 @@ export default function BookingDialog({ initialOpen = false }) {
               </Dialog.Description>
             </div>
             <Dialog.Close className="booking-close" aria-label="Close booking">
-              <X size={22} />
+              <X size={24} />
             </Dialog.Close>
           </header>
           <div className="booking-frame">
             {!loaded && (
               <div className="booking-loading" role="status">
-                <Loader2 size={22} /> Loading available times…
+                <Loader2 size={24} /> Loading available times…
               </div>
             )}
             <iframe
@@ -69,7 +69,7 @@ export default function BookingDialog({ initialOpen = false }) {
           <footer className="booking-footer">
             <span>Prefer email?</span>
             <a href="mailto:saswatasg@gmail.com">
-              <Mail size={15} /> Email Saswata
+              <Mail size={16} /> Email Saswata
             </a>
             <details className="booking-help">
               <summary>Can’t see the available times?</summary>

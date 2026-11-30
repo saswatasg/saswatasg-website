@@ -1,18 +1,20 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
 import {
   ArrowUpRight,
   Compass,
-  Wrench,
+  LineChart,
+  Flag,
   Users,
   GraduationCap,
   Award,
+  Camera,
+  MapPin,
+  RotateCw,
 } from "lucide-react";
 import PageMeta from "@/components/PageMeta";
 import { PageEnd } from "@/components/workbench/PageHeader";
 import CredentialsSection from "@/components/workbench/CredentialsSection";
-import FishDivider from "@/components/FishDivider";
 import PortraitImage from "@/components/PortraitImage";
 const chapters = [
   {
@@ -49,14 +51,187 @@ const chapters = [
     detail: "Observed behavior and measurable outcomes",
     to: "/case-studies/cart-checkout",
     tone: "clay",
-    icon: Wrench,
+    icon: LineChart,
   },
 ];
+const [workflow, delivery, learning] = chapters;
+const principle = (chapter) => ({
+  key: chapter.company,
+  wide: true,
+  tone: chapter.tone,
+  icon: chapter.icon,
+  label: chapter.field,
+  title: chapter.question,
+  text: chapter.story,
+  proof: `${chapter.proof} · ${chapter.detail}`,
+  to: chapter.to,
+});
+const facts = [
+  principle(workflow),
+  {
+    key: "mba",
+    tone: "gold",
+    icon: GraduationCap,
+    label: "2022–2024",
+    big: "MBA",
+    text: "IIT Jodhpur · Marketing & Analytics · CGPA 7.17/10",
+  },
+  {
+    key: "photography",
+    tone: "lilac",
+    icon: Camera,
+    label: "Before product",
+    big: "58+",
+    text: "Event and commercial shoots as a freelance photographer (September 2019 to June 2021), leading a six-person creative team.",
+  },
+  {
+    key: "btech",
+    tone: "sage",
+    icon: GraduationCap,
+    label: "2017–2021",
+    big: "B.Tech",
+    text: "Mechanical Engineering · Jalpaiguri Government Engineering College · CGPA 7.72/10",
+  },
+  {
+    key: "home",
+    tone: "clay",
+    icon: MapPin,
+    label: "Outside work",
+    title: "Kolkata is home.",
+    text: "Away from product work, I cook and still make photographs.",
+  },
+  principle(delivery),
+  principle(learning),
+  {
+    key: "tata",
+    tone: "gold",
+    icon: Award,
+    label: "Recognition",
+    title: "Tata Imagination Challenge",
+    text: "2023 semifinalist · Certificate of Merit.",
+  },
+  {
+    key: "encore",
+    tone: "blue",
+    icon: Flag,
+    label: "Leadership",
+    title: "Joint Secretary, Encore",
+    text: "SME IIT Jodhpur, 2022–2024.",
+  },
+];
+
+// The route so far, as ticket stubs.
+const route = [
+  {
+    no: "01",
+    years: "2017–2021",
+    place: "Jalpaiguri",
+    what: "B.Tech, Mechanical Engineering",
+    detail: "Jalpaiguri Government Engineering College",
+    tone: "sage",
+  },
+  {
+    no: "02",
+    years: "2022–2024",
+    place: "IIT Jodhpur",
+    what: "MBA, Marketing & Analytics",
+    detail: "Joint Secretary, Encore, SME",
+    tone: "gold",
+  },
+  {
+    no: "03",
+    years: "2024–2025",
+    place: "Sierra Living Concepts",
+    what: "Product Manager (Growth)",
+    detail: "D2C commerce",
+    tone: "clay",
+  },
+  {
+    no: "04",
+    years: "2026",
+    place: "LiveKeeping",
+    what: "Associate Product Manager",
+    detail: "B2B SaaS, an IndiaMART company",
+    tone: "blue",
+  },
+  {
+    no: "05",
+    years: "2026–now",
+    place: "Upcore Technologies",
+    what: "Product Manager",
+    detail: "Enterprise AI",
+    tone: "lilac",
+  },
+];
+
+function RouteStubs() {
+  return (
+    <section className="wb-route" aria-labelledby="about-route-title">
+      <div className="wb-section-title">
+        <span className="wb-label">THE ROUTE SO FAR</span>
+        <h2 id="about-route-title">From Jalpaiguri to Upcore, one ticket at a time.</h2>
+      </div>
+      <ol className="wb-route-stubs">
+        {route.map((stop) => (
+          <li key={stop.no} className={`wb-stub wb-tone-${stop.tone}`}>
+            <div className="wb-stub-main">
+              <span className="wb-stub-years">{stop.years}</span>
+              <strong>{stop.place}</strong>
+              <span className="wb-stub-what">{stop.what}</span>
+              <span className="wb-stub-detail">{stop.detail}</span>
+            </div>
+            <div className="wb-stub-tear" aria-hidden="true">
+              <span>No.</span>
+              <b>{stop.no}</b>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+// A small fact that flips: the big word on the front, the story on the back.
+// Hover or focus flips it; a tap toggles it on touch screens. Both sides are
+// in the page, so screen readers hear the whole fact.
+function FlipFact({ fact }) {
+  const [flipped, setFlipped] = useState(false);
+  const Icon = fact.icon;
+  return (
+    <article
+      className="wb-fact wb-flip"
+      data-flipped={flipped}
+      tabIndex={0}
+      onClick={() => setFlipped((value) => !value)}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          setFlipped((value) => !value);
+        }
+      }}
+    >
+      <div className="wb-flip-inner">
+        <div className={`wb-flip-face wb-flip-front wb-surface wb-tone-${fact.tone}`}>
+          <div className="wb-fact-top">
+            <Icon size={20} aria-hidden="true" />
+            <span className="wb-label">{fact.label}</span>
+          </div>
+          {fact.big && <strong className="wb-fact-big">{fact.big}</strong>}
+          {fact.title && <h3>{fact.title}</h3>}
+          <span className="wb-flip-hint" aria-hidden="true">
+            <RotateCw size={16} /> Flip
+          </span>
+        </div>
+        <div className={`wb-flip-face wb-flip-back wb-surface wb-tone-${fact.tone}`}>
+          <span className="wb-label">{fact.label}</span>
+          <p>{fact.text}</p>
+        </div>
+      </div>
+    </article>
+  );
+}
+
 export default function About() {
-  const reduced = useReducedMotion();
-  const [selected, setSelected] = useState(0);
-  const chapter = chapters[selected];
-  const Icon = chapter.icon;
   return (
     <>
       <PageMeta
@@ -125,153 +300,40 @@ export default function About() {
             </figcaption>
           </figure>
         </header>
-        <section className="wb-about-chapters" aria-labelledby="about-contexts">
+        <RouteStubs />
+        <section className="wb-facts" aria-labelledby="about-facts-title">
           <div className="wb-section-title">
-            <span className="wb-label">THE JUDGMENT BEHIND THE WORK</span>
-            <h2 id="about-contexts">What I pay attention to.</h2>
+            <span className="wb-label">THE SHORT VERSION</span>
+            <h2 id="about-facts-title">A few things worth knowing.</h2>
           </div>
-          <div className="wb-chapter-layout">
-            <div
-              className="wb-chapter-tabs"
-              aria-label="Explore my product approach"
-            >
-              {chapters.map((item, i) => (
-                <button
-                  key={item.company}
-                  aria-pressed={selected === i}
-                  aria-controls="about-chapter-panel"
-                  onClick={() => setSelected(i)}
-                  className={`wb-tone-${item.tone}`}
+          <div className="wb-facts-grid">
+            {facts.map((fact) => {
+              if (!fact.wide) return <FlipFact key={fact.key} fact={fact} />;
+              const Icon = fact.icon;
+              return (
+                <article
+                  key={fact.key}
+                  className={`wb-surface wb-fact wb-tone-${fact.tone} ${fact.wide ? "is-wide" : ""}`}
                 >
-                  <span>0{i + 1}</span>
-                  <div>
-                    <strong>{item.company}</strong>
-                    <small>{item.field}</small>
+                  <div className="wb-fact-top">
+                    <Icon size={fact.wide ? 24 : 20} aria-hidden="true" />
+                    <span className="wb-label">{fact.label}</span>
                   </div>
-                  <ArrowUpRight size={20} />
-                </button>
-              ))}
-            </div>
-            <div
-              id="about-chapter-panel"
-              className={`wb-chapter-panel wb-tone-${chapter.tone}`}
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={chapter.company}
-                  initial={reduced ? false : { opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.18 }}
-                >
-                  <div className="wb-chapter-panel-top">
-                    <Icon size={32} />
-                    <span className="wb-label">{chapter.field}</span>
-                  </div>
-                  <h3>{chapter.question}</h3>
-                  <p>{chapter.story}</p>
-                  <div className="wb-chapter-proof wb-approach-principle">
-                    <strong>{chapter.proof}</strong>
-                    <span>{chapter.detail}</span>
-                  </div>
-                  <Link className="wb-inline-link" to={chapter.to}>
-                    See it in practice <ArrowUpRight size={17} />
-                  </Link>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-          </div>
-        </section>
-        <section
-          className="wb-about-builder"
-          aria-labelledby="about-collaboration"
-        >
-          <div>
-            <span className="wb-label">WORKING TOGETHER</span>
-            <h2 id="about-collaboration">Make the next decision clearer.</h2>
-            <p>
-              I bring research, product judgment and delivery coordination into
-              the same conversation. Whether it starts with a client request or
-              a confusing workflow, I want the team to understand the problem,
-              the tradeoff and the next step.
-            </p>
-            <Link className="wb-inline-link" to="/contact">
-              Start a conversation <ArrowUpRight size={17} />
-            </Link>
-          </div>
-          <div className="wb-builder-stack">
-            <Link to="/work">
-              <span className="wb-label">DECISIONS IN CONTEXT</span>
-              <strong>See the work</strong>
-              <span>
-                Problems, choices and evidence <ArrowUpRight size={17} />
-              </span>
-            </Link>
-            <Link to="/builds">
-              <span className="wb-label">HANDS-ON PRODUCT BUILDING</span>
-              <strong>Explore Builds</strong>
-              <span>
-                Ideas tested through working products <ArrowUpRight size={17} />
-              </span>
-            </Link>
-          </div>
-        </section>
-        <section
-          className="wb-about-foundation-new"
-          aria-labelledby="about-foundations"
-        >
-          <div className="wb-section-title">
-            <span className="wb-label">THE FOUNDATION, STILL GROWING</span>
-            <h2 id="about-foundations">
-              Learning that earns its place in the work.
-            </h2>
-          </div>
-          <div className="wb-foundation-grid">
-            <article className="wb-tone-blue">
-              <GraduationCap size={28} />
-              <span className="wb-label">2022–2024</span>
-              <h3>IIT Jodhpur</h3>
-              <p>MBA · Marketing & Analytics · CGPA 7.17/10</p>
-            </article>
-            <article className="wb-tone-sage">
-              <GraduationCap size={28} />
-              <span className="wb-label">2017–2021</span>
-              <h3>Jalpaiguri Government Engineering College</h3>
-              <p>B.Tech · Mechanical Engineering · CGPA 7.72/10</p>
-            </article>
-            <article className="wb-tone-gold">
-              <Award size={28} />
-              <span className="wb-label">RECOGNITION & LEADERSHIP</span>
-              <h3>Tata Imagination Challenge</h3>
-              <p>
-                2023 semifinalist · Certificate of Merit. Joint Secretary,
-                Encore, SME IIT Jodhpur (2022–2024).
-              </p>
-            </article>
+                  {fact.big && <strong className="wb-fact-big">{fact.big}</strong>}
+                  {fact.title && <h3>{fact.title}</h3>}
+                  <p>{fact.text}</p>
+                  {fact.proof && <p className="wb-fact-proof">{fact.proof}</p>}
+                  {fact.to && (
+                    <Link className="wb-inline-link" to={fact.to}>
+                      See it in practice <ArrowUpRight size={16} />
+                    </Link>
+                  )}
+                </article>
+              );
+            })}
           </div>
         </section>
         <CredentialsSection />
-        <FishDivider />
-        <section
-          className="wb-about-personal"
-          aria-labelledby="about-outside-work"
-        >
-          <span className="wb-label">OUTSIDE WORK</span>
-          <h2 id="about-outside-work">
-            Curiosity doesn’t
-            <br />
-            clock out.
-          </h2>
-          <p>
-            Kolkata is home. Away from product work, I cook and still make
-            photographs.
-          </p>
-          <p>
-            Before product management, I worked as a freelance photographer
-            from September 2019 to June 2021, completing more than 58 event
-            and commercial projects and leading a six-person creative team.
-          </p>
-        </section>
         <PageEnd title="What question are you working on?" />
       </div>
     </>

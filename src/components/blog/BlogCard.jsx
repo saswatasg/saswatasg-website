@@ -37,7 +37,7 @@ export default function BlogCard({ post, index = 0, HeadingTag = "h2" }) {
         </time>
         <span className="wb-blog-read">
           Read the article
-          <ArrowRight size={15} />
+          <ArrowRight size={16} />
         </span>
       </div>
     </Link>

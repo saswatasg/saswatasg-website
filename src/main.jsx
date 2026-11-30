@@ -14,7 +14,9 @@ import "@/styles/sheets.css";
 const container = document.getElementById("root");
 const app = (
   <React.StrictMode>
-    <BrowserRouter>
+    {/* Navigations run as transitions: the current page stays put until the
+        next page's code has loaded, instead of flashing a loading state. */}
+    <BrowserRouter future={{ v7_startTransition: true }}>
       <App />
     </BrowserRouter>
   </React.StrictMode>

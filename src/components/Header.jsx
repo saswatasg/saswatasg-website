@@ -7,7 +7,7 @@ import {
   useReducedMotion,
   useMotionValueEvent,
 } from "framer-motion";
-import { Home, Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { openScheduleBooking } from "@/utils/openCalendar";
 import { trackEvent } from "@/utils/analytics";
 
@@ -91,7 +91,7 @@ export default function Header() {
           }}
         >
           {item.name}
-          {mobile && <ArrowUpRight size={17} />}
+          {mobile && <ArrowUpRight size={16} />}
         </Link>
       );
     });
@@ -109,7 +109,7 @@ export default function Header() {
           aria-label="Saswata S. Sengupta, home"
           aria-current={location.pathname === "/" ? "page" : undefined}
         >
-          <Home size={20} aria-hidden="true" />
+          <span className="wb-brand-mark" aria-hidden="true">S</span>
           <span className="wb-brand-name">Saswata S. Sengupta</span>
         </Link>
         <nav className="wb-desktop-nav" aria-label="Primary">
@@ -152,7 +152,7 @@ export default function Header() {
             <div>
               {navigation(true)}
               <button className="wb-mobile-talk" onClick={talk}>
-                Let’s talk <ArrowUpRight size={17} />
+                Let’s talk <ArrowUpRight size={16} />
               </button>
             </div>
           </motion.nav>

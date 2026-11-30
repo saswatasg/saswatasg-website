@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Phone } from 'lucide-react';
+import { ArrowRight, CalendarDays } from 'lucide-react';
 import { PILLAR_CTA } from '@/data/blogPosts';
 import { trackEvent } from '@/utils/analytics';
 import { openScheduleBooking } from '@/utils/openCalendar';
@@ -27,7 +27,7 @@ const PillarCTA = ({ pillar }) => {
               }}
               className="inline-flex items-center gap-2 bg-coral text-white rounded-lg border-2 border-white px-4 py-2.5 text-sm font-bold hover:bg-white hover:text-ink transition-colors"
             >
-              <Phone className="w-4 h-4" />
+              <CalendarDays className="w-4 h-4" aria-hidden="true" />
               {c.label}
             </button>
           ) : (

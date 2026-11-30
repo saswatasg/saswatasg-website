@@ -70,7 +70,7 @@ export function PageEnd({
         <p>{description}</p>
       </div>
       <Link className="wb-page-button" to="/contact">
-        Start a conversation <ArrowUpRight size={17} />
+        Start a conversation <ArrowUpRight size={16} />
       </Link>
     </section>
   );

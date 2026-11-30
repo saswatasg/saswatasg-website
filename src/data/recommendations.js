@@ -1,6 +1,9 @@
 // LinkedIn recommendations shown on the home page, quoted in full as written
 // (linkedin.com/in/saswatasg/details/recommendations). Only recommendations
-// Saswata shows publicly on LinkedIn belong here. To add one, copy its text
+// Saswata shows publicly on LinkedIn belong here. Names are shown as first
+// name and surname initial; role and company are each person's current ones
+// (checked on LinkedIn on 29 November 2026), not the role they held when
+// they wrote the recommendation. To add one, copy its text
 // exactly, keep the paragraph breaks, and pick one sentence from it as the
 // highlight (it must appear word for word in a paragraph).
 export const RECOMMENDATIONS_URL =
@@ -8,10 +11,10 @@ export const RECOMMENDATIONS_URL =
 
 export const recommendations = [
   {
-    name: "Harish Kumawat",
-    role: "Growth Marketing Manager",
-    company: "Sierra Living Concepts",
-    relation: "Managed Saswata directly",
+    name: "Harish K.",
+    role: "Performance Marketing Head",
+    company: "Orange Tree",
+    relation: "Managed Saswata at Sierra Living Concepts",
     date: "December 2025",
     linkedin: "https://www.linkedin.com/in/harishkumawat29/",
     highlight:
@@ -24,7 +27,7 @@ export const recommendations = [
     ],
   },
   {
-    name: "Jai Sankhla",
+    name: "Jai S.",
     role: "UI/UX Designer",
     company: "Sierra Living Concepts",
     relation: "Reported to Saswata directly",
@@ -37,10 +40,10 @@ export const recommendations = [
     ],
   },
   {
-    name: "Mehul Bhaliya",
-    role: "Category Manager",
-    company: "Sierra Living Concepts",
-    relation: "Same team · MBA batchmate, IIT Jodhpur",
+    name: "Mehul B.",
+    role: "Senior Growth Manager",
+    company: "Jaypee Brothers Medical Publishers",
+    relation: "Sierra Living teammate · IIT Jodhpur batchmate",
     date: "January 2025",
     linkedin: "https://www.linkedin.com/in/mehul-bhaliya/",
     highlight:
@@ -52,7 +55,7 @@ export const recommendations = [
     ],
   },
   {
-    name: "Sulagna Barat",
+    name: "Sulagna B.",
     role: "Senior Data Scientist",
     company: "Synergy Marine Group",
     relation: "Worked together across companies",
@@ -66,9 +69,9 @@ export const recommendations = [
     ],
   },
   {
-    name: "Swastik Barat",
-    role: "da Vinci CSA",
-    company: "Intuitive Surgical",
+    name: "Swastik B.",
+    role: "Clinical Sales Associate",
+    company: "Intuitive",
     relation: "Worked together across companies",
     date: "January 2025",
     linkedin: "https://www.linkedin.com/in/swastik-barat-013098152/",

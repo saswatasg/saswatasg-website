@@ -25,7 +25,7 @@ export default function LatestWriting() {
           <span className="wb-label">A LITTLE MORE OF THE THINKING</span>
           <Link to="/blog" className="wb-button wb-button-paper">
             All writing
-            <ArrowUpRight size={15} />
+            <ArrowUpRight size={16} />
           </Link>
         </div>
         <div className="wb-note-links">
@@ -48,7 +48,7 @@ export default function LatestWriting() {
                   />
                   <h3>
                     {post.title}
-                    <ArrowUpRight size={18} />
+                    <ArrowUpRight size={20} />
                   </h3>
                   <p>{note.summary}</p>
                 </div>
@@ -69,7 +69,7 @@ export default function LatestWriting() {
         </div>
         <Link to="/contact" className="wb-button wb-button-coral">
           Start a conversation
-          <ArrowUpRight size={18} />
+          <ArrowUpRight size={20} />
         </Link>
       </div>
     </section>
