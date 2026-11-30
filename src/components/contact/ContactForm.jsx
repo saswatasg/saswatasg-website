@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useToast } from "@/components/ui/use-toast";
 import { Loader2, Send } from "lucide-react";
 import { trackEvent, getUTM } from "@/utils/analytics";
@@ -142,7 +142,12 @@ const ContactForm = () => {
     setSentTo("");
   };
 
-  const today = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  // The visitor's date, set after hydration: the prerendered page was built on
+  // another day, and a mismatch would make React rebuild the form.
+  const [today, setToday] = useState("");
+  useEffect(() => {
+    setToday(new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }));
+  }, []);
   const errors = showErrors ? Object.values(problems).filter(Boolean) : [];
 
   return (

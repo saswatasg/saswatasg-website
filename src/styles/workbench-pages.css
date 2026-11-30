@@ -1642,7 +1642,7 @@ a.wb-index-row:hover .wb-index-value svg {
   border: 2px dashed #0a0a0a;
   outline: 4px solid var(--wb-gold, #eee3bd);
   outline-offset: -8px;
-  background: #e85d3a;
+  background: #b8371a;
   color: #fffdf9;
   transform: rotate(6deg);
   font-family: var(--font-display);

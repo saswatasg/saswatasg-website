@@ -579,15 +579,26 @@
 }
 
 /* Polaroid: develops like an instant photo, then leans toward the pointer
-   (HeroSection sets --tilt-x / --tilt-y on the stage). */
-@media (prefers-reduced-motion: no-preference) {
-  .wb-portrait-photo img {
-    animation: wb-develop 2.2s ease-out 0.15s backwards;
+   (HeroSection sets --tilt-x / --tilt-y on the stage). The photo is the
+   page's largest element, so it is never animated itself: a pale wash over
+   it fades away instead (opacity only, on the compositor). Wide screens
+   only, where the hero has room for it; phones get the photo straight away. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
+  .wb-portrait-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: #efe6d2;
+    mix-blend-mode: screen;
+    opacity: 0;
+    pointer-events: none;
+    animation: wb-develop 1.8s ease-out 0.2s backwards;
   }
 }
 @keyframes wb-develop {
   from {
-    filter: sepia(0.55) saturate(0.15) brightness(1.4) contrast(0.7);
+    opacity: 0.85;
   }
 }
 @media (min-width: 900px) {
@@ -637,7 +648,7 @@
   transform: rotate(-8deg);
   transform-origin: left center;
 }
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
   .wb-count {
     animation: wb-count 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.9s backwards;
   }
@@ -648,11 +659,13 @@
   .is-waiting .wb-pen-strike::after {
     animation: none;
   }
+}
+@media (prefers-reduced-motion: no-preference) {
   .is-replay .wb-count {
-    animation-name: wb-count-again;
+    animation: wb-count-again 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.15s backwards;
   }
   .is-replay .wb-pen-strike::after {
-    animation-name: wb-strike-again;
+    animation: wb-strike-again 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
 }
 @keyframes wb-count {

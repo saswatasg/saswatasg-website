@@ -291,7 +291,7 @@ export default function About() {
               <PortraitImage
                 priority
                 alt="Saswata wearing round glasses and a black shirt"
-                sizes="(max-width: 699px) 80vw, 360px"
+                sizes="(max-width: 699px) 92vw, 480px"
               />
             </div>
             <figcaption>

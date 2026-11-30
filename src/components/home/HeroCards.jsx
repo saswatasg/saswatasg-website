@@ -87,17 +87,27 @@ function useReplayWhenSeen(ref) {
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof IntersectionObserver === "undefined") return undefined;
-    const box = el.getBoundingClientRect();
-    if (box.top < window.innerHeight && box.bottom > 0) return undefined;
-    el.classList.add("is-waiting");
+    let first = true;
     const io = new IntersectionObserver(
       ([entry]) => {
+        if (first) {
+          first = false;
+          // Already on screen when the app started: it counted at first paint.
+          if (entry.isIntersecting) {
+            io.disconnect();
+            return;
+          }
+          el.classList.add("is-waiting");
+          return;
+        }
         if (!entry.isIntersecting) return;
         el.classList.remove("is-waiting");
         el.classList.add("is-replay");
         io.disconnect();
       },
-      { threshold: 0.4 },
+      // Start as the card's edge appears, so the count reset happens
+      // before the numbers are in view.
+      { threshold: 0 },
     );
     io.observe(el);
     return () => io.disconnect();
