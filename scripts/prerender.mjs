@@ -159,7 +159,29 @@ function deferAppAssets(html) {
   events.forEach(function (e) { addEventListener(e, boot, { capture: true, passive: true }); });
   // Only the page scrolling counts; inner scrollers fire scroll events on load.
   addEventListener("scroll", boot, { passive: true });
-  function afterPaint() { requestAnimationFrame(function () { setTimeout(boot, 200); }); }
+  // Start only after the page's largest paint has settled: on long pages a
+  // boot that ran before that paint pushed it behind the app's script in
+  // PageSpeed's timeline. Each new largest-paint entry restarts a short
+  // wait; without support, or if nothing paints (a hidden tab), a fallback
+  // timer starts the app anyway.
+  function afterPaint() {
+    var settle = 0;
+    var started = false;
+    function go() {
+      if (started) return;
+      started = true;
+      requestAnimationFrame(function () { setTimeout(boot, 200); });
+    }
+    try {
+      new PerformanceObserver(function () {
+        clearTimeout(settle);
+        settle = setTimeout(go, 250);
+      }).observe({ type: "largest-contentful-paint", buffered: true });
+    } catch (e) {
+      return go();
+    }
+    setTimeout(go, 2500);
+  }
   if (document.readyState === "complete") afterPaint();
   else addEventListener("load", afterPaint, { once: true });
 })();
