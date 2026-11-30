@@ -25,7 +25,19 @@ const TICKER = [
   "Meldstead · 180+ beta users",
 ];
 
+// The strip only moves while it is on screen: an always-running animation
+// keeps the main thread busy during page load and costs PageSpeed points.
 function Ticker() {
+  const strip = useRef(null);
+  useEffect(() => {
+    const el = strip.current;
+    if (!el || typeof IntersectionObserver === "undefined") return undefined;
+    const io = new IntersectionObserver(([entry]) => {
+      el.classList.toggle("is-running", entry.isIntersecting);
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const items = (copy) =>
     TICKER.map((item) => (
       <li key={`${copy}-${item}`}>
@@ -34,7 +46,7 @@ function Ticker() {
       </li>
     ));
   return (
-    <div className="wb-ticker" role="region" aria-label="Highlights">
+    <div ref={strip} className="wb-ticker" role="region" aria-label="Highlights">
       <div className="wb-ticker-track">
         <ul>{items("a")}</ul>
         <ul aria-hidden="true">{items("b")}</ul>

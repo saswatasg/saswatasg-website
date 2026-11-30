@@ -731,8 +731,13 @@
 @media (prefers-reduced-motion: no-preference) {
   .wb-ticker-track {
     animation: wb-ticker 70s linear infinite;
+    animation-play-state: paused;
   }
-  .wb-ticker:hover .wb-ticker-track {
+  /* HeroSection adds .is-running while the strip is on screen. */
+  .wb-ticker.is-running .wb-ticker-track {
+    animation-play-state: running;
+  }
+  .wb-ticker.is-running:hover .wb-ticker-track {
     animation-play-state: paused;
   }
 }

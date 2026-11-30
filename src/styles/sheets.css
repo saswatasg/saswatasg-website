@@ -484,3 +484,12 @@
     line-height: 1.5;
   }
 }
+
+/* Home is long. Sections below the first screen skip layout and paint until
+   they come near the viewport, so applying the full stylesheet after load
+   stays cheap on phones. "auto" remembers each section's real height once
+   it has rendered, so scrolling never jumps. */
+.workbench-shell :is(#impact, .wb-bento, .wb-process, .wb-recs, .wb-home-closing) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
