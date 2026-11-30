@@ -1,16 +1,31 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-30",
   "scoring": "fit 0-40 + demand 0-25 + winnability 0-20 + timeliness 0-15; draft at minScoreToDraft or above. See content/seo/strategy.md.",
   "items": [
     {
       "id": "product-manager-portfolio",
       "keyword": "product manager portfolio",
-      "related": ["product manager portfolio examples", "product manager portfolio website", "pm portfolio case study"],
+      "related": [
+        "product manager portfolio examples",
+        "product manager portfolio website",
+        "pm portfolio case study"
+      ],
       "cluster": "pm-craft",
-      "volume": { "United States": 320 },
+      "volume": {
+        "United States": 320
+      },
       "intent": "informational",
-      "proof": ["/work", "/case-studies/cart-checkout"],
-      "score": { "fit": 32, "demand": 20, "winnability": 14, "timeliness": 8, "total": 74 },
+      "proof": [
+        "/work",
+        "/case-studies/cart-checkout"
+      ],
+      "score": {
+        "fit": 32,
+        "demand": 20,
+        "winnability": 14,
+        "timeliness": 8,
+        "total": 74
+      },
       "status": "published",
       "slug": "product-manager-portfolio",
       "found": "2026-11-28",
@@ -19,12 +34,30 @@
     {
       "id": "what-does-an-ai-product-manager-do",
       "keyword": "what does an ai product manager do",
-      "related": ["ai product manager", "what is an ai product manager", "how to become an ai product manager", "ai product manager skills"],
+      "related": [
+        "ai product manager",
+        "what is an ai product manager",
+        "how to become an ai product manager",
+        "ai product manager skills"
+      ],
       "cluster": "ai-pm",
-      "volume": { "United States": 70, "head term: ai product manager": 2900 },
+      "volume": {
+        "United States": 70,
+        "head term: ai product manager": 2900
+      },
       "intent": "informational",
-      "proof": ["/case-studies/upcore-lead-scoring", "/case-studies/upcore-inventory-leveling", "/builds"],
-      "score": { "fit": 36, "demand": 18, "winnability": 12, "timeliness": 12, "total": 78 },
+      "proof": [
+        "/case-studies/upcore-lead-scoring",
+        "/case-studies/upcore-inventory-leveling",
+        "/builds"
+      ],
+      "score": {
+        "fit": 36,
+        "demand": 18,
+        "winnability": 12,
+        "timeliness": 12,
+        "total": 78
+      },
       "status": "published",
       "slug": "what-does-an-ai-product-manager-do",
       "found": "2026-11-28",
@@ -33,25 +66,62 @@
     {
       "id": "lead-scoring-model",
       "keyword": "lead scoring model",
-      "related": ["what is lead scoring", "ai lead scoring", "lead scoring system", "lead scoring"],
+      "related": [
+        "what is lead scoring",
+        "ai lead scoring",
+        "lead scoring system",
+        "lead scoring",
+        "lead qualification framework",
+        "how does lead scoring work"
+      ],
       "cluster": "lead-sales",
-      "volume": { "United States": 140, "what is lead scoring": 140, "ai lead scoring": 140, "head term: lead scoring": 1000 },
+      "volume": {
+        "United States": 140,
+        "what is lead scoring": 140,
+        "ai lead scoring": 140,
+        "head term: lead scoring": 1000,
+        "source": "OpenRush research_keywords 2026-11-30 (lead scoring 1,000; lead scoring model 140; models 140; ai lead scoring 140; lead scoring system 70)"
+      },
       "intent": "informational",
-      "proof": ["/case-studies/upcore-lead-scoring"],
-      "score": { "fit": 36, "demand": 18, "winnability": 10, "timeliness": 10, "total": 74 },
-      "status": "ready",
+      "proof": [
+        "/case-studies/upcore-lead-scoring"
+      ],
+      "score": {
+        "fit": 36,
+        "demand": 18,
+        "winnability": 10,
+        "timeliness": 12,
+        "total": 76
+      },
+      "status": "published",
       "found": "2026-11-28",
-      "notes": "Anchor on the 5-dimension, 100-point, 4-tier framework (Hot, Warm, Educate, Park). Do not reuse the Gold/Silver/Bronze routing post; link to it instead."
+      "notes": "Anchor on the 5-dimension, 100-point, 4-tier framework (Hot, Warm, Educate, Park). Do not reuse the Gold/Silver/Bronze routing post; link to it instead. | 2026-11-29: timeliness 10->12. ChatGPT for Sales (OpenAI, 17 Nov 2026) and Latent Space on Clay GTM agents (26 Nov 2026), where Clay says model-based lead qualification is \"close to solved\". Angle: the classifier is the easy part; the tiers, weights and routing that act on the score are where cost-to-book moved. Lead qualification framework: 30/mo (OpenRush). | 2026-11-30: published. SERP (OpenRush inspect_serp) is vendor guides plus an AI Overview citing ZoomInfo, Twilio, Oracle; none show an own-pipeline scorecard, capacity sizing or unknown-field handling. The five dimension names and weights are not in facts.md, so the post gives a generic template labelled illustrative.",
+      "slug": "lead-scoring-model"
     },
     {
       "id": "product-discovery-questions",
       "keyword": "product discovery questions",
-      "related": ["product discovery techniques", "customer discovery questions", "product discovery framework"],
+      "related": [
+        "product discovery techniques",
+        "customer discovery questions",
+        "product discovery framework"
+      ],
       "cluster": "product-discovery",
-      "volume": { "United States": 50 },
+      "volume": {
+        "United States": 50
+      },
       "intent": "informational",
-      "proof": ["/case-studies/upcore-discovery", "/case-studies/livekeeping-compliance-gap"],
-      "score": { "fit": 30, "demand": 10, "winnability": 16, "timeliness": 8, "total": 64 },
+      "proof": [
+        "/case-studies/upcore-discovery",
+        "/case-studies/livekeeping-compliance-gap"
+      ],
+      "score": {
+        "fit": 30,
+        "demand": 10,
+        "winnability": 16,
+        "timeliness": 8,
+        "total": 64
+      },
       "status": "idea",
       "found": "2026-11-28",
       "notes": "Must not cannibalise discovery-to-roadmap (targets 'product discovery process'). Angle: the questions asked in 20+ client conversations and zero-activity user calls."
@@ -59,12 +129,28 @@
     {
       "id": "how-to-reduce-cart-abandonment",
       "keyword": "how to reduce cart abandonment",
-      "related": ["reduce cart abandonment", "shopping cart abandonment", "cart abandonment rate"],
+      "related": [
+        "reduce cart abandonment",
+        "shopping cart abandonment",
+        "cart abandonment rate"
+      ],
       "cluster": "growth-cro",
-      "volume": { "United States": 170, "reduce cart abandonment (variants)": 360, "shopping cart abandonment": 390 },
+      "volume": {
+        "United States": 170,
+        "reduce cart abandonment (variants)": 360,
+        "shopping cart abandonment": 390
+      },
       "intent": "informational",
-      "proof": ["/case-studies/cart-checkout"],
-      "score": { "fit": 38, "demand": 18, "winnability": 8, "timeliness": 8, "total": 72 },
+      "proof": [
+        "/case-studies/cart-checkout"
+      ],
+      "score": {
+        "fit": 38,
+        "demand": 18,
+        "winnability": 8,
+        "timeliness": 8,
+        "total": 72
+      },
       "status": "covered",
       "slug": "checkout-abandonment-73-to-54",
       "found": "2026-11-28",
@@ -72,26 +158,64 @@
     },
     {
       "id": "ai-guardrails-sales",
-      "keyword": "how to test ai agents",
-      "related": ["llm evaluation", "ai guardrails", "agent evaluation"],
+      "keyword": "ai agent evaluation",
+      "related": [
+        "agent evaluation",
+        "ai agent evaluation framework",
+        "ai agent evaluation metrics",
+        "ai guardrails",
+        "how to test ai agents",
+        "llm evaluation",
+        "ai evals",
+        "what are ai evals"
+      ],
       "cluster": "ai-pm",
-      "volume": {},
+      "volume": {
+        "United States": 260,
+        "ai agent evaluation framework": 110,
+        "ai agent evaluation metrics": 30,
+        "source": "OpenRush research_keywords 2026-11-29",
+        "ai evals": 1000,
+        "evals in ai": 320,
+        "what are ai evals": 210,
+        "ai evals source": "OpenRush research_keywords 2026-11-30"
+      },
       "intent": "informational",
-      "proof": ["/experience"],
-      "score": { "fit": 26, "demand": 5, "winnability": 12, "timeliness": 12, "total": 55 },
-      "status": "needs-research",
+      "proof": [
+        "/experience"
+      ],
+      "score": {
+        "fit": 26,
+        "demand": 22,
+        "winnability": 8,
+        "timeliness": 12,
+        "total": 68
+      },
+      "status": "idea",
       "found": "2026-11-28",
-      "notes": "Guardrail result is a small evaluation set (5 of 5 assertions, 3 test cases, versus 40% baseline). Say so plainly. Check demand before drafting."
+      "notes": "Guardrail result is a small evaluation set (5 of 5 assertions, 3 test cases, versus 40% baseline). Say so plainly. Check demand before drafting. | 2026-11-29: re-keyed to \"ai agent evaluation\" (260/mo, framework 110). Results are vendor guides (Kore.ai, Algolia, Toloka). Evidence is thin: guardrail checks 5 of 5 assertions vs 40% baseline on a small evaluation set, 28 reconciliation tests on the inventory agent demo, film risk baselines. Needs an honest small-evals-for-PMs angle before drafting; timely with HN \"LLM agents work for their parent companies\" and the Clay trace-debugging discussion. | 2026-11-30: \"ai evals\" head is 1,000/mo and rising (2,400 in Oct 2026); \"what are ai evals\" 210. Demand 18->22, winnability 10->8 (Anthropic, Braintrust, Product Talk own it). Total 68 but kept at idea: fit is the limit (one small evaluation set, 28 demo tests). Do not draft until the angle is \"the smallest eval a PM can write\" built only on those two artefacts."
     },
     {
       "id": "ecommerce-ab-testing",
       "keyword": "ecommerce a/b testing",
-      "related": ["ab testing ideas ecommerce", "add to cart rate"],
+      "related": [
+        "ab testing ideas ecommerce",
+        "add to cart rate"
+      ],
       "cluster": "growth-cro",
       "volume": {},
       "intent": "informational",
-      "proof": ["/case-studies/cart-checkout", "/case-studies/category-discovery"],
-      "score": { "fit": 30, "demand": 5, "winnability": 10, "timeliness": 8, "total": 53 },
+      "proof": [
+        "/case-studies/cart-checkout",
+        "/case-studies/category-discovery"
+      ],
+      "score": {
+        "fit": 30,
+        "demand": 5,
+        "winnability": 10,
+        "timeliness": 8,
+        "total": 53
+      },
       "status": "needs-research",
       "found": "2026-11-28",
       "notes": "20+ A/B tests; add-to-cart 2.82% to 3.63% (+28.7%). Check demand before drafting."
@@ -99,12 +223,23 @@
     {
       "id": "cart-abandonment-emails",
       "keyword": "cart abandonment emails",
-      "related": ["cart abandonment email template", "cart abandonment email subject lines"],
+      "related": [
+        "cart abandonment email template",
+        "cart abandonment email subject lines"
+      ],
       "cluster": "growth-cro",
-      "volume": { "United States": 590 },
+      "volume": {
+        "United States": 590
+      },
       "intent": "informational",
       "proof": [],
-      "score": { "fit": 8, "demand": 20, "winnability": 6, "timeliness": 5, "total": 39 },
+      "score": {
+        "fit": 8,
+        "demand": 20,
+        "winnability": 6,
+        "timeliness": 5,
+        "total": 39
+      },
       "status": "rejected",
       "found": "2026-11-28",
       "notes": "Good demand, no first-hand proof. Do not write."
@@ -112,15 +247,146 @@
     {
       "id": "e-invoicing-applicability",
       "keyword": "e invoicing applicability",
-      "related": ["e invoicing limit", "e invoicing turnover limit"],
+      "related": [
+        "e invoicing limit",
+        "e invoicing turnover limit"
+      ],
       "cluster": "product-discovery",
-      "volume": { "India": 9900 },
+      "volume": {
+        "India": 9900
+      },
       "intent": "informational",
-      "proof": ["/case-studies/livekeeping-compliance-gap"],
-      "score": { "fit": 6, "demand": 25, "winnability": 2, "timeliness": 5, "total": 38 },
+      "proof": [
+        "/case-studies/livekeeping-compliance-gap"
+      ],
+      "score": {
+        "fit": 6,
+        "demand": 25,
+        "winnability": 2,
+        "timeliness": 5,
+        "total": 38
+      },
       "status": "rejected",
       "found": "2026-11-28",
       "notes": "Tax-rule content, owned by government and tax firms. Not a fit for a product manager's site and risky to get wrong."
+    },
+    {
+      "id": "customer-discovery-interviews",
+      "keyword": "customer discovery interviews",
+      "related": [
+        "customer interview framework",
+        "customer interviews",
+        "customer interview example"
+      ],
+      "cluster": "product-discovery",
+      "volume": {
+        "United States": 70,
+        "trend": "140 in Oct 2026, rising",
+        "source": "OpenRush research_keywords 2026-11-29"
+      },
+      "intent": "informational",
+      "proof": [
+        "/case-studies/e-invoice-adoption",
+        "/blog/discovery-to-roadmap"
+      ],
+      "score": {
+        "fit": 32,
+        "demand": 12,
+        "winnability": 12,
+        "timeliness": 8,
+        "total": 64
+      },
+      "status": "idea",
+      "found": "2026-11-29",
+      "notes": "20+ structured conversations across 12 verticals and a 500+ respondent survey. Must not overlap discovery-to-roadmap, which owns \"product discovery questions\" as a secondary. Needs a distinct angle (running and synthesising the interviews, not the questions). Check SERP before promoting."
+    },
+    {
+      "id": "cold-outreach-strategy",
+      "keyword": "cold outreach strategy",
+      "related": [
+        "cold outreach for b2b",
+        "cold outreach for saas",
+        "linkedin cold outreach strategy"
+      ],
+      "cluster": "lead-sales",
+      "volume": {
+        "United States": 30,
+        "linkedin cold outreach strategy": 20,
+        "source": "OpenRush research_keywords 2026-11-29"
+      },
+      "intent": "informational",
+      "proof": [
+        "/case-studies/upcore-lead-scoring",
+        "/blog/tgb-hunt-linkedin-outreach-agent"
+      ],
+      "score": {
+        "fit": 34,
+        "demand": 10,
+        "winnability": 8,
+        "timeliness": 10,
+        "total": 62
+      },
+      "status": "idea",
+      "found": "2026-11-29",
+      "notes": "32% reply rate on the first 116 messages, 150+ prospects a week, cost-to-book down 36%. Low volume and SERP likely owned by outreach tool vendors. Never target the \"cold outreach for a job/internship\" variants."
+    },
+    {
+      "id": "feature-adoption-rate",
+      "keyword": "feature adoption rate",
+      "related": [
+        "feature adoption metrics",
+        "feature adoption framework",
+        "feature adoption rate formula"
+      ],
+      "cluster": "product-discovery",
+      "volume": {
+        "United States": 20,
+        "source": "OpenRush research_keywords 2026-11-29"
+      },
+      "intent": "informational",
+      "proof": [
+        "/case-studies/e-invoice-adoption"
+      ],
+      "score": {
+        "fit": 30,
+        "demand": 5,
+        "winnability": 12,
+        "timeliness": 8,
+        "total": 55
+      },
+      "status": "needs-research",
+      "found": "2026-11-29",
+      "notes": "\"feature adoption\" is already a secondary keyword of ai-send-greetings-168. Better as a refresh of e-invoice-adoption-gap (17:1 and 19:1 adoption gaps) than a new post. Volume too low on its own."
+    },
+    {
+      "id": "mcp-server-for-claude",
+      "keyword": "mcp server for claude",
+      "related": [
+        "mcp server for ai",
+        "best mcp server for claude",
+        "what does mcp server stand for"
+      ],
+      "cluster": "ai-pm",
+      "volume": {
+        "United States": 170,
+        "mcp server for ai": 170,
+        "what does mcp server stand for": 170,
+        "source": "OpenRush research_keywords 2026-11-30"
+      },
+      "intent": "informational",
+      "proof": [
+        "/builds"
+      ],
+      "score": {
+        "fit": 26,
+        "demand": 16,
+        "winnability": 8,
+        "timeliness": 12,
+        "total": 62
+      },
+      "status": "idea",
+      "found": "2026-11-30",
+      "notes": "Meldstead ships an MCP connector for Claude, ChatGPT and Cursor (180+ beta users). Intent is mostly navigational and developer-led. HN this week: Google Workspace MCP limits (426 points), Notion MCP upsell instructions, Snap MCP gateway. Possible angle: what a PM decides when exposing a product over MCP. Needs more published detail on the Meldstead connector in facts.md before drafting."
     }
   ]
 }

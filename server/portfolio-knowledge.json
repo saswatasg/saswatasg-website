@@ -1347,6 +1347,38 @@
       "text": "Capacity changes the routing decision Availability and agent specialization matter alongside source performance. The allocation design considered day-by-day coverage and a specialist path for high-intent enquiries. Those rules should be evaluated against both response delay and conversion; waiting for a specialist is not automatically better than a prompt response. Speed matters on its own: research published in Harvard Business Review found that companies contacting online leads within an hour were far more likely to qualify them than companies that waited longer. Coverage and timing decisions should be evaluated against qualified-lead outcomes."
     },
     {
+      "id": "article-lead-scoring-model-1",
+      "title": "Article: Lead scoring model: a 100-point, four-tier scorecard",
+      "url": "/blog/lead-scoring-model",
+      "kind": "article",
+      "keywords": "",
+      "text": "A lead scoring model that ends in actions, not a number: the 100-point, four-tier scorecard behind my outbound pipelines, with a template and its limits. A lead scoring model turns what you know about a prospect into points, then into a tier that tells the team what to do next. At Upcore Technologies I built one with five dimensions, a 100-point scale and four tiers: Hot, Warm, Educate and Park. It sits inside three outbound pipelines that reach 150+ prospects a week, and cost-to-book in that workflow fell 36%. The score is a priority, not a probability of closing. What is a lead scoring model?"
+    },
+    {
+      "id": "article-lead-scoring-model-2",
+      "title": "Article: Lead scoring model: a 100-point, four-tier scorecard",
+      "url": "/blog/lead-scoring-model",
+      "kind": "article",
+      "keywords": "",
+      "text": "A lead scoring model is a written set of rules that gives each prospect points for fit and intent, then uses the total to decide who gets attention first. Most guides stop at that definition. The part that changes results comes after the total: what each score band makes the team do. The standard version has two halves. Fit covers who the prospect is: industry, company size, role. Engagement covers what they have done: visits, replies, demo requests. HubSpot's own documentation uses exactly this split, with fit scores, engagement scores and combined scores, plus score decay so that old activity counts for less. That structure is sound."
+    },
+    {
+      "id": "article-lead-scoring-model-3",
+      "title": "Article: Lead scoring model: a 100-point, four-tier scorecard",
+      "url": "/blog/lead-scoring-model",
+      "kind": "article",
+      "keywords": "",
+      "text": "My disagreement is with what usually happens next: one threshold, one action. Above the line a lead is \"sales ready\". Below it, nothing in particular happens. Why does a single threshold waste most of the list? A single threshold wastes most of the list because it defines only one action, so every prospect under the line gets the same non-answer. A prospect who fits well but has no budget this quarter is treated like a prospect who will never fit. I read several of the pages that rank for this topic before writing. They explain fit against behaviour, negative scoring and predictive models well."
+    },
+    {
+      "id": "article-lead-scoring-model-4",
+      "title": "Article: Lead scoring model: a 100-point, four-tier scorecard",
+      "url": "/blog/lead-scoring-model",
+      "kind": "article",
+      "keywords": "",
+      "text": "None of the ones I read showed a scorecard from the author's own pipeline with its outcome numbers. None said how to size a tier to the team's capacity, or what to do when a field is unknown. Those three gaps are where the work was for me. A score is a ranking device. The tiers are the product. How I built a 100-point lead scoring model with four tiers At Upcore Technologies, outreach to enterprise prospects started as manual LinkedIn prospecting. I rebuilt it into a scored, tiered outbound system. The scorecard has five dimensions on a 100-point scale and is applied to the live pipeline. The lead scoring case study has the published detail."
+    },
+    {
       "id": "article-one-fix-a-week-cro-1",
       "title": "Article: One useful change at a time: a growth learning loop",
       "url": "/blog/one-fix-a-week-cro",

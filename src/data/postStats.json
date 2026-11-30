@@ -1,4 +1,42 @@
 {
+  "lead-scoring-model": {
+    "wordCount": 1953,
+    "readingMinutes": 9,
+    "headings": [
+      {
+        "id": "what-is-a-lead-scoring-model",
+        "text": "What is a lead scoring model?"
+      },
+      {
+        "id": "why-does-a-single-threshold-waste-most-of-the-list",
+        "text": "Why does a single threshold waste most of the list?"
+      },
+      {
+        "id": "how-i-built-a-100-point-lead-scoring-model-with-four-tiers",
+        "text": "How I built a 100-point lead scoring model with four tiers"
+      },
+      {
+        "id": "a-lead-scoring-system-you-can-copy",
+        "text": "A lead scoring system you can copy"
+      },
+      {
+        "id": "is-ai-lead-scoring-worth-it-at-small-volume",
+        "text": "Is AI lead scoring worth it at small volume?"
+      },
+      {
+        "id": "how-do-you-know-the-model-works",
+        "text": "How do you know the model works?"
+      },
+      {
+        "id": "where-this-lead-scoring-model-breaks",
+        "text": "Where this lead scoring model breaks"
+      },
+      {
+        "id": "faq",
+        "text": "Frequently asked questions"
+      }
+    ]
+  },
   "product-manager-portfolio": {
     "wordCount": 1281,
     "readingMinutes": 6,
