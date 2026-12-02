@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-02",
   "scoring": "fit 0-40 + demand 0-25 + winnability 0-20 + timeliness 0-15; draft at minScoreToDraft or above. See content/seo/strategy.md.",
   "items": [
     {
@@ -200,8 +200,7 @@
       "id": "ecommerce-ab-testing",
       "keyword": "ecommerce a/b testing",
       "related": [
-        "ab testing ideas ecommerce",
-        "add to cart rate"
+        "ab testing ideas ecommerce"
       ],
       "cluster": "growth-cro",
       "volume": {},
@@ -219,7 +218,7 @@
       },
       "status": "needs-research",
       "found": "2026-11-28",
-      "notes": "20+ A/B tests; add-to-cart 2.82% to 3.63% (+28.7%). Check demand before drafting."
+      "notes": "20+ A/B tests; add-to-cart 2.82% to 3.63% (+28.7%). Check demand before drafting. | 2026-12-02: \"add to cart rate\" moved to its own item (add-to-cart-rate)."
     },
     {
       "id": "cart-abandonment-emails",
@@ -446,6 +445,36 @@
       "status": "rejected",
       "found": "2026-12-01",
       "notes": "Autocomplete signal plus the evals-vs-PRD debate. Rejected: no published PRD or spec from his work, only a skills list. Revisit if a real (sanitised) PRD is published."
+    },
+    {
+      "id": "add-to-cart-rate",
+      "keyword": "add to cart rate",
+      "related": [
+        "how to increase add to cart rate",
+        "what is a good add to cart rate",
+        "add to cart rate benchmark"
+      ],
+      "cluster": "growth-cro",
+      "volume": {
+        "United States": "unknown",
+        "source": "OpenRush 402 and Semrush out of API units, 2026-12-02"
+      },
+      "intent": "informational",
+      "proof": [
+        "/experience",
+        "/case-studies/category-discovery",
+        "/case-studies/cart-checkout"
+      ],
+      "score": {
+        "fit": 32,
+        "demand": 8,
+        "winnability": 10,
+        "timeliness": 12,
+        "total": 62
+      },
+      "status": "idea",
+      "found": "2026-12-02",
+      "notes": "No post targets it. Evidence: 20+ A/B tests, 2.82% to 3.63% (already used in one-fix-a-week-cro); category pages +27% (separate measure, never add); 118 SKU pricing tools +18.17% (revenue uplift modelled). SERP seen via web search: Triple Whale, Braze, Shopify and many vendor blogs with inconsistent benchmarks. Possible gap: why benchmarks disagree (metric definitions) plus a test log. Needs volume data, and ideally 2-3 published examples of individual tests (change, measure, result, one failure) before drafting."
     }
   ]
 }
