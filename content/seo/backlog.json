@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "scoring": "fit 0-40 + demand 0-25 + winnability 0-20 + timeliness 0-15; draft at minScoreToDraft or above. See content/seo/strategy.md.",
   "items": [
     {
@@ -194,7 +194,7 @@
       },
       "status": "idea",
       "found": "2026-11-28",
-      "notes": "Guardrail result is a small evaluation set (5 of 5 assertions, 3 test cases, versus 40% baseline). Say so plainly. Check demand before drafting. | 2026-11-29: re-keyed to \"ai agent evaluation\" (260/mo, framework 110). Results are vendor guides (Kore.ai, Algolia, Toloka). Evidence is thin: guardrail checks 5 of 5 assertions vs 40% baseline on a small evaluation set, 28 reconciliation tests on the inventory agent demo, film risk baselines. Needs an honest small-evals-for-PMs angle before drafting; timely with HN \"LLM agents work for their parent companies\" and the Clay trace-debugging discussion. | 2026-11-30: \"ai evals\" head is 1,000/mo and rising (2,400 in Oct 2026); \"what are ai evals\" 210. Demand 18->22, winnability 10->8 (Anthropic, Braintrust, Product Talk own it). Total 68 but kept at idea: fit is the limit (one small evaluation set, 28 demo tests). Do not draft until the angle is \"the smallest eval a PM can write\" built only on those two artefacts. | 2026-12-01: timeliness 12->13 (Canva evals interview, Latent Space 30 Nov; Braintrust \"evals are the new PRD\" maturity stages; autocomplete \"prd template for ai\"). Total 69 but kept at idea: fit is still one small evaluation set plus 28 demo tests, and the SERP is owned by Anthropic, Braintrust, Hamel Husain and Product Talk. Promote only if facts.md gains more published eval detail (assertion wording, failure examples, how the set grew)."
+      "notes": "Guardrail result is a small evaluation set (5 of 5 assertions, 3 test cases, versus 40% baseline). Say so plainly. Check demand before drafting. | 2026-11-29: re-keyed to \"ai agent evaluation\" (260/mo, framework 110). Results are vendor guides (Kore.ai, Algolia, Toloka). Evidence is thin: guardrail checks 5 of 5 assertions vs 40% baseline on a small evaluation set, 28 reconciliation tests on the inventory agent demo, film risk baselines. Needs an honest small-evals-for-PMs angle before drafting; timely with HN \"LLM agents work for their parent companies\" and the Clay trace-debugging discussion. | 2026-11-30: \"ai evals\" head is 1,000/mo and rising (2,400 in Oct 2026); \"what are ai evals\" 210. Demand 18->22, winnability 10->8 (Anthropic, Braintrust, Product Talk own it). Total 68 but kept at idea: fit is the limit (one small evaluation set, 28 demo tests). Do not draft until the angle is \"the smallest eval a PM can write\" built only on those two artefacts. | 2026-12-01: timeliness 12->13 (Canva evals interview, Latent Space 30 Nov; Braintrust \"evals are the new PRD\" maturity stages; autocomplete \"prd template for ai\"). Total 69 but kept at idea: fit is still one small evaluation set plus 28 demo tests, and the SERP is owned by Anthropic, Braintrust, Hamel Husain and Product Talk. Promote only if facts.md gains more published eval detail (assertion wording, failure examples, how the set grew). | 2026-12-03: unchanged at 69, kept at idea. Momentic customer story (OpenAI, 2 Dec) reports results on a benchmark it built itself, a possible hook for a small-eval-limits angle, but facts.md has no new eval detail."
     },
     {
       "id": "ecommerce-ab-testing",
@@ -475,6 +475,35 @@
       "status": "idea",
       "found": "2026-12-02",
       "notes": "No post targets it. Evidence: 20+ A/B tests, 2.82% to 3.63% (already used in one-fix-a-week-cro); category pages +27% (separate measure, never add); 118 SKU pricing tools +18.17% (revenue uplift modelled). SERP seen via web search: Triple Whale, Braze, Shopify and many vendor blogs with inconsistent benchmarks. Possible gap: why benchmarks disagree (metric definitions) plus a test log. Needs volume data, and ideally 2-3 published examples of individual tests (change, measure, result, one failure) before drafting."
+    },
+    {
+      "id": "present-research-findings",
+      "keyword": "how to present research findings to stakeholders",
+      "related": [
+        "present user research findings",
+        "research readout",
+        "stakeholder buy in for research"
+      ],
+      "cluster": "product-discovery",
+      "volume": {
+        "United States": "unknown",
+        "source": "OpenRush 402 insufficient credits, 2026-12-03"
+      },
+      "intent": "informational",
+      "proof": [
+        "/case-studies/livekeeping-compliance-gap",
+        "/case-studies/upcore-discovery"
+      ],
+      "score": {
+        "fit": 31,
+        "demand": 5,
+        "winnability": 10,
+        "timeliness": 12,
+        "total": 58
+      },
+      "status": "idea",
+      "found": "2026-12-03",
+      "notes": "Hook: Product Talk, 30 Nov, show the work rather than conclusions. Evidence: 17:1 adoption gap presented at VP and CEO level, which greenlit an investigation sprint; top-3 opportunity brief. Web search shows UX and vendor guides (digital.gov, Dovetail, Lyssna, Smashing). Must not repeat e-invoice-adoption-gap. Needs demand data and published detail on the readout itself (what was shown, objections raised)."
     }
   ]
 }
