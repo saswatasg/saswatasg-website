@@ -106,6 +106,13 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://saswatasg.com/blog/checkout-abandonment-73-to-54</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>https://saswatasg.com/blog-assets/checkout-abandonment-73-to-54/three-faults.svg</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://saswatasg.com/blog/lead-scoring-model</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
@@ -139,13 +146,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <image:image><image:loc>https://saswatasg.com/blog-assets/editorial/lead-routing-gold-silver-bronze.svg</image:loc></image:image>
-  </url>
-  <url>
-    <loc>https://saswatasg.com/blog/checkout-abandonment-73-to-54</loc>
-    <lastmod>2026-11-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <image:image><image:loc>https://saswatasg.com/blog-assets/editorial/checkout-abandonment-73-to-54.svg</image:loc></image:image>
   </url>
   <url>
     <loc>https://saswatasg.com/blog/dhanplan-retirement-calculator</loc>

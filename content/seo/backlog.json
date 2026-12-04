@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-04",
   "scoring": "fit 0-40 + demand 0-25 + winnability 0-20 + timeliness 0-15; draft at minScoreToDraft or above. See content/seo/strategy.md.",
   "items": [
     {
@@ -148,13 +148,13 @@
         "fit": 38,
         "demand": 18,
         "winnability": 8,
-        "timeliness": 8,
-        "total": 72
+        "timeliness": 11,
+        "total": 75
       },
-      "status": "covered",
+      "status": "published",
       "slug": "checkout-abandonment-73-to-54",
       "found": "2026-11-28",
-      "notes": "Covered by the checkout post refresh (targets 'reduce checkout abandonment'). A separate cart post only if it uses the 84.53% to 68.08% cart result and 2,000+ session analysis as its core."
+      "notes": "Covered by the checkout post refresh (targets 'reduce checkout abandonment'). A separate cart post only if it uses the 84.53% to 68.08% cart result and 2,000+ session analysis as its core. | 2026-12-04: refreshed checkout post again with unused case-study evidence (GA4 step events, 50+ recordings, three fixes, friction sheet). Timeliness 8->11 (week after Cyber Week). Top pages (Baymard, Shopify, Stripe) give tactic lists; none maps a store's own signals to a fix with a pass test and a first-hand before/after with limits."
     },
     {
       "id": "ai-guardrails-sales",
@@ -167,7 +167,8 @@
         "how to test ai agents",
         "llm evaluation",
         "ai evals",
-        "what are ai evals"
+        "what are ai evals",
+        "evals are the new prd"
       ],
       "cluster": "ai-pm",
       "volume": {
@@ -188,19 +189,18 @@
         "fit": 26,
         "demand": 22,
         "winnability": 8,
-        "timeliness": 12,
-        "total": 68
+        "timeliness": 13,
+        "total": 69
       },
       "status": "idea",
       "found": "2026-11-28",
-      "notes": "Guardrail result is a small evaluation set (5 of 5 assertions, 3 test cases, versus 40% baseline). Say so plainly. Check demand before drafting. | 2026-11-29: re-keyed to \"ai agent evaluation\" (260/mo, framework 110). Results are vendor guides (Kore.ai, Algolia, Toloka). Evidence is thin: guardrail checks 5 of 5 assertions vs 40% baseline on a small evaluation set, 28 reconciliation tests on the inventory agent demo, film risk baselines. Needs an honest small-evals-for-PMs angle before drafting; timely with HN \"LLM agents work for their parent companies\" and the Clay trace-debugging discussion. | 2026-11-30: \"ai evals\" head is 1,000/mo and rising (2,400 in Oct 2026); \"what are ai evals\" 210. Demand 18->22, winnability 10->8 (Anthropic, Braintrust, Product Talk own it). Total 68 but kept at idea: fit is the limit (one small evaluation set, 28 demo tests). Do not draft until the angle is \"the smallest eval a PM can write\" built only on those two artefacts."
+      "notes": "Guardrail result is a small evaluation set (5 of 5 assertions, 3 test cases, versus 40% baseline). Say so plainly. Check demand before drafting. | 2026-11-29: re-keyed to \"ai agent evaluation\" (260/mo, framework 110). Results are vendor guides (Kore.ai, Algolia, Toloka). Evidence is thin: guardrail checks 5 of 5 assertions vs 40% baseline on a small evaluation set, 28 reconciliation tests on the inventory agent demo, film risk baselines. Needs an honest small-evals-for-PMs angle before drafting; timely with HN \"LLM agents work for their parent companies\" and the Clay trace-debugging discussion. | 2026-11-30: \"ai evals\" head is 1,000/mo and rising (2,400 in Oct 2026); \"what are ai evals\" 210. Demand 18->22, winnability 10->8 (Anthropic, Braintrust, Product Talk own it). Total 68 but kept at idea: fit is the limit (one small evaluation set, 28 demo tests). Do not draft until the angle is \"the smallest eval a PM can write\" built only on those two artefacts. | 2026-12-01: timeliness 12->13 (Canva evals interview, Latent Space 30 Nov; Braintrust \"evals are the new PRD\" maturity stages; autocomplete \"prd template for ai\"). Total 69 but kept at idea: fit is still one small evaluation set plus 28 demo tests, and the SERP is owned by Anthropic, Braintrust, Hamel Husain and Product Talk. Promote only if facts.md gains more published eval detail (assertion wording, failure examples, how the set grew). | 2026-12-03: unchanged at 69, kept at idea. Momentic customer story (OpenAI, 2 Dec) reports results on a benchmark it built itself, a possible hook for a small-eval-limits angle, but facts.md has no new eval detail. | 2026-12-04: unchanged at 69, idea."
     },
     {
       "id": "ecommerce-ab-testing",
       "keyword": "ecommerce a/b testing",
       "related": [
-        "ab testing ideas ecommerce",
-        "add to cart rate"
+        "ab testing ideas ecommerce"
       ],
       "cluster": "growth-cro",
       "volume": {},
@@ -218,7 +218,7 @@
       },
       "status": "needs-research",
       "found": "2026-11-28",
-      "notes": "20+ A/B tests; add-to-cart 2.82% to 3.63% (+28.7%). Check demand before drafting."
+      "notes": "20+ A/B tests; add-to-cart 2.82% to 3.63% (+28.7%). Check demand before drafting. | 2026-12-02: \"add to cart rate\" moved to its own item (add-to-cart-rate)."
     },
     {
       "id": "cart-abandonment-emails",
@@ -387,6 +387,150 @@
       "status": "idea",
       "found": "2026-11-30",
       "notes": "Meldstead ships an MCP connector for Claude, ChatGPT and Cursor (180+ beta users). Intent is mostly navigational and developer-led. HN this week: Google Workspace MCP limits (426 points), Notion MCP upsell instructions, Snap MCP gateway. Possible angle: what a PM decides when exposing a product over MCP. Needs more published detail on the Meldstead connector in facts.md before drafting."
+    },
+    {
+      "id": "notification-strategy-refresh",
+      "keyword": "notification strategy",
+      "related": [
+        "push notification strategy",
+        "notification strategy pattern",
+        "duolingo notification strategy",
+        "notification schedule"
+      ],
+      "cluster": "pm-craft",
+      "volume": {
+        "United States": "unknown",
+        "source": "OpenRush out of credits 2026-12-01; autocomplete only"
+      },
+      "intent": "informational",
+      "proof": [
+        "/case-studies/livekeeping-notifications",
+        "/case-studies/livekeeping-send-greetings"
+      ],
+      "score": {
+        "fit": 38,
+        "demand": 7,
+        "winnability": 9,
+        "timeliness": 8,
+        "total": 62
+      },
+      "status": "idea",
+      "found": "2026-12-01",
+      "slug": "push-notification-architecture",
+      "notes": "Refresh, not a new post: push-notification-architecture already owns \"push notification strategy\". The post is short (May 2026, updated Oct) and its first FAQs are thin. Case study has rich detail: P0-P3 tiers, 2-slot cap for 0-3 month users and 3-slot after, named conflict exceptions, 27 occasions across 5 zones, non-openers-only release nudges. SERP is vendor-owned (Braze, OneSignal, Airship, Appbot). Needs volume data, or Search Console showing impressions at position 8-30, before refreshing."
+    },
+    {
+      "id": "prd-template-for-ai",
+      "keyword": "prd template for ai",
+      "related": [
+        "how to write a prd",
+        "prd template",
+        "evals vs prd"
+      ],
+      "cluster": "pm-craft",
+      "volume": {
+        "United States": "unknown"
+      },
+      "intent": "informational",
+      "proof": [
+        "/about"
+      ],
+      "score": {
+        "fit": 15,
+        "demand": 5,
+        "winnability": 10,
+        "timeliness": 12,
+        "total": 42
+      },
+      "status": "rejected",
+      "found": "2026-12-01",
+      "notes": "Autocomplete signal plus the evals-vs-PRD debate. Rejected: no published PRD or spec from his work, only a skills list. Revisit if a real (sanitised) PRD is published."
+    },
+    {
+      "id": "add-to-cart-rate",
+      "keyword": "add to cart rate",
+      "related": [
+        "how to increase add to cart rate",
+        "what is a good add to cart rate",
+        "add to cart rate benchmark"
+      ],
+      "cluster": "growth-cro",
+      "volume": {
+        "United States": "unknown",
+        "source": "OpenRush 402 and Semrush out of API units, 2026-12-02"
+      },
+      "intent": "informational",
+      "proof": [
+        "/experience",
+        "/case-studies/category-discovery",
+        "/case-studies/cart-checkout"
+      ],
+      "score": {
+        "fit": 32,
+        "demand": 8,
+        "winnability": 10,
+        "timeliness": 12,
+        "total": 62
+      },
+      "status": "idea",
+      "found": "2026-12-02",
+      "notes": "No post targets it. Evidence: 20+ A/B tests, 2.82% to 3.63% (already used in one-fix-a-week-cro); category pages +27% (separate measure, never add); 118 SKU pricing tools +18.17% (revenue uplift modelled). SERP seen via web search: Triple Whale, Braze, Shopify and many vendor blogs with inconsistent benchmarks. Possible gap: why benchmarks disagree (metric definitions) plus a test log. Needs volume data, and ideally 2-3 published examples of individual tests (change, measure, result, one failure) before drafting."
+    },
+    {
+      "id": "present-research-findings",
+      "keyword": "how to present research findings to stakeholders",
+      "related": [
+        "present user research findings",
+        "research readout",
+        "stakeholder buy in for research"
+      ],
+      "cluster": "product-discovery",
+      "volume": {
+        "United States": "unknown",
+        "source": "OpenRush 402 insufficient credits, 2026-12-03"
+      },
+      "intent": "informational",
+      "proof": [
+        "/case-studies/livekeeping-compliance-gap",
+        "/case-studies/upcore-discovery"
+      ],
+      "score": {
+        "fit": 31,
+        "demand": 5,
+        "winnability": 10,
+        "timeliness": 12,
+        "total": 58
+      },
+      "status": "idea",
+      "found": "2026-12-03",
+      "notes": "Hook: Product Talk, 30 Nov, show the work rather than conclusions. Evidence: 17:1 adoption gap presented at VP and CEO level, which greenlit an investigation sprint; top-3 opportunity brief. Web search shows UX and vendor guides (digital.gov, Dovetail, Lyssna, Smashing). Must not repeat e-invoice-adoption-gap. Needs demand data and published detail on the readout itself (what was shown, objections raised)."
+    },
+    {
+      "id": "cart-vs-checkout-abandonment",
+      "keyword": "cart abandonment vs checkout abandonment",
+      "related": [
+        "abandoned cart vs abandoned checkout",
+        "cart abandonment and checkout abandonment"
+      ],
+      "cluster": "growth-cro",
+      "volume": {
+        "United States": "unknown",
+        "source": "OpenRush 402 and Semrush out of API units, 2026-12-04; autocomplete only"
+      },
+      "intent": "informational",
+      "proof": [
+        "/case-studies/cart-checkout"
+      ],
+      "score": {
+        "fit": 37,
+        "demand": 8,
+        "winnability": 8,
+        "timeliness": 10,
+        "total": 63
+      },
+      "status": "idea",
+      "found": "2026-12-04",
+      "notes": "Both measures reported separately (cart 84.53% to 68.08%, checkout 73.1% to 53.9%). Results led by Stripe, Contentsquare, GoCardless. Overlaps the refreshed checkout post; revisit only with volume data."
     }
   ]
 }
