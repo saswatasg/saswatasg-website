@@ -1,4 +1,42 @@
 {
+  "checkout-abandonment-73-to-54": {
+    "wordCount": 1653,
+    "readingMinutes": 8,
+    "headings": [
+      {
+        "id": "how-do-you-reduce-checkout-abandonment-without-guessing",
+        "text": "How do you reduce checkout abandonment without guessing?"
+      },
+      {
+        "id": "step-1-instrument-every-checkout-step",
+        "text": "Step 1: Instrument every checkout step"
+      },
+      {
+        "id": "step-2-watch-the-sessions-where-the-funnel-narrows",
+        "text": "Step 2: Watch the sessions where the funnel narrows"
+      },
+      {
+        "id": "how-to-reduce-cart-abandonment-and-checkout-exits-three-fixes",
+        "text": "How to reduce cart abandonment and checkout exits: three fixes"
+      },
+      {
+        "id": "a-checkout-friction-sheet-you-can-copy",
+        "text": "A checkout friction sheet you can copy"
+      },
+      {
+        "id": "what-changed-in-the-checkout-abandonment-rate",
+        "text": "What changed in the checkout abandonment rate"
+      },
+      {
+        "id": "where-this-method-breaks-or-what-it-does-not-prove",
+        "text": "Where this method breaks or what it does not prove"
+      },
+      {
+        "id": "faq",
+        "text": "Frequently asked questions"
+      }
+    ]
+  },
   "lead-scoring-model": {
     "wordCount": 1953,
     "readingMinutes": 9,
@@ -170,40 +208,6 @@
       {
         "id": "the-evidence-that-would-close-the-loop",
         "text": "The evidence that would close the loop"
-      },
-      {
-        "id": "faq",
-        "text": "Frequently asked questions"
-      }
-    ]
-  },
-  "checkout-abandonment-73-to-54": {
-    "wordCount": 580,
-    "readingMinutes": 3,
-    "headings": [
-      {
-        "id": "one-rate-several-possible-explanations",
-        "text": "One rate, several possible explanations"
-      },
-      {
-        "id": "how-to-reduce-checkout-abandonment-diagnose-the-step-first",
-        "text": "How to reduce checkout abandonment: diagnose the step first"
-      },
-      {
-        "id": "make-the-next-action-easier-to-complete",
-        "text": "Make the next action easier to complete"
-      },
-      {
-        "id": "keep-the-outcome-and-its-limits-clear",
-        "text": "Keep the outcome and its limits clear"
-      },
-      {
-        "id": "the-reusable-lesson",
-        "text": "The reusable lesson"
-      },
-      {
-        "id": "the-cart-measure-is-a-separate-result",
-        "text": "The cart measure is a separate result"
       },
       {
         "id": "faq",

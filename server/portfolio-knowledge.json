@@ -1064,7 +1064,7 @@
       "url": "/blog/checkout-abandonment-73-to-54",
       "kind": "article",
       "keywords": "",
-      "text": "How checkout abandonment fell from 73. 1% to 53. 9% across 480K sessions: diagnose the step, remove the friction, then report the result and its limits. To reduce checkout abandonment, find the step where people leave and the reason they leave before changing anything. At Sierra Living Concepts, a checkout investigation across 480,000 sessions connected funnel data with session evidence. The reported abandonment rate moved from 73. 1% to 53. 9%: a 19. 2 percentage-point change, or approximately 26% relative reduction. One rate, several possible explanations A checkout abandonment rate does not explain the interaction that caused someone to leave."
+      "text": "How to reduce checkout abandonment by finding each fault first: the method, three fixes behind 73. 1% to 53. 9% across 480K sessions, and the limits. To reduce checkout abandonment, find each step where people leave, learn why from their sessions, then fix those faults one by one. At Sierra Living Concepts, a D2C furniture store, that meant three targeted fixes in two sprints. Across 480K analysed sessions, reported checkout abandonment moved from 73. 1% to 53. 9%, without rebuilding the checkout. How do you reduce checkout abandonment without guessing? You reduce checkout abandonment by splitting the single rate into separate faults before you change anything."
     },
     {
       "id": "article-checkout-abandonment-73-to-54-2",
@@ -1072,7 +1072,7 @@
       "url": "/blog/checkout-abandonment-73-to-54",
       "kind": "article",
       "keywords": "",
-      "text": "Cost clarity, validation and payment recovery can create friction at different points. Treating them as one undifferentiated problem makes it difficult to choose a useful change. A high rate is also normal: Baymard Institute's cart abandonment research puts the documented average for online stores at roughly 70%, so the useful question is which step loses people, not whether the number is high. My contribution was to connect the measured journey with the actual checkout experience, then translate the findings into targeted improvements with the team. The scope included 480,000 sessions, GA4 funnel instrumentation and Microsoft Clarity evidence."
+      "text": "A rate tells you how many people left. It does not say where, why, or whether they all left for the same reason. When I started on this at Sierra Living Concepts in 2024, the checkout abandonment rate was 73. 1%. The business knew the number but not the cause. The store ran on Shopify Plus, and no funnel instrumentation existed below the product page. Three months of GA4 data existed, but nobody had configured custom events for the checkout flow. The team was working from totals and support anecdotes. Most advice starts with a list of tactics: guest checkout, a one-page layout, more payment methods, trust badges. Some of those will be right for some stores."
     },
     {
       "id": "article-checkout-abandonment-73-to-54-3",
@@ -1080,7 +1080,7 @@
       "url": "/blog/checkout-abandonment-73-to-54",
       "kind": "article",
       "keywords": "",
-      "text": "How to reduce checkout abandonment: diagnose the step first A useful investigation defines the entry event, completion event and population before interpreting a drop-off. A cart visitor and someone who has begun checkout are different populations. Device segments matter too: a field can behave acceptably on desktop while creating friction on a small screen. The working approach combined step-level measurement with session inspection. Analytics showed where the measured flow narrowed; session evidence helped identify plausible interaction problems. A recording explains an individual experience rather than proving that every abandoned session had the same cause."
+      "text": "My disagreement is with starting there. A list cannot tell you which fault you have, and shipping a tactic against the wrong fault costs a sprint and teaches you nothing. For context on the baseline, Baymard Institute's abandonment research puts the average documented cart abandonment rate at 70. 22%, calculated from 50 studies that range from 55% to 84%. That figure covers carts, not your checkout step. Use it to stop panicking, not to set a target. The same page reports why US shoppers abandon, once people who were only browsing are set aside. Extra costs lead at 40%, then slow delivery (20%)."
     },
     {
       "id": "article-checkout-abandonment-73-to-54-4",
@@ -1088,7 +1088,7 @@
       "url": "/blog/checkout-abandonment-73-to-54",
       "kind": "article",
       "keywords": "",
-      "text": "Google’s funnel exploration documentation explains how to define and inspect a measured journey. Make the next action easier to complete The work focused on clearer checkout interactions within the existing storefront. The relevant design concerns included cost visibility, validation feedback and payment-error recovery. Each needs its own acceptance criteria: can a customer understand the amount, correct an input and continue after an error? This is also where product management connects diagnosis with delivery. A finding must become a bounded implementation decision, a shared requirement and a way to check whether the change behaves as intended on mobile."
+      "text": "Not trusting the site with card details (19%), a forced account (18%), a long or complicated checkout (17%) and site errors (17%) follow. Baymard's reason list is a good set of suspects. It is not a diagnosis of your store. Step 1: Instrument every checkout step Instrument each step so you can see which transition loses people. An overall completion number hides this completely. I configured events across the checkout: cart view, shipping information, payment information, order review and purchase. Before that, nothing had been instrumented below \"added to cart\". If you are on GA4, most of these have standard names."
     },
     {
       "id": "article-daily-report-automation-1",

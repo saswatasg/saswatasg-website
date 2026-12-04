@@ -1,5 +1,48 @@
 [
   {
+    "title": "How to reduce checkout abandonment: 73.1% to 53.9%",
+    "description": "How to reduce checkout abandonment by finding each fault first: the method, three fixes behind 73.1% to 53.9% across 480K sessions, and the limits.",
+    "slug": "checkout-abandonment-73-to-54",
+    "date": "2026-01-27",
+    "updated": "2026-12-04",
+    "pillar": "growth",
+    "persona": "cro-operator",
+    "targetKeyword": "reduce checkout abandonment",
+    "secondaryKeywords": [
+      "how to reduce cart abandonment",
+      "checkout abandonment rate",
+      "shopping cart abandonment",
+      "checkout optimization"
+    ],
+    "anchorProject": "cart-checkout",
+    "faq": [
+      {
+        "q": "How do you reduce checkout abandonment?",
+        "a": "To reduce checkout abandonment, instrument every checkout step, watch session recordings where people leave, then fix each distinct fault separately. At Sierra Living Concepts, the rate moved from 73.1% to 53.9%."
+      },
+      {
+        "q": "Is a high checkout abandonment rate normal?",
+        "a": "A high abandonment rate is common: Baymard Institute puts the average documented cart abandonment rate near 70%. Compare each store with its own history and fix the steps that lose the most people."
+      },
+      {
+        "q": "Are cart and checkout abandonment interchangeable?",
+        "a": "Cart abandonment and checkout abandonment are different measures. They start from different events and cover different groups of shoppers, so define the entry and completion events before comparing two rates."
+      },
+      {
+        "q": "How do you find where shoppers drop off in checkout?",
+        "a": "Find checkout drop-off by sending an event at each step, such as view cart, begin checkout, shipping, payment and purchase. Then watch recordings of sessions that stopped at the weakest step."
+      },
+      {
+        "q": "What do rage clicks on a checkout page tell you?",
+        "a": "Rage clicks are rapid repeated clicks in one area, and on a checkout page they often mark a control that is not responding as expected. Treat rage clicks as a lead to investigate in recordings, not as proof of the cause."
+      },
+      {
+        "q": "Do you need to rebuild checkout to cut abandonment?",
+        "a": "A checkout rebuild is not always needed. In the Sierra Living Concepts work, three targeted fixes over two sprints kept the same checkout template, with no platform migration."
+      }
+    ]
+  },
+  {
     "title": "Lead scoring model: a 100-point, four-tier scorecard",
     "description": "A lead scoring model that ends in actions, not a number: the 100-point, four-tier scorecard behind my outbound pipelines, with a template and its limits.",
     "slug": "lead-scoring-model",
@@ -206,45 +249,6 @@
       {
         "q": "How fast should sales respond to a new lead?",
         "a": "As fast as the team can respond well. Research published in Harvard Business Review found that companies contacting online leads within an hour were far more likely to qualify them than companies that waited longer."
-      }
-    ]
-  },
-  {
-    "title": "How to reduce checkout abandonment: 73.1% to 53.9%",
-    "description": "How checkout abandonment fell from 73.1% to 53.9% across 480K sessions: diagnose the step, remove the friction, then report the result and its limits.",
-    "slug": "checkout-abandonment-73-to-54",
-    "date": "2026-01-27",
-    "updated": "2026-11-28",
-    "pillar": "growth",
-    "persona": "cro-operator",
-    "targetKeyword": "reduce checkout abandonment",
-    "secondaryKeywords": [
-      "how to reduce cart abandonment",
-      "checkout abandonment rate",
-      "shopping cart abandonment",
-      "checkout optimization"
-    ],
-    "anchorProject": "cart-checkout",
-    "faq": [
-      {
-        "q": "What does 73.1% to 53.9% mean?",
-        "a": "Checkout abandonment fell from 73.1% to 53.9%: a 19.2 percentage-point change, or approximately a 26% relative reduction."
-      },
-      {
-        "q": "Are cart and checkout abandonment interchangeable?",
-        "a": "No. They can use different entry events and populations; define the denominator before comparing rates."
-      },
-      {
-        "q": "Does a before-and-after improvement prove causality?",
-        "a": "Not by itself. Traffic mix, seasonality and other changes must be considered alongside the intervention."
-      },
-      {
-        "q": "How do you reduce checkout abandonment?",
-        "a": "Find the exact step where people leave, watch session recordings to learn why, then fix that friction first: unclear costs, strict validation or failed payments. At Sierra Living Concepts this approach moved checkout abandonment from 73.1% to 53.9%."
-      },
-      {
-        "q": "Is a high checkout abandonment rate normal?",
-        "a": "Yes. Baymard Institute's research finds that most online carts are abandoned, so a high rate alone is not alarming. Compare the rate with the store's own history and fix the steps that lose the most people."
       }
     ]
   },
