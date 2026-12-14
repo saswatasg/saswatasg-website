@@ -1,7 +1,25 @@
-# Fieldnotes V3.2 · release held
-14 December 2026 · feat/fieldnotes-beverage-study · implementation 6e0c1ce4ec7c8c4d4ba0961095cb71672a74f45f
+# Fieldnotes V3.2 · Vercel pilot
 
-The existing production deployment dpl_BfEDoWyxBCUrfMK9cicDnhh5RWTY matches main 2c1bad68e70c45eb26ae08bfaf56642e7027eb9f. The project is saswatasg-website, Vite with Vercel Node handlers. No production changes or new Vercel deployment. The preview HTML runs offline, has no fetch call and cannot collect responses.
+14 December 2026 • [Public study](https://saswatasg.com/research/beverage-study/) • [Released source](https://github.com/saswatasg/saswatasg-website/commit/ee814da)
+
+## Release evidence
+
+The prior deployment dpl_BfEDoWyxBCUrfMK9cicDnhh5RWTY matched main 2c1bad6. The design refresh 2013a44 added an original SVG illustration, progress transitions, sticky controls, selection feedback and a brief celebration. The first production release served the robots meta directive but the wildcard header missed the directory. Commit ee814da added both URL forms. Final production deployment dpl_BwE1PqyL11PSot4SybgPUbxGhQuy used the same Vite project and serverless Node function. No DNS or unrelated application edits.
+
+The protected preview dpl_3bH1zY2cgbvKX2W8ounWNYpph96a was tested using the Vercel CLI with synthetic POSTs and each request's actual origin. All three payloads and generated fields matched private readback. Two concurrent identical choice POSTs returned 200 for one row. A modified comment with the same UUID returned 409. Preview dpl_H8cX6Psd8cwy34dsLFVFDBaHgJSo passed the scoped directory header check.
+
+Chrome used touch emulation at 390 × 844 for a full production journey with the reserved QA source. HTTP 200 returned the submitted UUID, with the confirmation visible after reload and no second POST. Confetti appeared once. The explicit test label routed the production write to test_responses. This checks the deployed handler and actual workbook without inserting a participant record. The participant tab has deliberately not received a test submission.
+
+| Environment | Module | Verified synthetic ID |
+|---|---|---|
+| Preview | choice | 1dd26c4a-c4a0-421f-a71d-96d1f11e0e2e |
+| Preview | motivation | f50e15ab-a5c0-4d01-a463-d3305f19135b |
+| Preview | pricing | da9fa16b-f3f1-4ffd-9e1d-0274c3c7dff7 |
+| Production | choice | 715d9e78-b92a-4875-8ce8-f49f59c557cb |
+
+All four test records were read back and compared against their submitted JSON including module, assigned fields and answers, then cleared by matching the exact synthetic IDs in the test tab. Headers retained. Drive permission check showed owner-only access. No publicly readable responses.
+
+The survey and three module assets returned 200 over HTTPS with noindex. Home, /work and /about matched their earlier page titles and response lengths on the first release. GitHub CI reproduced the pre-existing portfolio chat failure at tests/portfolio-chat.test.js line 121. The Vercel production build succeeded separately.
 
 ## Executed checks
 
@@ -18,8 +36,7 @@ The existing production deployment dpl_BfEDoWyxBCUrfMK9cicDnhh5RWTY matches main
 | npm test | Compare with untouched baseline | 114/115 on both. Same existing tests/portfolio-chat.test.js line 121 failure around Meldstead follow-up ranking. Unrelated code left intact. |
 | Offline preview | Browser completion with no HTTP requests | Corrected a bundling alias, then completed the file in Chrome at 390 px with no page errors or HTTP requests. |
 
-## Outstanding gates
 
-Drive metadata and Sheets readback showed one owner, no sharing, one eight-cell response header, no response rows and the existing README. Created and saved the bound script. Google displayed an unverified-app warning during initialization. No authorization grant, web app deployment, server secret transfer, synthetic Sheet writes, cleanup or participant collection confirmed. Test IDs in Google are therefore absent. No public pilot, preview deployment or real API evidence. Keep the release on hold until the authorization, hosting purpose and retention questions are resolved.
+## Limitations and fieldwork
 
-After approval, run the release sequence in README. Include real simultaneous duplicate requests, changed payload, confirmation after timeout, preview and controlled production readback, then clean only verified test IDs. Recheck HTTPS headers, exact route, assets, unrelated routes and private permissions. Physical phones, assistive technology sessions, human completion times, broad recruitment, production load and analysis of real observations remain untested. The current assignment is client-generated and unsigned. Screen count and timing require a 40–60 adult pilot before wider distribution.
+The tests used browser emulation. Physical phone and screen reader sessions, human completion times, large-scale load and inference on real observations are outstanding. A lost confirmation was simulated locally. The script serializes per-ID checks and writes but cannot enforce one response per human. Collection is for personal, noncommercial research. The 12-month limit requires manual removal of responses and private exports. No recurring job or participant invitation has been created. Pilot with 40–60 consenting adults and recalibrate duration before wider use. See DATA_DICTIONARY.md for analysis thresholds. This document supersedes the earlier pre-release QA snapshot.
