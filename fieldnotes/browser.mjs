@@ -63,6 +63,11 @@ try {
       btn = (n) => l("#options button").nth(n).click();
     const state = () => page.evaluate(() => JSON.parse(localStorage.fn32live));
     page.on("dialog", (d) => d.accept());
+    if (["pricing", "motivation"].includes(module))
+      await page.screenshot({
+        path: "../intro-" + module + ".png",
+        fullPage: true,
+      });
     if (module === "decline") await click("#decline");
     else {
       await l("#agree").focus();

@@ -71,17 +71,24 @@ function start() {
   session = null;
   storage("removeItem");
   $("bar").style.width = "0%";
-  show(
-    common[0].title,
-    "<p>" +
-      common[0].intro +
-      '</p><p>After you agree, a draft stays on this device where possible. Only submitted answers go to a private Google Sheet for aggregate research. Some people make product choices and select both most and least important features.</p><details><summary>Privacy, withdrawal and contact</summary>Study owner Saswata Subhra Sengupta and authorized researchers can access answers, broad age and region, random ID, assignment, timing and recruitment source for up to 12 months. Hosting providers may log IP addresses. No marketing. Reset any unfinished draft here. For questions or deletion, email <a href="mailto:saswatasg@gmail.com">saswatasg@gmail.com</a> with your reference. Aggregated results cannot be withdrawn.</details><button id="agree" class="choice">' +
-      consent +
-      '</button><button class="choice" id="decline">' +
-      common[0].opts[1] +
-      "</button>",
-    "1 / up to 18 · ~3–5 min",
-  );
+  $("progress").textContent = "1 / up to 18 · 3–5 min";
+  main.innerHTML = `<section class="opening">
+    <div class="visual"></div>
+    <div class="copy">
+      <div class="label">Indian beverage study</div>
+      <h1 tabindex="-1">Help shape the next generation of <em>drinks.</em></h1>
+      <p>What do you reach for, and what’s missing from the shelf? Even if you rarely buy packaged drinks, we’d love your perspective.</p>
+      <p>For adults living in India. Take part voluntarily and stop anytime. No name, email or phone requested.</p>
+      <details><summary>How your answers are used</summary>
+      We ask about habits and preferences. Some questions ask for both most and least important features. A draft stays on this device where possible. Reset it anytime before submission. Only submitted answers go to a private Google Sheet for aggregate research.
+      Saswata Subhra Sengupta and authorized researchers can access answers, broad age and region, random ID, assignment, timing and recruitment source for up to 12 months. Hosting providers may log IP addresses. No marketing. To request deletion, email <a href="mailto:saswatasg@gmail.com">saswatasg@gmail.com</a> with your reference. Aggregated results cannot be withdrawn.</details>
+      <strong>Are you 18+ and willing to participate?</strong>
+      <button style="margin-top:14px" id="agree">${consent}</button>
+      <button id="decline">${common[0].opts[1]}</button>
+    </div></section>`;
+  main.querySelector(".visual").append($("art").content.cloneNode(true));
+  main.querySelector("h1").focus({ preventScroll: true });
+  window.scrollTo(0, 0);
   $("agree").onclick = () => {
     session = assign(
       /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,39}$/.test(source) ? source : "direct",
@@ -125,6 +132,9 @@ function render() {
   const box = $("options"),
     next = $("next"),
     buttons = [];
+  if (x.id === "region") box.className = "short cities";
+  if (x.type === "multi") box.className = "short multi";
+  if (x.id === "last") box.className = "short";
   function option(html, active, choose, attr = "choice", name) {
     const b = document.createElement("button");
     b.className = attr;
@@ -334,6 +344,7 @@ async function submit() {
       if (!r.ok || reply.ok !== true || reply.id !== session.id) throw Error();
     }
     finish(session.id);
+    if (Element.prototype.animate) requestAnimationFrame(celebrate);
   } catch {
     $("message").textContent =
       "Saving has not been confirmed. Keep this tab open and retry with the same answers.";
@@ -373,3 +384,43 @@ else if (draft?.session?.completed) {
     if (confirm("Clear this draft?")) start();
   };
 } else start();
+
+function celebrate() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const palette = ["#17735a", "#ef7956", "#ebaf2d", "#669da2", "#ec9aab"];
+  for (let j = 0; j < 64; j++) {
+    const chip = document.createElement("i");
+    chip.setAttribute("aria-hidden", "true");
+    chip.className = "confetti";
+    const side = j % 2 ? 1 : -1;
+    chip.style.cssText =
+      "position:fixed;z-index:2;pointer-events:none;left:" +
+      (side === 1 ? 0 : 99) +
+      "%;top:58%;width:7px;height:12px;border-radius:2px;background:" +
+      palette[j % 5];
+    document.body.append(chip);
+    const dx = side * (12 + Math.random() * 65),
+      v = 90 + Math.random() * 110;
+    const frames = Array.from({ length: 31 }, (_, i) => {
+      const t = i / 30;
+      return {
+        transform:
+          "translate(" +
+          dx * (1 - (1 - t) ** 2) +
+          "vw," +
+          (t * (v + 49) * t - v * t) +
+          "vh) rotate(" +
+          t * 800 * side +
+          "deg) rotateY(" +
+          t * 990 +
+          "deg)",
+        opacity: Math.min(1, (1 - t) * 5),
+      };
+    });
+    chip.animate(frames, {
+      duration: 1300 + Math.random() * 750,
+      delay: Math.random() * 160,
+      fill: "both",
+    }).onfinish = () => chip.remove();
+  }
+}

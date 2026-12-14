@@ -1,389 +1,122 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width, initial-scale=1"
-  /><meta name="robots" content="noindex,nofollow" /><title>
-    Fieldnotes · Beverage study</title
-  ><style>
-    :root {
-      font-family: system-ui, sans-serif;
-      color: #18352f;
-      background: #f8f5ec;
-    }
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      margin: 0;
-    }
-    header {
-      padding: 24px max(5vw, 20px);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-    }
-    #rail {
-      height: 5px;
-      background: #deded0;
-    }
-    #bar {
-      height: 5px;
-      background: #217b65;
-      transition: width 0.3s;
-    }
-    main {
-      max-width: 850px;
-      margin: 6vh auto;
-      padding: 0 22px 100px;
-    }
-    h1 {
-      font-size: clamp(27px, 4vw, 43px);
-      line-height: 1.1;
-      letter-spacing: -0.035em;
-      margin: 14px 0;
-    }
-    p {
-      line-height: 1.5;
-      color: #50645e;
-    }
-    small {
-      color: #526960;
-    }
-    button,
-    input,
-    textarea,
-    select {
-      font: inherit;
-    }
-    button {
-      cursor: pointer;
-    }
-    button.choice {
-      display: block;
-      text-align: left;
-      width: 100%;
-      border: 1px solid #cbd3c6;
-      background: white;
-      border-radius: 12px;
-      padding: 13px 16px;
-      margin: 8px 0;
-      color: inherit;
-    }
-    button.choice.on {
-      background: #e0f0e6;
-      border: 2px solid #217b65;
-      padding: 12px 15px;
-    }
-    button.primary {
-      background: #18352f;
-      color: white;
-      border: 0;
-      padding: 14px 25px;
-      border-radius: 9px;
-      font-weight: 700;
-    }
-    button.secondary {
-      background: transparent;
-      border: 1px solid #a8b8a9;
-      padding: 13px 18px;
-      border-radius: 9px;
-    }
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-    textarea,
-    input {
-      width: 100%;
-      padding: 15px;
-      border: 1px solid #a8b8a9;
-      background: white;
-      border-radius: 9px;
-      color: inherit;
-    }
-    textarea {
-      min-height: 115px;
-    }
-    footer {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      margin-top: 24px;
-    }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-    .cards button {
-      margin: 0;
-      min-height: 230px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .price {
-      font-size: 26px;
-      font-weight: 800;
-    }
-    .label {
-      font-size: 12px;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: #217b65;
-      font-weight: 800;
-    }
-    .matrix {
-      display: grid;
-      grid-template-columns: 1fr 78px 78px;
-      gap: 6px;
-      align-items: center;
-    }
-    .matrix button {
-      padding: 9px;
-      border: 1px solid #a8b8a9;
-      border-radius: 8px;
-      background: white;
-    }
-    .matrix button.on {
-      background: #217b65;
-      color: white;
-    }
-    .notice {
-      background: #e8eee2;
-      padding: 12px 15px;
-      border-radius: 8px;
-      font-size: 13px;
-    }
-    .scale {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .scale button {
-      flex: 1;
-      min-width: 42px;
-      text-align: center;
-    }
-    a {
-      color: #217b65;
-    }
-    @media (max-width: 550px) {
-      main {
-        margin: 3vh auto;
-      }
-      .cards {
-        grid-template-columns: 1fr;
-      }
-      .cards button {
-        min-height: 0;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 4px;
-      }
-      .cards .price {
-        grid-row: 1;
-        grid-column: 2;
-        text-align: right;
-      }
-      header {
-        padding: 18px;
-      }
-      .matrix {
-        grid-template-columns: 1fr 64px 64px;
-      }
-    }
-    .time {
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0;
-      color: #50645e;
-    }
-    .likert {
-      display: grid;
-      grid-template-columns: 1fr repeat(5, 38px);
-      gap: 5px;
-      align-items: center;
-      margin: 12px 0;
-    }
-    .likert button {
-      min-height: 40px;
-      border: 1px solid #a8b8a9;
-      background: white;
-      border-radius: 8px;
-      color: #18352f;
-    }
-    .likert button.on {
-      background: #217b65;
-      color: white;
-    }
-    .likert span {
-      font-size: 14px;
-    }
-    .hint {
-      font-size: 12px;
-    }
-    .error {
-      color: #a63724;
-    }
-    .choice:focus-visible,
-    button:focus-visible {
-      outline: 3px solid #e8a84c;
-      outline-offset: 3px;
-    }
-    @media (max-width: 550px) {
-      .likert {
-        grid-template-columns: repeat(5, 1fr);
-      }
-      .likert span {
-        grid-column: 1/-1;
-      }
-      .cards button {
-        min-height: 0;
-      }
-      header {
-        gap: 8px;
-        align-items: flex-start;
-      }
-      .time {
-        text-align: right;
-      }
-    }
-    header {
-      max-width: 1080px;
-      margin: auto;
-    }
-    main {
-      max-width: 760px;
-      margin: 4vh auto;
-    }
-    button {
-      min-height: 46px;
-      touch-action: manipulation;
-      color: inherit;
-    }
-    button.choice {
-      border-radius: 14px;
-    }
-    button.on {
-      box-shadow: inset 4px 0 #217b65;
-    }
-    button.choice small {
-      display: block;
-      margin-top: 4px;
-      line-height: 1.4;
-    }
-    h1 {
-      font-family: Georgia, serif;
-      font-weight: 500;
-      line-height: 1.12;
-      letter-spacing: -0.025em;
-    }
-    h1:focus {
-      outline: none;
-    }
-    footer {
-      background: #f8f5ec;
-      padding: 12px 0;
-    }
-    footer .primary {
-      margin-left: auto;
-    }
-    a,
-    .label {
-      color: #17614f;
-    }
-    .matrix span,
-    .cards button {
-      overflow-wrap: anywhere;
-    }
-    .cards button.choice {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin: 0;
-    }
-    .cards strong {
-      min-height: 76px;
-    }
-    .price {
-      color: #155d4e;
-    }
-    details {
-      margin: 12px 0;
-      line-height: 1.5;
-    }
-    summary {
-      cursor: pointer;
-      padding: 10px 0;
-    }
-    textarea {
-      resize: vertical;
-    }
-    button:focus-visible,
-    .choice:focus-visible {
-      outline: 3px solid #986217;
-    }
-    #notice {
-      margin: auto;
-      text-align: center;
-      background: #fff2cb;
-    }
-    #notice:empty {
-      display: none;
-    }
-    @media (max-width: 620px) {
-      main {
-        padding: 0 16px 45px;
-        margin: 20px auto;
-      }
-      .cards {
-        grid-template-columns: 1fr;
-      }
-      .cards button.choice {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        font-size: 14px;
-        gap: 4px;
-      }
-      .cards strong {
-        min-height: 0;
-        grid-column: 1/-1;
-        padding-right: 66px;
-        grid-row: 1;
-      }
-      .cards .price {
-        grid-column: 2;
-        grid-row: 1;
-        font-size: 22px;
-      }
-      .matrix {
-        grid-template-columns: minmax(0, 1fr) 66px 66px;
-        font-size: 14px;
-      }
-      header {
-        letter-spacing: 0;
-      }
-      header span:first-child {
-        max-width: 45%;
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        transition: none !important;
-      }
-    }
-  </style>
-  <header>
-    <span>FIELDNOTES / BEVERAGE STUDY</span
-    ><span class="time" id="progress" role="status">~3–5 min</span>
-  </header>
-  <div id="rail"><div id="bar"></div></div>
-  <div id="notice" role="status"></div>
-  <main id="main"></main>
-  <script type="module" src="/research/beverage-study/app.js"></script>
-</html>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#faf7ed">
+<title>Fieldnotes · Indian beverage study</title>
+<style>
+:root{color-scheme:light;--ink:#103f36;--leaf:#12634d;--muted:#50675e;--paper:#faf7ed;--line:#d9ded1;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 88% 12%,#f5eac780,transparent 46%);min-height:100svh}
+header,#rail{width:min(90%,1100px);margin:auto}
+header{padding:28px 0 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;gap:10px;align-items:center;font:italic bold 26px Georgia;letter-spacing:-1.3px}
+.brand svg{width:32px;height:32px}
+#progress{font-size:14px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+#rail{height:5px;border-radius:8px;background:#e3e5d7;overflow:hidden}
+#bar{width:0;height:100%;background:var(--leaf);border-radius:8px;transition:width .38s ease}
+#notice:not(:empty){text-align:center;background:#ffedb8;padding:8px;font-size:14px;margin-top:12px}
+main{max-width:720px;margin:clamp(28px,7vh,86px) auto;padding:0 24px 36px}
+main:has(.opening){max-width:1110px}
+.opening{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:4%}
+.visual{grid-column:2;grid-row:1;position:relative}
+.visual svg{width:100%;display:block;overflow:visible}
+.copy{grid-column:1;grid-row:1}
+.label{font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.14em;color:#256552;display:flex;align-items:center;gap:10px}
+.label:before{content:'';width:22px;height:2px;background:#dc7246}
+h1{font:normal clamp(32px,4vw,46px)/1.1 Georgia,serif;letter-spacing:-.038em;margin:16px 0 22px;text-wrap:balance}
+.opening h1{font-size:clamp(48px,5.3vw,74px);line-height:1.02}
+em{color:var(--leaf)}
+h1:focus{outline:none}
+p,details{font-size:17px;line-height:1.55;color:var(--muted);margin:12px 0 20px}
+details{font-size:14px;margin:6px 0 14px}
+summary{padding:12px 0;cursor:pointer;color:var(--leaf);font-weight:600}
+a{color:var(--leaf)}
+button,textarea{font:inherit;color:inherit}
+button{border:1px solid var(--line);border-radius:16px;min-height:48px;padding:13px 18px;background:#fffefa;cursor:pointer;touch-action:manipulation;transition:background .16s,border-color .16s,box-shadow .16s,transform .16s}
+button:enabled:active{transform:scale(.985)}
+button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid #ab500f;outline-offset:3px}
+@media(hover:hover){button:enabled:hover{border-color:var(--leaf);box-shadow:0 3px 10px #1749350d}}
+button.primary,#agree{background:var(--ink);color:white;border:0;font-weight:650;padding:17px 24px;border-radius:40px}
+button.primary:enabled:hover,#agree:hover{background:var(--leaf)}
+#agree,#decline{width:100%;display:block}
+#agree:after,.primary:after{content:' →';margin-left:10px}
+#decline,#reset{background:transparent;border:0;text-decoration:underline;text-underline-offset:4px;color:var(--muted);font-size:14px}
+#reset{padding-left:0}
+#options{display:grid;gap:9px;margin-top:22px}
+#options.short{grid-template-columns:repeat(2,minmax(0,1fr))}
+.choice{text-align:left;width:100%;font-weight:520;line-height:1.32;padding:15px 16px;overflow-wrap:anywhere}
+#options:not(.cards) .choice{padding-left:49px;position:relative}
+#options:not(.cards) .choice:before{content:'';position:absolute;left:16px;top:calc(50% - 10px);border:1.5px solid #9aaba2;width:18px;height:18px;border-radius:50%}
+#options.multi .choice:before{border-radius:5px}
+#options .choice.on:before{background:var(--leaf);box-shadow:inset 0 0 0 4px #f0fff6;border-color:var(--leaf)}
+#options.multi .choice.on:before{content:'✓';text-align:center;color:white;font-size:14px;box-shadow:none}
+button.on{background:#e3f3e7;border-color:var(--leaf);box-shadow:inset 0 0 0 1px var(--leaf)}
+small{display:block;color:var(--muted);line-height:1.4;margin-top:5px;font-weight:400}
+#count{grid-column:1/-1}
+footer{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:14px 0;margin-top:10px;position:sticky;bottom:0;background:var(--paper);box-shadow:0 -10px 12px var(--paper);z-index:1}
+#back{border:0;background:transparent;padding-left:2px}
+#back:before{content:'← ';margin-right:5px}
+#error,#message{color:#a13420}
+#error:empty{display:none}
+textarea{display:block;margin:8px 0;min-height:136px;width:100%;padding:16px;border-radius:16px;border:1px solid var(--line);background:#fffefa;resize:vertical}
+.matrix{grid-template-columns:minmax(0,1fr) 84px 84px;align-items:center}
+.matrix b:nth-child(n+2){text-align:center}
+.matrix button{padding:10px}
+.matrix button.on{color:white;background:var(--leaf)}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards button{display:grid;gap:7px;font-size:15px}
+.cards strong{min-height:80px}
+.price{font:bold 26px Georgia;color:var(--leaf)}
+@keyframes enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-7px)}}
+@media(prefers-reduced-motion:no-preference){.visual svg{animation:bob 6s ease-in-out infinite}main>*:not(footer){animation:enter .26s ease-out both}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:750px){
+header{padding:16px 0}.brand{font-size:22px;gap:6px}.brand svg{width:26px}#progress{font-size:12px}
+main{margin:24px auto;padding:0 18px 22px}.opening{display:flex;flex-direction:column;gap:10px}.visual{width:min(47vw,190px);margin:-10px auto 0}
+.opening h1{font-size:clamp(36px,9.5vw,49px);margin:12px 0 14px}
+p{font-size:16px;margin:8px 0 14px}details{margin:0 0 6px}
+#agree,.primary{font-size:15px;padding:16px 12px}
+#options{gap:7px;margin-top:14px}
+#options.short:not(.cities){grid-template-columns:1fr}
+#options.cities .choice{font-size:15px;padding:13px 8px 13px 36px}
+#options.cities .choice:before{left:9px}
+.cities button:last-child{grid-column:1/-1}
+.matrix{grid-template-columns:minmax(0,1fr) 62px 62px;font-size:14px}
+.cards{grid-template-columns:1fr}.cards button{grid-template-columns:1fr 1fr;font-size:14px;gap:4px;padding:12px}
+.cards strong{grid-column:1/-1;grid-row:1;min-height:0;padding-right:61px}
+.price{grid-column:2;grid-row:1;text-align:right;font-size:22px}
+h1{font-size:29px;margin:12px 0}.label{font-size:11px}
+}
+</style></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#103f36"/><path d="M7 22Q6 8 24 7Q26 24 7 22M7 22L21 10" fill="#f4cd70" stroke="#103f36" stroke-width="1.5"/></svg>Fieldnotes</div><span id="progress" role="status">3–5 min</span></header>
+<div id="rail"><div id="bar"></div></div><div id="notice" role="status"></div><main id="main"></main>
+<template id="art">
+<svg viewBox="0 0 420 368" fill="none" aria-hidden="true">
+<path d="M57 180C25 83 150 8 241 43S417 163 374 248 211 356 108 302 73 228 57 180" fill="#e2ebcf"/>
+<ellipse cx="214" cy="321" rx="142" ry="12" fill="#113e35" opacity=".12"/>
+<g stroke="#153f35" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-12 154 205)">
+<path d="M128 62h51v69c0 27 35 32 35 72v94q0 19-19 19h-82q-19 0-19-19v-94c0-40 34-45 34-72Z" fill="#57a984"/>
+<path d="M128 68v63c0 26-34 35-34 72v94q0 19 19 19h13q-14 0-14-23v-91c0-36 29-47 29-71V68" fill="#92d4ac" stroke="none"/>
+<rect x="123" y="48" width="61" height="22" rx="6" fill="#f59364"/>
+<path d="M134 53v11m10-11v11m10-11v11m10-11v11m10-11v11M98 197q56 14 112 0v83q-56 12-112 0Z" fill="#fff6d7"/>
+<path d="M150 216q-4 19-24 25 20 2 24 24 6-21 24-24-20-6-24-25" fill="#ef8657"/>
+</g>
+<g transform="rotate(13 275 221)">
+<rect x="209" y="122" width="126" height="188" rx="22" fill="#f2926a"/>
+<path d="M210 175q50-25 78 3t46-1v82q-34 18-57-4t-67 0Z" fill="#ffe094"/>
+<rect x="218" y="114" width="108" height="12" rx="6" fill="#fff9df"/>
+<rect x="218" y="304" width="108" height="10" rx="5" fill="#fff9df"/>
+<path d="M224 145v18m0 105v16" stroke="#ffe1ba" stroke-width="6"/>
+<circle cx="273" cy="215" r="25" fill="#fff6d7"/><path d="M262 207v5m20-5v5m-21 8q11 13 22 0"/>
+</g>
+<path d="M208 51q1 25 24 28-23 4-24 27-4-23-24-27 21-3 24-28M364 78q1 17 17 18-16 3-17 19-4-16-17-19 14-1 17-18" fill="#ffd16c"/>
+<path d="M43 139l22 18m-34 9 24 6m302 82 24-12m-25 28 25 3" />
+<circle cx="278" cy="76" r="12" fill="#fff8e6"/><circle cx="317" cy="43" r="7" fill="#f29660"/><circle cx="54" cy="239" r="10" fill="#ffd16c"/>
+</g></svg>
+</template>
+<script type="module" src="/research/beverage-study/app.js"></script></body></html>
