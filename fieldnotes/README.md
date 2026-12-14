@@ -1,3 +1,11 @@
+# Fieldnotes V3.3 • 14 December 2026
+
+New choice sessions use priority0 and priority1. Each maps the five assigned features to integers from 1 (low priority) to 5 (top priority). Ties are allowed. The same feature can appear twice. Budget 24 seconds per screen, 299 seconds for the choice route. Treat these as ordinal ratings. Use priority_v33.csv for these results. Only resumed V3.2 sessions retain the most/least tasks. Never combine scores across instruments.
+
+The private contacts tab holds signup_id (independent UUID), date_utc (day), email, first_name (optional), project_updates and sampling_invites (separate permissions), consent_version (contact-1) and test_flag. Use test_contacts for marked tests only. Provision both tabs with those eight headers before deployment. Exclude both from survey exports. Never join signups to responses. Review for duplicate and unverified emails before any outreach. Honour withdrawals and remove details within 12 months of signup. No automatic mailing or deletion runs.
+
+## V3.2 baseline and shared setup
+
 # Fieldnotes · Indian beverage pilot V3.2
 
 The public files under public/research/beverage-study run independently of the portfolio shell. Only the canonical production hostname can submit in the UI. All other hosts and ?preview display a rehearsal with no network writes. The server accepts only its exact preview deployment origin or the production origin. The user cannot select a module. Use only broad recruitment tags such as src=campus. Never include respondent identifiers.

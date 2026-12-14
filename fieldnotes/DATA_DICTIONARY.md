@@ -1,3 +1,11 @@
+# Fieldnotes V3.3 • 14 December 2026
+
+New choice sessions use priority0 and priority1. Each maps the five assigned features to integers from 1 (low priority) to 5 (top priority). Ties are allowed. The same feature can appear twice. Budget 24 seconds per screen, 299 seconds for the choice route. Treat these as ordinal ratings. Use priority_v33.csv for these results. Only resumed V3.2 sessions retain the most/least tasks. Never combine scores across instruments.
+
+The private contacts tab holds signup_id (independent UUID), date_utc (day), email, first_name (optional), project_updates and sampling_invites (separate permissions), consent_version (contact-1) and test_flag. Use test_contacts for marked tests only. Provision both tabs with those eight headers before deployment. Exclude both from survey exports. Never join signups to responses. Review for duplicate and unverified emails before any outreach. Honour withdrawals and remove details within 12 months of signup. No automatic mailing or deletion runs.
+
+## V3.2 baseline and shared setup
+
 # V3.2 codebook and analysis decisions • 14 December 2026
 
 The existing workbook title and README refer to v2. Keep them intact. Use the eight existing columns and version-specific JSON, with no rewrite of historical rows.
@@ -6,7 +14,7 @@ The existing workbook title and README refer to v2. Keep them intact. Use the ei
 |---|---|
 | response_id | UUIDv4, generated only on agreement. Use to match deletion requests and deduplicate. |
 | received_at_utc | Server receipt, ISO UTC |
-| version | v3.2 |
+| version | v3.2 or v3.3 |
 | module | choice, motivation or pricing |
 | status | complete only |
 | source | Unverified short campaign tag. direct by default. fieldnotesQA reserved. |

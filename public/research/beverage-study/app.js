@@ -46,18 +46,18 @@ function end() {
   session = null;
   show("Thank you.", "<p>No answers were submitted.</p>");
 }
-function finish(id) {
-  storage("setItem", JSON.stringify({ done: id }));
+function finish(id, preference = "", test = false) {
+  storage("setItem", JSON.stringify({ done: id, preference, test }));
   progress(1);
   show(
-    preview ? "Preview complete" : "Thank you for your time.",
-    preview
-      ? "<p>No answers were sent.</p>"
-      : '<p>Your response has been recorded. Keep this reference to request deletion from saswatasg@gmail.com.</p><code style="overflow-wrap:anywhere">' +
-          esc(id) +
-          "</code>",
+    "Thank you for helping me get this right.",
+    `<p>When I started this project, I had a few ideas about what was missing from the drinks shelf. I’d much rather hear what you actually reach for. Thank you for taking the time to tell me.</p>
+    <p class="signature">Saswata</p>
+    ${preview ? "<p>Preview complete. No answers were sent.</p>" : '<details><summary>Your survey is saved · View reference</summary>To request deletion, email <a href="mailto:saswatasg@gmail.com">saswatasg@gmail.com</a> with this reference.<br><code style="overflow-wrap:anywhere">' + esc(id) + "</code></details>"}
+    <section id="followup"></section>`,
     "Complete",
   );
+  offerSignup(id, preference, test);
   if (preview) {
     main.insertAdjacentHTML(
       "beforeend",
@@ -82,10 +82,10 @@ function start() {
     <div class="copy">
       <h1 tabindex="-1">What does India drink?</h1>
       <p>Tell us what you pick from the drinks shelf and what you wish you could find there. Rarely buy packaged drinks? You can take part too.</p>
-      <p class="terms">For adults living in India. You can stop at any time. We don’t ask for your name, email or phone number.</p>
+      <p class="terms">For adults living in India. You can stop at any time. No contact details are needed. After the survey, you can choose to hear from us.</p>
       <details><summary>Privacy and study details</summary>
-      We ask about habits and preferences. Some questions ask for both most and least important features. A draft stays on this device where possible. Reset it anytime before submission. Only submitted answers go to a private Google Sheet for aggregate research.
-      Saswata Subhra Sengupta and authorized researchers can access answers, broad age and region, random ID, assignment, timing and recruitment source for up to 12 months. Hosting providers may log IP addresses. No marketing. To request deletion, email <a href="mailto:saswatasg@gmail.com">saswatasg@gmail.com</a> with your reference. Aggregated results cannot be withdrawn.</details>
+      We ask about habits and preferences. Some people rate the priority of drink features. A draft stays on this device where possible. Reset it anytime before submission. Only submitted answers go to a private Google Sheet for aggregate research.
+      Saswata Subhra Sengupta and authorized researchers can access answers, broad age and region, random ID, assignment, timing and recruitment source for up to 12 months. Hosting providers may log IP addresses. Survey answers are never used to sign you up. Optional email signups are stored separately. To request deletion, email <a href="mailto:saswatasg@gmail.com">saswatasg@gmail.com</a> with your reference. Aggregated results cannot be withdrawn.</details>
 
       <button id="agree">${consent} ${arrow}</button>
       <button id="decline">${common[0].opts[1]}</button>
@@ -149,7 +149,11 @@ function render() {
       " left",
   );
   const instruction = parts[1]
-    ? (x.type === "cbc" ? "Choice " : "Pair ") + parts[1]
+    ? (x.type === "cbc"
+        ? "Choice "
+        : x.type === "priority"
+          ? "Set "
+          : "Pair ") + parts[1]
     : x.id === "last"
       ? "Pick the closest match"
       : x.type === "multi"
@@ -198,14 +202,19 @@ function render() {
       b.setAttribute("aria-pressed", test());
     }
     const z = a[x.id];
+    if (x.type === "priority")
+      $("rated").textContent =
+        x.opts.filter((o) => z?.[o]).length + " of 5 rated";
     next.disabled =
       x.type === "text"
         ? false
         : x.type === "multi"
           ? !z?.length
-          : x.type === "maxdiff"
-            ? !(z?.best && z?.worst)
-            : z === undefined;
+          : x.type === "priority"
+            ? !x.opts.every((o) => z?.[o])
+            : x.type === "maxdiff"
+              ? !(z?.best && z?.worst)
+              : z === undefined;
     if (x.type === "text")
       next.textContent = preview
         ? "Finish preview"
@@ -239,6 +248,29 @@ function render() {
       "My usual drink / none of these",
       () => a[x.id] === 3,
       () => (a[x.id] = 3),
+    );
+  } else if (x.type === "priority") {
+    box.className = "ratings";
+    for (const feature of x.opts) {
+      const group = document.createElement("fieldset");
+      group.innerHTML = "<legend>" + esc(feature) + "</legend>";
+      box.append(group);
+      for (let n = 1; n <= 5; n++) {
+        option(
+          String(n),
+          () => a[x.id]?.[feature] === n,
+          () => {
+            (a[x.id] ??= {})[feature] = n;
+          },
+          "score",
+          feature + ", " + n + " of 5",
+        );
+        group.append(box.lastElementChild);
+      }
+    }
+    next.insertAdjacentHTML(
+      "beforebegin",
+      '<span id="rated" role="status"></span>',
     );
   } else if (x.type === "maxdiff") {
     box.className = "matrix";
@@ -378,7 +410,7 @@ async function submit() {
       const reply = await r.json();
       if (!r.ok || reply.ok !== true || reply.id !== session.id) throw Error();
     }
-    finish(session.id);
+    finish(session.id, "", session.source === "fieldnotesQA");
     if (Element.prototype.animate) requestAnimationFrame(celebrate);
   } catch {
     $("message").textContent =
@@ -397,7 +429,7 @@ if (draft?.session?.started < Date.now() - 7 * 86400000) {
   storage("removeItem");
   draft = null;
 }
-if (draft?.done && !preview) finish(draft.done);
+if (draft?.done && !preview) finish(draft.done, draft.preference, draft.test);
 else if (draft?.session?.completed) {
   session = draft.session;
   show(
@@ -458,4 +490,118 @@ function celebrate() {
       fill: "both",
     }).onfinish = () => chip.remove();
   }
+}
+
+function offerSignup(id, preference, test) {
+  const panel = $("followup");
+  const remember = (choice) =>
+    storage("setItem", JSON.stringify({ done: id, preference: choice, test }));
+  function done(choice) {
+    remember(choice);
+    panel.innerHTML =
+      '<p tabindex="-1" role="status">' +
+      (choice === "joined"
+        ? 'You’re on the list. I’ll only email you about what you selected. To unsubscribe, email <a href="mailto:saswatasg@gmail.com">saswatasg@gmail.com</a>.'
+        : "You’re all done. You can close this page.") +
+      "</p>";
+    panel.firstChild.focus();
+  }
+  if (preference === "joined" || preference === "declined") {
+    done(preference);
+    return;
+  }
+  panel.innerHTML = `<h2>Would you like to hear what happens next?</h2>
+ <p>If we develop a drink and it’s ready for sampling, I’d love to invite people who helped shape it first. You can also follow the project by email.</p>
+ <div id="invitation"><button class="primary" id="interested">Choose what to hear about</button><button id="declineContact">No thanks</button></div>`;
+  $("declineContact").onclick = () => done("declined");
+  $("interested").onclick = () => {
+    $("invitation").innerHTML =
+      `<form id="signup" method="post" autocomplete="off">
+    <fieldset><legend>Email me about</legend>
+    <label><input type="checkbox" id="updates">Project updates</label>
+    <label><input type="checkbox" id="sampling">Early sampling invitations, if available</label></fieldset>
+    <label>Email address<input type="email" id="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
+    <label>First name (optional)<input type="text" id="firstName" autocomplete="given-name" maxlength="60"></label>
+    <small>By signing up, you agree to emails from Saswata Subhra Sengupta about the topics you select. Your details stay private, separate from your answers, for up to 12 months. Email <a href="mailto:saswatasg@gmail.com">saswatasg@gmail.com</a> to unsubscribe or request deletion. Signing up doesn’t guarantee a sample.</small>
+    <p id="contactError" role="alert"></p>
+    <button class="primary" id="join">${preview ? "Preview signup" : "Sign me up"}</button>
+    <button type="button" id="cancelJoin">No thanks</button>
+   </form>`;
+    $("updates").focus();
+    $("signup").scrollIntoView({ block: "nearest" });
+    $("cancelJoin").onclick = () => done("declined");
+    let pending = null,
+      sending = false;
+    $("signup").onsubmit = async (event) => {
+      event.preventDefault();
+      if (sending) return;
+      const error = $("contactError");
+      const fail = (message) => {
+        error.textContent = message;
+        error.scrollIntoView({ block: "nearest" });
+      };
+      if (!pending) {
+        const updates = $("updates").checked,
+          sampling = $("sampling").checked;
+        if (!updates && !sampling)
+          return fail("Select at least one topic, or choose No thanks.");
+        const name = $("firstName").value.trim(),
+          email = $("email").value.trim();
+        if (name && !/^\p{L}[\p{L}\p{M} .’'-]*$/u.test(name))
+          return fail("Check your first name or leave it blank.");
+        if (preview) {
+          panel.innerHTML =
+            '<p role="status">Preview only. No contact details were sent.</p>';
+          return;
+        }
+        pending = {
+          kind: "signup",
+          consent: true,
+          consentVersion: "contact-1",
+          id: crypto.randomUUID(),
+          updates,
+          sampling,
+          email,
+          name,
+          test: !!test,
+        };
+      }
+      sending = true;
+      const form = $("signup");
+      const lock = (value) =>
+        form
+          .querySelectorAll("button,input")
+          .forEach((el) => (el.disabled = value));
+      lock(true);
+      $("join").textContent = "Saving…";
+      error.textContent = "";
+      try {
+        const r = await fetch("/api/research/beverage-study/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(pending),
+          signal: AbortSignal.timeout(24000),
+        });
+        if (r.status === 422) {
+          pending = null;
+          lock(false);
+          $("join").textContent = "Sign me up";
+          fail("Please check your email address and first name.");
+          return;
+        }
+        const result = await r.json();
+        if (!r.ok || result.ok !== true || result.id !== pending.id)
+          throw Error();
+        done("joined");
+      } catch {
+        $("join").disabled = false;
+        $("join").textContent = "Retry signup";
+        fail(
+          "Your survey is saved. Email signup hasn’t been confirmed. Retry here, or email saswatasg@gmail.com to check or withdraw.",
+        );
+      } finally {
+        sending = false;
+      }
+    };
+  };
 }

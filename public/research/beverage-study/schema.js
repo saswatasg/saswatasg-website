@@ -195,13 +195,18 @@ export function questions(st) {
     }
     for (let i = 0; i < 2; i++)
       add(
-        "md" + i,
-        `Which matters most and least? · ${i + 1} of 2`,
+        (st.version === "v3.3" ? "priority" : "md") + i,
+        st.version === "v3.3"
+          ? `How important is each feature? · ${i + 1} of 2`
+          : `Which matters most and least? · ${i + 1} of 2`,
         D.maxdiff[(st.md + i * 2) % 12],
         {
-          type: "maxdiff",
-          seconds: 18,
-          intro: "Choose one most important and one least important feature.",
+          type: st.version === "v3.3" ? "priority" : "maxdiff",
+          seconds: st.version === "v3.3" ? 24 : 18,
+          intro:
+            st.version === "v3.3"
+              ? "Rate each feature from 1 (low priority) to 5 (top priority). You can use a number more than once."
+              : "Choose one most important and one least important feature.",
         },
       );
   }
@@ -338,7 +343,7 @@ export function assign(source = "direct") {
     module = r < 45 ? "choice" : r < 75 ? "motivation" : "pricing",
     arm = random(3);
   const s = {
-    version: "v3.2",
+    version: "v3.3",
     consentVersion: "2026-12-14",
     designVersion: D.version,
     id: crypto.randomUUID(),
@@ -406,7 +411,7 @@ export function valid(s, now = Date.now()) {
   )
     return false;
   if (
-    s.version !== "v3.2" ||
+    !["v3.2", "v3.3"].includes(s.version) ||
     s.status !== "complete" ||
     s.consentVersion !== "2026-12-14" ||
     s.designVersion !== D.version ||
@@ -479,6 +484,11 @@ export function valid(s, now = Date.now()) {
         !/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(v)
       );
     if (type === "cbc") return index(v, 4);
+    if (type === "priority")
+      return (
+        keys(v, opts) &&
+        opts.every((o) => Number.isInteger(v[o]) && v[o] >= 1 && v[o] <= 5)
+      );
     if (type === "maxdiff")
       return (
         keys(v, ["best", "worst"]) &&

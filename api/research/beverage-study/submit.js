@@ -12,6 +12,32 @@ function stable(x) {
     );
   return x;
 }
+function validSignup(p) {
+  return (
+    Object.keys(p).sort().join() ===
+      "consent,consentVersion,email,id,kind,name,sampling,test,updates" &&
+    p.consentVersion === "contact-1" &&
+    p.consent === true &&
+    typeof p.id === "string" &&
+    /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(
+      p.id,
+    ) &&
+    typeof p.sampling === "boolean" &&
+    typeof p.updates === "boolean" &&
+    (p.sampling || p.updates) &&
+    typeof p.test === "boolean" &&
+    typeof p.name === "string" &&
+    p.name === p.name.trim() &&
+    p.name.length <= 60 &&
+    (!p.name || /^\p{L}[\p{L}\p{M} .’'-]*$/u.test(p.name)) &&
+    typeof p.email === "string" &&
+    p.email.length <= 254 &&
+    !p.email.includes("..") &&
+    /^[a-z0-9_][a-z0-9._+'-]{0,63}@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*\.[a-z]{2,63}$/i.test(
+      p.email,
+    )
+  );
+}
 export default async function submit(req, res) {
   res.setHeader("Cache-Control", "no-store");
   const send = (n, data = { ok: false }) => res.status(n).json(data);
@@ -47,7 +73,7 @@ export default async function submit(req, res) {
       chunks.push(Buffer.from(chunk));
     }
     p = JSON.parse(Buffer.concat(chunks).toString());
-    if (!valid(p)) return send(422);
+    if (p?.kind === "signup" ? !validSignup(p) : !valid(p)) return send(422);
   } catch {
     return send(400);
   }
@@ -57,7 +83,8 @@ export default async function submit(req, res) {
     !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)
   )
     return send(503);
-  const test = !production || p.source === "fieldnotesQA";
+  const test =
+    !production || (p.kind === "signup" ? p.test : p.source === "fieldnotesQA");
   const minute = Math.floor(Date.now() / 60000);
   if (!budget.has(minute)) {
     budget.clear();

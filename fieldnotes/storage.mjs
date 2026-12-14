@@ -130,13 +130,15 @@ while (seen.size < 3) {
     p.answers[x.id] =
       x.type === "text"
         ? "QA only"
-        : x.type === "maxdiff"
-          ? { best: x.opts[0], worst: x.opts[1] }
-          : x.type === "multi"
-            ? [x.opts[0]]
-            : x.type === "cbc"
-              ? 3
-              : x.opts[0];
+        : x.type === "priority"
+          ? Object.fromEntries(x.opts.map((o, j) => [o, j + 1]))
+          : x.type === "maxdiff"
+            ? { best: x.opts[0], worst: x.opts[1] }
+            : x.type === "multi"
+              ? [x.opts[0]]
+              : x.type === "cbc"
+                ? 3
+                : x.opts[0];
   p.completed = Date.now();
   p.status = "complete";
   if (lost) assert.equal(await send(p), 503);

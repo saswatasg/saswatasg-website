@@ -16,11 +16,13 @@ export function complete(s) {
         ? x.profiles[0].alt
         : x.type === "multi"
           ? [x.opts[0]]
-          : x.type === "maxdiff"
-            ? { best: x.opts[0], worst: x.opts[1] }
-            : x.type === "text"
-              ? ""
-              : x.opts[0];
+          : x.type === "priority"
+            ? Object.fromEntries(x.opts.map((o, j) => [o, j + 1]))
+            : x.type === "maxdiff"
+              ? { best: x.opts[0], worst: x.opts[1] }
+              : x.type === "text"
+                ? ""
+                : x.opts[0];
   return s;
 }
 const examples = {},
@@ -33,6 +35,8 @@ for (let i = 0; i < 20000; i++) {
   if (s.module === "choice") blocks.add(s.block * 2 + s.half);
   assert(valid(s));
 }
+const legacy = complete({ ...examples.choice, version: "v3.2", answers: {} });
+assert(valid(legacy));
 console.log(counts, blocks.size);
 assert.equal(blocks.size, 72);
 for (const s of Object.values(examples))
@@ -64,6 +68,28 @@ async function post(x, headers = {}, method = "POST") {
   };
   return submit(req, res);
 }
+const signup = {
+  kind: "signup",
+  id: crypto.randomUUID(),
+  test: true,
+  consentVersion: "contact-1",
+  consent: true,
+  email: "fieldnotes@example.com",
+  name: "",
+  updates: true,
+  sampling: false,
+};
+assert.equal(await post(signup), 503);
+for (const bad of [
+  { consent: false },
+  { updates: false },
+  { name: "=1" },
+  { email: "-invalid@example.com" },
+  { surveyId: c.id },
+  { email: "bad@" },
+  { sampling: "false" },
+])
+  assert.equal(await post({ ...signup, ...bad }), 422);
 assert.equal(await post(c), 503);
 assert.equal(await post("{"), 400);
 assert.equal(await post(" ".repeat(9000)), 413);
@@ -84,6 +110,20 @@ for (const x of [
     { age: 1 },
     { region: "Outside India" },
     { consent: false },
+    { priority0: {} },
+    {
+      priority0: {
+        ...c.answers.priority0,
+        [Object.keys(c.answers.priority0)[0]]: 6,
+      },
+    },
+    {
+      priority1: {
+        ...c.answers.priority1,
+        [Object.keys(c.answers.priority1)[1]]: 0,
+      },
+    },
+    { priority1: { ...c.answers.priority1, extra: 3 } },
     { md0: { best: "Taste", worst: "Taste" } },
     { md1: { best: "invalid", worst: "Taste" } },
     { cbc2: 4 },

@@ -52,7 +52,7 @@ try {
         const p = route.request().postDataJSON();
         posts.push(p);
         await new Promise((done) => setTimeout(done, 400));
-        return posts.length === 1
+        return posts.length === 1 || posts.length === 3
           ? route.abort()
           : route.fulfill({ json: { ok: true, id: p.id } });
       }
@@ -118,7 +118,7 @@ try {
           n++;
           assert(n < 19);
           const current = await l("#options").elementHandle();
-          const manual = (await l("#count, .matrix").count()) > 0;
+          const manual = (await l("#count, .matrix, .ratings").count()) > 0;
           assert.equal(await l("#next").isVisible(), manual);
           await measure(n);
           if (module === "choice" && [2, 5, 9, 10, 15].includes(n))
@@ -154,6 +154,19 @@ try {
             assert.equal(await l(".on").count(), 1);
             await btn(0);
             assert.equal(await l(".on").count(), 1);
+          } else if (await l(".ratings").count()) {
+            assert(await l("#next").isDisabled());
+            for (let k = 0; k < 4; k++) await btn(5 * k + k);
+            assert(await l("#next").isDisabled());
+            await btn(1);
+            assert.equal(await l(".score.on").count(), 4);
+            await btn(24);
+            assert.equal(await l(".score.on").count(), 5);
+            if (width === 390)
+              await page.screenshot({
+                path: "../priorities.png",
+                fullPage: true,
+              });
           } else if (await l(".matrix").count()) {
             await btn(0);
             await btn(1);
@@ -183,11 +196,38 @@ try {
         if (module === "nonbuyer")
           assert.equal(posts[0].answers.lastprice, "NA");
         await click("#retry");
-        await page.getByText("Thank you for your time.").waitFor();
+        await page
+          .getByText("Thank you for helping me get this right.")
+          .waitFor();
         assert.deepEqual(posts[0], posts[1]);
+        if (width === 390)
+          await page.screenshot({ path: "../thanks.png", fullPage: true });
+        if (module === "pricing") {
+          await click("#interested");
+          await l("#email").fill("qa-only@example.com");
+          await click("#join");
+          assert.equal(posts.length, 2);
+          await click("#sampling");
+          await click("#join");
+          await page.getByText("Retry signup").waitFor();
+          await click("#join");
+          await page.getByText(/You’re on the list/).waitFor();
+          assert.deepEqual(posts[2], posts[3]);
+          assert(
+            posts[2].id !== posts[0].id &&
+              posts[2].sampling &&
+              !posts[2].updates,
+          );
+          assert(!JSON.stringify(await state()).includes("qa-only"));
+        } else {
+          await click("#declineContact");
+          assert.equal(posts.length, 2);
+        }
         if (module !== "nonbuyer") {
           await page.reload();
-          await page.getByText("Thank you for your time.").waitFor();
+          await page
+            .getByText("Thank you for helping me get this right.")
+            .waitFor();
         }
       }
     }

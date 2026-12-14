@@ -1,4 +1,4 @@
-"""Private V3.2 export only. Use a fresh directory for every run."""
+"""Private V3.2/V3.3 survey export only. Use a fresh directory for every run."""
 
 import argparse, subprocess, re
 from ordinal import polychoric
@@ -187,10 +187,54 @@ describe(
 C = [r for r in rows if r["module"] == "choice"]
 P = A[A.module == "pricing"].copy()
 M = A[A.module == "motivation"].copy()
-if C:
+legacy = [r for r in C if r["version"] == "v3.2"]
+priority = [r for r in C if r["version"] == "v3.3"]
+if priority:
+    profiles = []
+    for r in priority:
+        for j in range(2):
+            for item, value in r["answers"]["priority" + str(j)].items():
+                profiles.append([r["id"], item, value])
+    ratings = pd.DataFrame(profiles, columns=["id", "feature", "rating"])
+    summary = []
+    for feature, group in ratings.groupby("feature"):
+        scores = group.groupby("id").rating.mean()
+        summary.append(
+            [
+                feature,
+                len(scores),
+                len(group),
+                *[(group.rating == n).sum() for n in range(1, 6)],
+                scores.mean(),
+                scores.median(),
+                (scores >= 4).mean(),
+            ]
+        )
+    save(
+        pd.DataFrame(
+            summary,
+            columns=[
+                "feature",
+                "respondents",
+                "exposures",
+                "low_1",
+                "rating_2",
+                "rating_3",
+                "rating_4",
+                "top_5",
+                "mean_per_person",
+                "median_per_person",
+                "share_person_mean_ge4",
+            ],
+        ),
+        "priority_v33",
+    )
+else:
+    status.append("No V3.3 priority ratings")
+if legacy:
     items = sorted(set(sum(D["maxdiff"], [])))
-    B = np.zeros((len(C), len(items), 2))
-    for i, r in enumerate(C):
+    B = np.zeros((len(legacy), len(items), 2))
+    for i, r in enumerate(legacy):
         for j in range(2):
             z = r["answers"]["md" + str(j)]
             for item in D["maxdiff"][(r["md"] + 2 * j) % 12]:
@@ -204,7 +248,7 @@ if C:
         return np.divide(a, n, out=np.full_like(a, np.nan), where=n > 0)
 
     if B.sum(0)[:, 1].min() >= 30:
-        lo, hi = bounds([score(B[ix]) for ix in samples(len(C))])
+        lo, hi = bounds([score(B[ix]) for ix in samples(len(legacy))])
         save(
             pd.DataFrame(
                 dict(item=items, net=score(B), exposure=B.sum(0)[:, 1], low=lo, high=hi)
