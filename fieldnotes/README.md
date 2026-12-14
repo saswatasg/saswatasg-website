@@ -27,3 +27,11 @@ Preserve raw input. Check quality.csv and status.txt before interpreting anythin
 ## Tests
 
 Run npm ci, npm run lint, npm test, npm run build, node fieldnotes/check.mjs, node fieldnotes/storage.mjs and node fieldnotes/browser.mjs. Chrome must be installed. Browser tests intercept every request, including same-origin requests. Keep mock artifacts outside the site. The Google backend still needs a genuine integration test.
+
+## Interaction revision · December 14, 2026
+
+Design review used Damir Sokolovsky’s [Unslop](https://github.com/heydamir/unslop/tree/896748a) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The cover illustration is original inline SVG. Public Sans and Bricolage Grotesque are served locally with their SIL Open Font Licenses.
+
+This revision changes the cover, help copy, display layout and navigation. Single choices including concept cards advance after 230 ms. Multiple selection and best/worst retain an explicit Continue. The final question always needs explicit submission. The V3.2 response schema, eligibility, assignment, profiles and existing draft keys remain unchanged. For timing and usability analyses, separate journeys started after this deployment from earlier starts. Exclude sessions crossing the release from interface comparisons. Screen duration is still modelled.
+
+A browser with a previous receipt keeps the receipt. Append ?preview to the study URL for a separate no-write rehearsal. Never distribute rehearsal URLs as recruitment links.

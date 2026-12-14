@@ -6,15 +6,21 @@ const browser = await chromium.launch({ channel: "chrome" });
 try {
   for (const [module, width, r] of [
     ["choice", 360, 0],
+    ["choice", 390, 0],
+    ["pricing", 360, 90],
     ["pricing", 390, 90],
     ["motivation", 1280, 55],
+    ["motivation", 360, 55],
     ["nonbuyer", 360, 55],
     ["decline", 360, 55],
     ["outside", 390, 55],
     ["reset", 360, 55],
   ]) {
     const page = await browser.newPage({
-      viewport: { width, height: 800 },
+      viewport: {
+        width,
+        height: width === 360 ? 640 : width === 390 ? 844 : 800,
+      },
       reducedMotion: "reduce",
     });
     page.setDefaultTimeout(4000);
@@ -54,16 +60,31 @@ try {
       const f = path.endsWith("/") ? path + "index.html" : path;
       return route.fulfill({
         body: readFileSync("public" + f),
-        contentType: f.endsWith("html") ? "text/html" : "text/javascript",
+        contentType: f.endsWith("html")
+          ? "text/html"
+          : f.endsWith(".woff2")
+            ? "font/woff2"
+            : "text/javascript",
       });
     });
     await page.goto("https://saswatasg.com/research/beverage-study/");
     const l = (s) => page.locator(s),
       click = (s) => l(s).click(),
       btn = (n) => l("#options button").nth(n).click();
+    const nextScreen = async (el) =>
+      page.waitForFunction((node) => !node.isConnected, el);
+    const overflow = [];
+    const measure = async (name) => {
+      const dy = await page.evaluate(
+        () => document.documentElement.scrollHeight - innerHeight,
+      );
+      if (dy > 2) overflow.push([name, dy]);
+    };
+    await page.evaluate(() => document.fonts.ready);
+    await measure("consent");
     const state = () => page.evaluate(() => JSON.parse(localStorage.fn32live));
     page.on("dialog", (d) => d.accept());
-    if (["pricing", "motivation"].includes(module))
+    if (["pricing", "motivation"].includes(module) && width !== 360)
       await page.screenshot({
         path: "../intro-" + module + ".png",
         fullPage: true,
@@ -78,8 +99,11 @@ try {
         if (module !== "nonbuyer") {
           const before = await state();
           assert.equal(before.session.module, module);
-          await btn(1);
-          await click("#next");
+          assert(!(await l("#next").isVisible()));
+          const region = await l("#options").elementHandle();
+          await l("#options button").nth(1).dblclick({ delay: 25 });
+          await nextScreen(region);
+          assert((await l("h1").innerText()).includes("age group"));
           await click("#back");
           assert.equal(await l(".on").innerText(), "Delhi NCR");
           await page.reload();
@@ -93,6 +117,15 @@ try {
         while (!(await l("#text").count())) {
           n++;
           assert(n < 19);
+          const current = await l("#options").elementHandle();
+          const manual = (await l("#count, .matrix").count()) > 0;
+          assert.equal(await l("#next").isVisible(), manual);
+          await measure(n);
+          if (module === "choice" && [2, 5, 9, 10, 15].includes(n))
+            await page.screenshot({
+              path: "../q" + n + "-" + width + ".png",
+              fullPage: true,
+            });
           const title = await l("h1").innerText();
           assert(
             await page.evaluate(
@@ -131,8 +164,10 @@ try {
               await page.screenshot({ path: "../choice.png", fullPage: true });
             await btn(0);
           }
-          await click("#next");
+          if (manual) await click("#next");
+          await nextScreen(current);
         }
+        await measure("unmet");
         assert.equal(
           n + 1,
           { choice: 17, pricing: 15, motivation: 18, nonbuyer: 16 }[module],
@@ -164,7 +199,7 @@ try {
       return page.evaluate(() => localStorage.getItem("fn32live"));
     }
     assert.deepEqual(errors, []);
-    console.log(module, width, "pass");
+    console.log(module, width, "pass", overflow);
     await page.close();
   }
 } finally {
