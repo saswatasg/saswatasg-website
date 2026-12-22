@@ -164,6 +164,12 @@ DhanPlan (dhanplan.in) is Saswata's free, India-first retirement planner, create
 
 Lintel (lintel.saswatasg.com) is Saswata's own Mac app, an independent product separate from employer work. It lives in the Mac's notch and brings together voice typing (English, Hindi and Bengali), meeting notes that capture both sides of a call without a bot, a teleprompter, a focus timer, AI usage limits, a file shelf and a system monitor. It needs macOS 14 Sonoma or later; Hindi and Bengali voice typing need Apple silicon with macOS 27, and AI features need macOS 26 with Apple Intelligence. Lintel is pre-release and in Apple's App Store review; visitors can ask to be notified at launch on its website.
 
+## Moyur
+
+<!-- id: moyur | url: /builds#moyur | keywords: Moyur, Moyur browser, Mac app, macOS, web browser, WebKit, tabs, ad blocking, coding agents, side project -->
+
+Moyur (moyur.saswatasg.com) is Saswata's web browser for the Mac, an independent product separate from employer work. It keeps tabs in a column you can read, stops ads and cookie banners, and lets coding agents browse beside you, asking before they press. It is free for personal use, with its source on GitHub, and needs macOS 14 Sonoma or later. Moyur is the peacock in Bengali.
+
 ## Education
 
 <!-- id: education | url: /about | keywords: education, MBA, IIT Jodhpur, B.Tech, mechanical engineering, CGPA, CAT, percentile, college, university, degree -->

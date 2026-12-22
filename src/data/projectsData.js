@@ -66,6 +66,25 @@ export const openSourceProjects = [
     code: null,
   },
   {
+    name: "Moyur",
+    tagline: "A calm browser for the Mac",
+    description:
+      "The Moyur browser keeps tabs in a column you can read, stops ads and cookie banners, and lets coding agents browse beside you, asking before they press.",
+    implementationNotes:
+      "A native Mac browser on the WebKit already in macOS. Free for personal use, with its source on GitHub. Signed and notarised by Apple, for Apple silicon and Intel; requires macOS 14 Sonoma or later. Moyur is the peacock in Bengali.",
+    status: "Independent product · Live",
+    group: "independent",
+    tags: ["macOS", "Browser", "Swift", "Coding agents"],
+    links: [
+      {
+        label: "moyur.saswatasg.com",
+        href: "https://moyur.saswatasg.com/",
+        external: true,
+      },
+    ],
+    code: "https://github.com/saswatasg/moyur",
+  },
+  {
     name: "Inventory Leveling Agent",
     tagline: "Make procurement dependencies visible",
     description:

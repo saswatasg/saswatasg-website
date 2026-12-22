@@ -11,11 +11,16 @@ export const LIVE_BUILDS = {
   dhanplan: 'https://www.dhanplan.in/',
   meldstead: 'https://meldstead.com/',
   lintel: 'https://lintel.saswatasg.com/',
+  moyur: 'https://moyur.saswatasg.com/',
   'inventory-leveling-agent': 'https://inventory-leveling-agent-gamma.vercel.app',
   'pixel-display-controller': 'https://pixel-display-dun.vercel.app',
   intent: 'https://intent-app-o5nw.vercel.app',
   '11-pm-cinema': 'https://movie-sugest.vercel.app',
 };
+
+// Pages whose sections play out as you scroll leave gaps in one tall picture:
+// only their first screen is taken.
+const FIRST_SCREEN = new Set(['moyur']);
 
 const OUT = 'public/builds/live';
 mkdirSync(OUT, { recursive: true });
@@ -42,7 +47,7 @@ for (const [id, url] of Object.entries(LIVE_BUILDS).filter(([id]) => !only.lengt
       window.scrollTo(0, 0);
     });
     await page.waitForTimeout(1200);
-    const height = Math.min(2700, await page.evaluate(() => document.documentElement.scrollHeight));
+    const height = Math.min(FIRST_SCREEN.has(id) ? 900 : 2700, await page.evaluate(() => document.documentElement.scrollHeight));
     const png = await page.screenshot({ fullPage: true, clip: { x: 0, y: 0, width: 1440, height } });
     for (const [width, suffix] of [[960, ''], [640, '-640']]) {
       const img = sharp(png).resize({ width });

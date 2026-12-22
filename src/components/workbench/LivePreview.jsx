@@ -7,6 +7,7 @@ export const LIVE_PREVIEWS = {
   DhanPlan: { id: "dhanplan", url: "https://www.dhanplan.in/", h: 1269 },
   Meldstead: { id: "meldstead", url: "https://meldstead.com/", h: 1800 },
   Lintel: { id: "lintel", url: "https://lintel.saswatasg.com/", h: 1800 },
+  Moyur: { id: "moyur", url: "https://moyur.saswatasg.com/", h: 600 },
   "Inventory Leveling Agent": {
     id: "inventory-leveling-agent",
     url: "https://inventory-leveling-agent-gamma.vercel.app",

@@ -211,6 +211,14 @@
       "text": "Lintel (lintel.saswatasg.com) is Saswata's own Mac app, an independent product separate from employer work. It lives in the Mac's notch and brings together voice typing (English, Hindi and Bengali), meeting notes that capture both sides of a call without a bot, a teleprompter, a focus timer, AI usage limits, a file shelf and a system monitor. It needs macOS 14 Sonoma or later; Hindi and Bengali voice typing need Apple silicon with macOS 27, and AI features need macOS 26 with Apple Intelligence. Lintel is pre-release and in Apple's App Store review; visitors can ask to be notified at launch on its website."
     },
     {
+      "id": "moyur",
+      "title": "Moyur",
+      "url": "/builds#moyur",
+      "kind": "profile",
+      "keywords": "Moyur, Moyur browser, Mac app, macOS, web browser, WebKit, tabs, ad blocking, coding agents, side project",
+      "text": "Moyur (moyur.saswatasg.com) is Saswata's web browser for the Mac, an independent product separate from employer work. It keeps tabs in a column you can read, stops ads and cookie banners, and lets coding agents browse beside you, asking before they press. It is free for personal use, with its source on GitHub, and needs macOS 14 Sonoma or later. Moyur is the peacock in Bengali."
+    },
+    {
       "id": "education",
       "title": "Education",
       "url": "/about",
@@ -497,6 +505,14 @@
       "kind": "build",
       "keywords": "macOS, Voice typing, Meeting notes, On-device AI",
       "text": "Lintel: A Mac app that lives in the notch: voice typing, meeting notes, a teleprompter, focus, AI usage limits, a file shelf and a system monitor. Status: Independent product · In App Store review. Designed and built as an independent product. Voice typing in English, Hindi and Bengali; meeting notes capture both sides of a call without a bot. Requires macOS 14 Sonoma or later; Hindi and Bengali need Apple silicon with macOS 27, and AI features need macOS 26 with Apple Intelligence. Pre-release: in Apple's App Store review."
+    },
+    {
+      "id": "build-moyur",
+      "title": "Build: Moyur",
+      "url": "/builds#moyur",
+      "kind": "build",
+      "keywords": "macOS, Browser, Swift, Coding agents",
+      "text": "Moyur: The Moyur browser keeps tabs in a column you can read, stops ads and cookie banners, and lets coding agents browse beside you, asking before they press. Status: Independent product · Live. A native Mac browser on the WebKit already in macOS. Free for personal use, with its source on GitHub. Signed and notarised by Apple, for Apple silicon and Intel; requires macOS 14 Sonoma or later. Moyur is the peacock in Bengali."
     },
     {
       "id": "build-inventory-leveling-agent",

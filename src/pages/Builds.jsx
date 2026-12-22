@@ -16,6 +16,7 @@ const SHELF = {
   DhanPlan: { stamp: "Live", tone: "sage" },
   Meldstead: { stamp: "Beta", tone: "blue" },
   Lintel: { stamp: "In review", tone: "gold" },
+  Moyur: { stamp: "Live", tone: "sage" },
   "Pixel Display Controller": { stamp: "MVP", tone: "clay" },
 };
 const INDEX_GROUPS = [
