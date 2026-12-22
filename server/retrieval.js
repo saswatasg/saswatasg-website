@@ -1,7 +1,7 @@
 // Ranked keyword retrieval (BM25 over title, keywords and text) for the AI
 // guide. Small, dependency-free and deterministic so it can be tested offline.
 const STOP = new Set(
-  `a about above after again all also am an and any are as at be been before being both but by can could did do does doing done for from had has have he her here him his how i if in into is it its just like me more most my no not of on once only or other our out over own same she should so some such tell than that the their them then there these they this those through to too under up very was we were what when where which while who whom why will with would you your saswata sengupta subhra saswata's guide please know share`.split(
+  `a about above after again all also am an and any are as at be been before being both but by can could did do does doing done for from had has have he her here him his how i if in into is it its just like me more most my no not of on once only or other our out over own same she should so some such tell than that the their them then there these they this those through to too under up very was we were what when where which while who whom why will with would you your saswata sengupta subhra saswata's guide please know share long take takes took`.split(
     /\s+/,
   ),
 );
